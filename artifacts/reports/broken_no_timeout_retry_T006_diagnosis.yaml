@@ -1,7 +1,7 @@
 task_id: T006
 outcome: failed
 failure_evidence:
-- trace_id: TRACE-04C70393
+- trace_id: TRACE-EF46551C
   step: 2
   tool: order.list
   error_type: validation_error

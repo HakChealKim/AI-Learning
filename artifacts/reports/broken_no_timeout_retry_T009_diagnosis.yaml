@@ -1,7 +1,7 @@
 task_id: T009
 outcome: failed
 failure_evidence:
-- trace_id: TRACE-FA424090
+- trace_id: TRACE-5FD66D7A
   step: 2
   tool: order.list
   error_type: permission_error

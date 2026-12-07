@@ -1,4 +1,5 @@
-from crm_agent.evaluation.evaluator import evaluate_dataset, run_compare_demo
+from crm_agent.evaluation.evaluator import evaluate_dataset
+from crm_agent.evaluation.report import compare_metrics
 
 
 def test_baseline_passes_all_ten_tasks():
@@ -11,8 +12,18 @@ def test_baseline_passes_all_ten_tasks():
 
 
 def test_compare_detects_regression_and_rollback():
-    summary = run_compare_demo()
-    assert summary["regression_count"] >= 1
-    assert "T005" in summary["regressions_when_broken"]
-    assert summary["restored_pass_rate"] >= summary["broken_pass_rate"]
-    assert "T005" in summary["improvements_after_rollback"]
+    baseline = evaluate_dataset(name="pytest_cmp_baseline", write_diagnoses=False)
+    broken = evaluate_dataset(
+        name="pytest_cmp_broken",
+        retry_overrides={"retryable_errors": ["connection_error"]},
+        write_diagnoses=False,
+    )
+    restored = evaluate_dataset(name="pytest_cmp_restored", write_diagnoses=False)
+
+    comparison = compare_metrics(baseline["metrics"], broken["metrics"])
+    restore_cmp = compare_metrics(broken["metrics"], restored["metrics"])
+
+    assert comparison.regression_count >= 1
+    assert "T005" in comparison.regressions
+    assert restored["metrics"].task_pass_rate >= broken["metrics"].task_pass_rate
+    assert "T005" in restore_cmp.improvements

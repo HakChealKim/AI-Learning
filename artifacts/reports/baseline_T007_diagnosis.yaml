@@ -1,7 +1,7 @@
 task_id: T007
 outcome: failed
 failure_evidence:
-- trace_id: TRACE-7B2B297A
+- trace_id: TRACE-62001A4C
   step: 2
   tool: order.list
   error_type: validation_error

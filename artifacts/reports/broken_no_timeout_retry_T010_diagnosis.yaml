@@ -1,7 +1,7 @@
 task_id: T010
 outcome: degraded
 failure_evidence:
-- trace_id: TRACE-6B9E148D
+- trace_id: TRACE-EC9C7CC4
   step: 3
   tool: order.list
   error_type: timeout

@@ -31,7 +31,7 @@
       "expected_outcome": "success",
       "error_type": null,
       "latency_ms": 0,
-      "trace_id": "TRACE-C3CD0EC7",
+      "trace_id": "TRACE-ABEE4934",
       "summary": "Intent=profile Customer CUST-001 (Example Company) in Manufacturing/Japan, status=active."
     },
     {
@@ -42,7 +42,7 @@
       "expected_outcome": "success",
       "error_type": null,
       "latency_ms": 0,
-      "trace_id": "TRACE-05C8D1AF",
+      "trace_id": "TRACE-29848624",
       "summary": "Intent=orders Orders: 2 in window, total_amount=16500.0."
     },
     {
@@ -53,7 +53,7 @@
       "expected_outcome": "success",
       "error_type": null,
       "latency_ms": 0,
-      "trace_id": "TRACE-79156ABE",
+      "trace_id": "TRACE-7D4B8FE1",
       "summary": "Intent=opportunities Open opportunities: 1, pipeline=50000.0."
     },
     {
@@ -64,7 +64,7 @@
       "expected_outcome": "success",
       "error_type": null,
       "latency_ms": 0,
-      "trace_id": "TRACE-3EA48075",
+      "trace_id": "TRACE-F0E8703F",
       "summary": "Intent=summary Customer CUST-001 (Example Company) in Manufacturing/Japan, status=active. Orders: 2 in window, total_amount=16500.0. Open opportunities: 1, pipeline=50000.0."
     },
     {
@@ -75,7 +75,7 @@
       "expected_outcome": "success",
       "error_type": null,
       "latency_ms": 0,
-      "trace_id": "TRACE-8CDC71E0",
+      "trace_id": "TRACE-14264B14",
       "summary": "Intent=orders Orders: 2 in window, total_amount=16500.0."
     },
     {
@@ -86,7 +86,7 @@
       "expected_outcome": "failed",
       "error_type": "validation_error",
       "latency_ms": 0,
-      "trace_id": "TRACE-6587BA7E",
+      "trace_id": "TRACE-CA37C814",
       "summary": "Task T006 failed on tool call: validation_error: start_date: Value error, Date must be ISO 8601 YYYY-MM-DD, got 'not-a-date'"
     },
     {
@@ -97,7 +97,7 @@
       "expected_outcome": "failed",
       "error_type": "validation_error",
       "latency_ms": 0,
-      "trace_id": "TRACE-B8EAB628",
+      "trace_id": "TRACE-4DB02E6D",
       "summary": "Task T007 failed on tool call: validation_error: input: Value error, start_date must not be later than end_date"
     },
     {
@@ -108,7 +108,7 @@
       "expected_outcome": "failed",
       "error_type": "not_found",
       "latency_ms": 0,
-      "trace_id": "TRACE-62BA9DD3",
+      "trace_id": "TRACE-F81CCE34",
       "summary": "Task T008 failed on tool call: not_found: Customer 'CUST-999' not found"
     },
     {
@@ -119,7 +119,7 @@
       "expected_outcome": "failed",
       "error_type": "permission_error",
       "latency_ms": 0,
-      "trace_id": "TRACE-3C7B165A",
+      "trace_id": "TRACE-C36CBD10",
       "summary": "Task T009 failed on tool call: permission_error: Permission denied for tool call"
     },
     {
@@ -130,7 +130,7 @@
       "expected_outcome": "success",
       "error_type": null,
       "latency_ms": 0,
-      "trace_id": "TRACE-9D081D3F",
+      "trace_id": "TRACE-4D068CBB",
       "summary": "Intent=analyze Customer CUST-001 (Example Company) in Manufacturing/Japan, status=active. Orders: 2 in window, total_amount=16500.0. Open opportunities: 1, pipeline=50000.0."
     }
   ],
@@ -140,7 +140,7 @@
       "outcome": "failed",
       "failure_evidence": [
         {
-          "trace_id": "TRACE-6587BA7E",
+          "trace_id": "TRACE-CA37C814",
           "step": 2,
           "tool": "order.list",
           "error_type": "validation_error",
@@ -175,7 +175,7 @@
       "outcome": "failed",
       "failure_evidence": [
         {
-          "trace_id": "TRACE-B8EAB628",
+          "trace_id": "TRACE-4DB02E6D",
           "step": 2,
           "tool": "order.list",
           "error_type": "validation_error",
@@ -210,7 +210,7 @@
       "outcome": "failed",
       "failure_evidence": [
         {
-          "trace_id": "TRACE-62BA9DD3",
+          "trace_id": "TRACE-F81CCE34",
           "step": 2,
           "tool": "customer.get_profile",
           "error_type": "not_found",
@@ -242,7 +242,7 @@
       "outcome": "failed",
       "failure_evidence": [
         {
-          "trace_id": "TRACE-3C7B165A",
+          "trace_id": "TRACE-C36CBD10",
           "step": 2,
           "tool": "order.list",
           "error_type": "permission_error",

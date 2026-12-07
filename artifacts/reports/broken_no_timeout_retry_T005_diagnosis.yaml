@@ -1,7 +1,7 @@
 task_id: T005
 outcome: failed
 failure_evidence:
-- trace_id: TRACE-F1109864
+- trace_id: TRACE-24FC852A
   step: 2
   tool: order.list
   error_type: timeout

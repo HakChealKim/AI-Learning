@@ -1,7 +1,7 @@
 task_id: T008
 outcome: failed
 failure_evidence:
-- trace_id: TRACE-62BA9DD3
+- trace_id: TRACE-F81CCE34
   step: 2
   tool: customer.get_profile
   error_type: not_found
