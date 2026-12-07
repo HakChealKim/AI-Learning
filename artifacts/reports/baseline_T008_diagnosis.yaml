@@ -1,0 +1,22 @@
+task_id: T008
+outcome: failed
+failure_evidence:
+- trace_id: TRACE-E8B9CB12
+  step: 2
+  tool: customer.get_profile
+  error_type: not_found
+  attempt: 1
+  error_message: Customer 'CUST-999' not found
+root_cause:
+  category: data
+  description: Referenced customer/resource does not exist
+targeted_fix:
+  component: tools/customer.py
+  change: Return explicit not_found; never invent missing records
+predicted_impact:
+  expected_to_improve:
+  - T008
+  regression_risks: []
+verification:
+  status: pending
+  regression_test_required: true

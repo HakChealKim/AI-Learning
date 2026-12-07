@@ -1,0 +1,348 @@
+{
+  "name": "broken_no_timeout_retry",
+  "metrics": {
+    "task_pass_rate": 0.9,
+    "tool_success_rate": 0.5714285714285714,
+    "retry_recovery_rate": 0.0,
+    "invalid_retry_rate": 0.0,
+    "average_latency_ms": 0.0,
+    "evidence_coverage": 1.0,
+    "passed_tasks": [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T006",
+      "T007",
+      "T008",
+      "T009",
+      "T010"
+    ],
+    "failed_tasks": [
+      "T005"
+    ],
+    "total_tasks": 10
+  },
+  "task_results": [
+    {
+      "task_id": "T001",
+      "description": "查询客户基本资料",
+      "passed": true,
+      "outcome": "success",
+      "expected_outcome": "success",
+      "error_type": null,
+      "latency_ms": 0,
+      "trace_id": "TRACE-AABE71D3",
+      "summary": "Intent=profile Customer CUST-001 (Example Company) in Manufacturing/Japan, status=active."
+    },
+    {
+      "task_id": "T002",
+      "description": "查询客户订单",
+      "passed": true,
+      "outcome": "success",
+      "expected_outcome": "success",
+      "error_type": null,
+      "latency_ms": 0,
+      "trace_id": "TRACE-140F19FC",
+      "summary": "Intent=orders Orders: 2 in window, total_amount=16500.0."
+    },
+    {
+      "task_id": "T003",
+      "description": "查询客户商机",
+      "passed": true,
+      "outcome": "success",
+      "expected_outcome": "success",
+      "error_type": null,
+      "latency_ms": 0,
+      "trace_id": "TRACE-BA95B4D4",
+      "summary": "Intent=opportunities Open opportunities: 1, pipeline=50000.0."
+    },
+    {
+      "task_id": "T004",
+      "description": "汇总客户资料、订单和商机",
+      "passed": true,
+      "outcome": "success",
+      "expected_outcome": "success",
+      "error_type": null,
+      "latency_ms": 0,
+      "trace_id": "TRACE-D76C3548",
+      "summary": "Intent=summary Customer CUST-001 (Example Company) in Manufacturing/Japan, status=active. Orders: 2 in window, total_amount=16500.0. Open opportunities: 1, pipeline=50000.0."
+    },
+    {
+      "task_id": "T005",
+      "description": "查询订单（第一次超时，重试后成功）",
+      "passed": false,
+      "outcome": "failed",
+      "expected_outcome": "success",
+      "error_type": "timeout",
+      "latency_ms": 0,
+      "trace_id": "TRACE-F1109864",
+      "summary": "Task T005 failed on tool call: timeout: Tool execution timed out"
+    },
+    {
+      "task_id": "T006",
+      "description": "查询订单（日期格式错误，不盲目重试）",
+      "passed": true,
+      "outcome": "failed",
+      "expected_outcome": "failed",
+      "error_type": "validation_error",
+      "latency_ms": 0,
+      "trace_id": "TRACE-04C70393",
+      "summary": "Task T006 failed on tool call: validation_error: start_date: Value error, Date must be ISO 8601 YYYY-MM-DD, got 'not-a-date'"
+    },
+    {
+      "task_id": "T007",
+      "description": "查询订单（开始日期晚于结束日期）",
+      "passed": true,
+      "outcome": "failed",
+      "expected_outcome": "failed",
+      "error_type": "validation_error",
+      "latency_ms": 0,
+      "trace_id": "TRACE-188E17FA",
+      "summary": "Task T007 failed on tool call: validation_error: input: Value error, start_date must not be later than end_date"
+    },
+    {
+      "task_id": "T008",
+      "description": "查询不存在的客户",
+      "passed": true,
+      "outcome": "failed",
+      "expected_outcome": "failed",
+      "error_type": "not_found",
+      "latency_ms": 0,
+      "trace_id": "TRACE-8473537F",
+      "summary": "Task T008 failed on tool call: not_found: Customer 'CUST-999' not found"
+    },
+    {
+      "task_id": "T009",
+      "description": "查询订单（权限不足，不重试）",
+      "passed": true,
+      "outcome": "failed",
+      "expected_outcome": "failed",
+      "error_type": "permission_error",
+      "latency_ms": 0,
+      "trace_id": "TRACE-FA424090",
+      "summary": "Task T009 failed on tool call: permission_error: Permission denied for tool call"
+    },
+    {
+      "task_id": "T010",
+      "description": "综合客户分析（一个工具超时，恢复后完成）",
+      "passed": true,
+      "outcome": "degraded",
+      "expected_outcome": "success",
+      "error_type": null,
+      "latency_ms": 0,
+      "trace_id": "TRACE-6B9E148D",
+      "summary": "Intent=analyze Customer CUST-001 (Example Company) in Manufacturing/Japan, status=active. Open opportunities: 1, pipeline=50000.0. Degraded: missing evidence for order.list (not invented)."
+    }
+  ],
+  "diagnoses": [
+    {
+      "task_id": "T005",
+      "outcome": "failed",
+      "failure_evidence": [
+        {
+          "trace_id": "TRACE-F1109864",
+          "step": 2,
+          "tool": "order.list",
+          "error_type": "timeout",
+          "attempt": 1,
+          "error_message": "Tool execution timed out"
+        }
+      ],
+      "root_cause": {
+        "category": "middleware",
+        "description": "Transient timeout observed; ensure retry covers timeout"
+      },
+      "targeted_fix": {
+        "component": "middleware/retry.py",
+        "change": "Keep timeout in retryable_errors with bounded max_retries"
+      },
+      "predicted_impact": {
+        "expected_to_improve": [
+          "T005",
+          "T010"
+        ],
+        "regression_risks": [
+          "Average latency may increase",
+          "Retry may increase MCP request volume"
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "regression_test_required": true
+      }
+    },
+    {
+      "task_id": "T006",
+      "outcome": "failed",
+      "failure_evidence": [
+        {
+          "trace_id": "TRACE-04C70393",
+          "step": 2,
+          "tool": "order.list",
+          "error_type": "validation_error",
+          "attempt": 1,
+          "error_message": "start_date: Value error, Date must be ISO 8601 YYYY-MM-DD, got 'not-a-date'"
+        }
+      ],
+      "root_cause": {
+        "category": "schema",
+        "description": "Invalid arguments rejected for order.list"
+      },
+      "targeted_fix": {
+        "component": "middleware/validation.py",
+        "change": "Surface field-level errors; do not retry validation_error"
+      },
+      "predicted_impact": {
+        "expected_to_improve": [
+          "T006",
+          "T007"
+        ],
+        "regression_risks": [
+          "Overly strict schema may reject borderline inputs"
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "regression_test_required": true
+      }
+    },
+    {
+      "task_id": "T007",
+      "outcome": "failed",
+      "failure_evidence": [
+        {
+          "trace_id": "TRACE-188E17FA",
+          "step": 2,
+          "tool": "order.list",
+          "error_type": "validation_error",
+          "attempt": 1,
+          "error_message": "input: Value error, start_date must not be later than end_date"
+        }
+      ],
+      "root_cause": {
+        "category": "schema",
+        "description": "Invalid arguments rejected for order.list"
+      },
+      "targeted_fix": {
+        "component": "middleware/validation.py",
+        "change": "Surface field-level errors; do not retry validation_error"
+      },
+      "predicted_impact": {
+        "expected_to_improve": [
+          "T006",
+          "T007"
+        ],
+        "regression_risks": [
+          "Overly strict schema may reject borderline inputs"
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "regression_test_required": true
+      }
+    },
+    {
+      "task_id": "T008",
+      "outcome": "failed",
+      "failure_evidence": [
+        {
+          "trace_id": "TRACE-8473537F",
+          "step": 2,
+          "tool": "customer.get_profile",
+          "error_type": "not_found",
+          "attempt": 1,
+          "error_message": "Customer 'CUST-999' not found"
+        }
+      ],
+      "root_cause": {
+        "category": "data",
+        "description": "Referenced customer/resource does not exist"
+      },
+      "targeted_fix": {
+        "component": "tools/customer.py",
+        "change": "Return explicit not_found; never invent missing records"
+      },
+      "predicted_impact": {
+        "expected_to_improve": [
+          "T008"
+        ],
+        "regression_risks": []
+      },
+      "verification": {
+        "status": "pending",
+        "regression_test_required": true
+      }
+    },
+    {
+      "task_id": "T009",
+      "outcome": "failed",
+      "failure_evidence": [
+        {
+          "trace_id": "TRACE-FA424090",
+          "step": 2,
+          "tool": "order.list",
+          "error_type": "permission_error",
+          "attempt": 1,
+          "error_message": "Permission denied for tool call"
+        }
+      ],
+      "root_cause": {
+        "category": "authorization",
+        "description": "Permission denied for order.list"
+      },
+      "targeted_fix": {
+        "component": "agent.py",
+        "change": "Stop on permission_error and report clearly"
+      },
+      "predicted_impact": {
+        "expected_to_improve": [
+          "T009"
+        ],
+        "regression_risks": [
+          "No automatic recovery without credential fix"
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "regression_test_required": true
+      }
+    },
+    {
+      "task_id": "T010",
+      "outcome": "degraded",
+      "failure_evidence": [
+        {
+          "trace_id": "TRACE-6B9E148D",
+          "step": 3,
+          "tool": "order.list",
+          "error_type": "timeout",
+          "attempt": 1,
+          "error_message": "Tool execution timed out"
+        }
+      ],
+      "root_cause": {
+        "category": "middleware",
+        "description": "Transient timeout observed; ensure retry covers timeout"
+      },
+      "targeted_fix": {
+        "component": "middleware/retry.py",
+        "change": "Keep timeout in retryable_errors with bounded max_retries"
+      },
+      "predicted_impact": {
+        "expected_to_improve": [
+          "T005",
+          "T010"
+        ],
+        "regression_risks": [
+          "Average latency may increase",
+          "Retry may increase MCP request volume"
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "regression_test_required": true
+      }
+    }
+  ]
+}

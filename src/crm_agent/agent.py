@@ -1,0 +1,333 @@
+"""Customer analysis Agent: deterministic planner with optional LLM mode."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+import uuid
+from typing import Any
+
+from crm_agent.config import ARTIFACTS_DIR, resolve_fault_scenarios
+from crm_agent.middleware.fault_injection import FaultInjector
+from crm_agent.middleware.retry import RetryPolicy
+from crm_agent.observability.trace import TraceCollector
+from crm_agent.observability.trace_store import TraceStore
+from crm_agent.planner import Plan, build_plan
+from crm_agent.schemas import (
+    AnalysisResult,
+    CustomerProfile,
+    EventType,
+    OpportunityListOutput,
+    OrderListOutput,
+    Status,
+    ToolError,
+)
+from crm_agent.tool_selector import build_executors
+from crm_agent.tools.customer import get_customer_profile_tool
+from crm_agent.tools.opportunity import get_opportunity_list_tool
+from crm_agent.tools.order import get_order_list_tool
+from crm_agent.tools.runtime import ToolRuntime
+
+
+def _new_ids(task_id: str) -> tuple[str, str]:
+    trace_id = f"TRACE-{uuid.uuid4().hex[:8].upper()}"
+    session_id = f"SESSION-{task_id}-{uuid.uuid4().hex[:6].upper()}"
+    return trace_id, session_id
+
+
+def run_deterministic(
+    *,
+    task_id: str,
+    intent: str,
+    customer_id: str,
+    fault_pack: str | None = None,
+    fault_scenarios: list[dict[str, Any]] | None = None,
+    order_start: str | None = None,
+    order_end: str | None = None,
+    opportunity_status: str = "open",
+    retry_overrides: dict[str, Any] | None = None,
+    persist_trace: bool = True,
+    sleep: Any = None,
+) -> AnalysisResult:
+    """Run the deterministic planner against simulated MCP tools."""
+    plan = build_plan(
+        task_id=task_id,
+        intent=intent,
+        customer_id=customer_id,
+        order_start=order_start,
+        order_end=order_end,
+        opportunity_status=opportunity_status,
+    )
+    return execute_plan(
+        plan,
+        fault_pack=fault_pack,
+        fault_scenarios=fault_scenarios,
+        retry_overrides=retry_overrides,
+        persist_trace=persist_trace,
+        sleep=sleep,
+    )
+
+
+def execute_plan(
+    plan: Plan,
+    *,
+    fault_pack: str | None = None,
+    fault_scenarios: list[dict[str, Any]] | None = None,
+    retry_overrides: dict[str, Any] | None = None,
+    persist_trace: bool = True,
+    sleep: Any = None,
+) -> AnalysisResult:
+    trace_id, session_id = _new_ids(plan.task_id)
+    tracer = TraceCollector(
+        trace_id=trace_id, task_id=plan.task_id, session_id=session_id
+    )
+    store = TraceStore() if persist_trace else None
+    scenarios = resolve_fault_scenarios(
+        fault_pack, override_scenarios=fault_scenarios
+    )
+    injector = FaultInjector(scenarios)
+    policy = RetryPolicy.from_config(retry_overrides)
+    runtime = ToolRuntime(
+        tracer=tracer,
+        fault_injector=injector,
+        retry_policy=policy,
+        trace_store=store,
+        sleep=sleep,
+    )
+    executors = build_executors(runtime)
+
+    started = time.perf_counter()
+    tracer.emit(
+        event_type=EventType.TASK_START,
+        status=Status.SUCCESS,
+        args_summary={"intent": plan.intent, "calls": [c.tool_name for c in plan.calls]},
+    )
+
+    profile: CustomerProfile | None = None
+    orders: OrderListOutput | None = None
+    opportunities: OpportunityListOutput | None = None
+    evidence_ids: list[str] = []
+    missing: list[str] = []
+    fatal_error: ToolError | None = None
+
+    for call in plan.calls:
+        executor = executors[call.tool_name]
+        try:
+            result, evidence_id = executor(call.args)
+            if evidence_id:
+                evidence_ids.append(evidence_id)
+            if call.tool_name == "customer.get_profile":
+                profile = result
+            elif call.tool_name == "order.list":
+                orders = result
+            elif call.tool_name == "opportunity.list":
+                opportunities = result
+        except ToolError as exc:
+            if call.required:
+                fatal_error = exc
+                break
+            missing.append(call.tool_name)
+            # Soft-fail optional tools (composite / analyze intents).
+            continue
+
+    latency_ms = int((time.perf_counter() - started) * 1000)
+
+    if fatal_error is not None:
+        outcome = Status.FAILED
+        summary = (
+            f"Task {plan.task_id} failed on tool call: "
+            f"{fatal_error.error_type.value}: {fatal_error.message}"
+        )
+        analysis = AnalysisResult(
+            task_id=plan.task_id,
+            outcome=outcome,
+            summary=summary,
+            profile=profile,
+            orders=orders,
+            opportunities=opportunities,
+            missing=missing,
+            error_type=fatal_error.error_type,
+            error_message=fatal_error.message,
+            evidence_ids=evidence_ids,
+            trace_id=trace_id,
+            latency_ms=latency_ms,
+        )
+    elif missing:
+        outcome = Status.DEGRADED
+        summary = _build_summary(
+            plan, profile, orders, opportunities, missing=missing
+        )
+        analysis = AnalysisResult(
+            task_id=plan.task_id,
+            outcome=outcome,
+            summary=summary,
+            profile=profile,
+            orders=orders,
+            opportunities=opportunities,
+            missing=missing,
+            evidence_ids=evidence_ids,
+            trace_id=trace_id,
+            latency_ms=latency_ms,
+        )
+    else:
+        outcome = Status.SUCCESS
+        summary = _build_summary(plan, profile, orders, opportunities)
+        analysis = AnalysisResult(
+            task_id=plan.task_id,
+            outcome=outcome,
+            summary=summary,
+            profile=profile,
+            orders=orders,
+            opportunities=opportunities,
+            missing=missing,
+            evidence_ids=evidence_ids,
+            trace_id=trace_id,
+            latency_ms=latency_ms,
+        )
+
+    tracer.emit(
+        event_type=EventType.TASK_END,
+        status=outcome,
+        error_type=analysis.error_type,
+        error_message=analysis.error_message,
+        latency_ms=latency_ms,
+        evidence_id=evidence_ids[-1] if evidence_ids else None,
+        args_summary={"missing": missing},
+    )
+    if store is not None:
+        store.write_all(tracer.events)
+
+    return analysis
+
+
+def _build_summary(
+    plan: Plan,
+    profile: CustomerProfile | None,
+    orders: OrderListOutput | None,
+    opportunities: OpportunityListOutput | None,
+    missing: list[str] | None = None,
+) -> str:
+    parts: list[str] = [f"Intent={plan.intent}"]
+    if profile:
+        parts.append(
+            f"Customer {profile.customer_id} ({profile.customer_name}) "
+            f"in {profile.industry}/{profile.country}, status={profile.status}."
+        )
+    if orders is not None:
+        total_amount = sum(item.amount for item in orders.items)
+        parts.append(
+            f"Orders: {orders.total} in window, total_amount={total_amount}."
+        )
+    if opportunities is not None:
+        pipeline = sum(item.amount for item in opportunities.items)
+        parts.append(
+            f"Open opportunities: {opportunities.total}, pipeline={pipeline}."
+        )
+    if missing:
+        parts.append(
+            "Degraded: missing evidence for "
+            + ", ".join(missing)
+            + " (not invented)."
+        )
+    return " ".join(parts)
+
+
+def run_llm_interactive(prompt: str) -> str:
+    """Optional LLM tool-calling path; falls back if no API key."""
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        return (
+            "OPENAI_API_KEY not set; use deterministic mode via --task. "
+            "Example: python -m crm_agent.agent --task T004"
+        )
+
+    from langchain_openai import ChatOpenAI
+
+    trace_id, session_id = _new_ids("LLM")
+    tracer = TraceCollector(
+        trace_id=trace_id, task_id="LLM", session_id=session_id
+    )
+    runtime = ToolRuntime(
+        tracer=tracer,
+        fault_injector=FaultInjector([]),
+        retry_policy=RetryPolicy.from_config(),
+        trace_store=TraceStore(),
+    )
+    tools = [
+        get_customer_profile_tool(runtime),
+        get_order_list_tool(runtime),
+        get_opportunity_list_tool(runtime),
+    ]
+    model = ChatOpenAI(
+        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        temperature=0,
+    ).bind_tools(tools)
+
+    # Minimal single-turn tool loop for learning demos.
+    messages: list[Any] = [
+        (
+            "system",
+            "You are a CRM analyst. Use tools for facts; never invent missing fields.",
+        ),
+        ("human", prompt),
+    ]
+    ai = model.invoke(messages)
+    if not getattr(ai, "tool_calls", None):
+        return str(ai.content)
+
+    tool_map = {tool.name: tool for tool in tools}
+    observations: list[str] = []
+    for call in ai.tool_calls:
+        tool = tool_map[call["name"]]
+        observations.append(json.dumps(tool.invoke(call["args"]), ensure_ascii=False))
+    return "\n".join(observations)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="CRM AHE Agent demo")
+    parser.add_argument(
+        "--task",
+        help="Run a fixed eval task id (T001-T010)",
+    )
+    parser.add_argument(
+        "--prompt",
+        help="Optional free-form prompt (requires OPENAI_API_KEY)",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print AnalysisResult as JSON",
+    )
+    args = parser.parse_args(argv)
+
+    if args.prompt:
+        print(run_llm_interactive(args.prompt))
+        return
+
+    if not args.task:
+        parser.error("Provide --task T00x or --prompt '...'")
+
+    from crm_agent.evaluation.dataset import get_task
+
+    task = get_task(args.task)
+    result = run_deterministic(
+        task_id=task.task_id,
+        intent=task.intent,
+        customer_id=task.customer_id,
+        fault_pack=task.fault_pack,
+        order_start=task.order_start,
+        order_end=task.order_end,
+        opportunity_status=task.opportunity_status,
+    )
+    if args.json:
+        print(result.model_dump_json(indent=2))
+    else:
+        print(f"[{result.outcome.value}] {result.summary}")
+        print(f"trace_id={result.trace_id} latency_ms={result.latency_ms}")
+        print(f"traces dir: {ARTIFACTS_DIR / 'traces'}")
+
+
+if __name__ == "__main__":
+    main()

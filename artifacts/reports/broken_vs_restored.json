@@ -1,0 +1,52 @@
+{
+  "regression_count": 0,
+  "regressions": [],
+  "improvements": [
+    "T005"
+  ],
+  "baseline": {
+    "task_pass_rate": 0.9,
+    "tool_success_rate": 0.5714285714285714,
+    "retry_recovery_rate": 0.0,
+    "invalid_retry_rate": 0.0,
+    "average_latency_ms": 0.0,
+    "evidence_coverage": 1.0,
+    "passed_tasks": [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T006",
+      "T007",
+      "T008",
+      "T009",
+      "T010"
+    ],
+    "failed_tasks": [
+      "T005"
+    ],
+    "total_tasks": 10
+  },
+  "candidate": {
+    "task_pass_rate": 1.0,
+    "tool_success_rate": 0.7142857142857143,
+    "retry_recovery_rate": 1.0,
+    "invalid_retry_rate": 0.0,
+    "average_latency_ms": 0.0,
+    "evidence_coverage": 1.0,
+    "passed_tasks": [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005",
+      "T006",
+      "T007",
+      "T008",
+      "T009",
+      "T010"
+    ],
+    "failed_tasks": [],
+    "total_tasks": 10
+  }
+}

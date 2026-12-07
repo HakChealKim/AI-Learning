@@ -1,0 +1,25 @@
+task_id: T010
+outcome: degraded
+failure_evidence:
+- trace_id: TRACE-6B9E148D
+  step: 3
+  tool: order.list
+  error_type: timeout
+  attempt: 1
+  error_message: Tool execution timed out
+root_cause:
+  category: middleware
+  description: Transient timeout observed; ensure retry covers timeout
+targeted_fix:
+  component: middleware/retry.py
+  change: Keep timeout in retryable_errors with bounded max_retries
+predicted_impact:
+  expected_to_improve:
+  - T005
+  - T010
+  regression_risks:
+  - Average latency may increase
+  - Retry may increase MCP request volume
+verification:
+  status: pending
+  regression_test_required: true

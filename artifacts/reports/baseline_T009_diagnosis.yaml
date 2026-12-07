@@ -1,0 +1,23 @@
+task_id: T009
+outcome: failed
+failure_evidence:
+- trace_id: TRACE-5E114483
+  step: 2
+  tool: order.list
+  error_type: permission_error
+  attempt: 1
+  error_message: Permission denied for tool call
+root_cause:
+  category: authorization
+  description: Permission denied for order.list
+targeted_fix:
+  component: agent.py
+  change: Stop on permission_error and report clearly
+predicted_impact:
+  expected_to_improve:
+  - T009
+  regression_risks:
+  - No automatic recovery without credential fix
+verification:
+  status: pending
+  regression_test_required: true

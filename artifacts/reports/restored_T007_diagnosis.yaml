@@ -1,0 +1,24 @@
+task_id: T007
+outcome: failed
+failure_evidence:
+- trace_id: TRACE-B8EAB628
+  step: 2
+  tool: order.list
+  error_type: validation_error
+  attempt: 1
+  error_message: 'input: Value error, start_date must not be later than end_date'
+root_cause:
+  category: schema
+  description: Invalid arguments rejected for order.list
+targeted_fix:
+  component: middleware/validation.py
+  change: Surface field-level errors; do not retry validation_error
+predicted_impact:
+  expected_to_improve:
+  - T006
+  - T007
+  regression_risks:
+  - Overly strict schema may reject borderline inputs
+verification:
+  status: pending
+  regression_test_required: true

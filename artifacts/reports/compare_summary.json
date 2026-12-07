@@ -1,0 +1,14 @@
+{
+  "baseline_pass_rate": 1.0,
+  "broken_pass_rate": 0.9,
+  "restored_pass_rate": 1.0,
+  "regressions_when_broken": [
+    "T005"
+  ],
+  "regression_count": 1,
+  "improvements_after_rollback": [
+    "T005"
+  ],
+  "comparison_path": "/agent/repos/tmp-9199f204c55087ca/artifacts/reports/baseline_vs_broken.json",
+  "restore_comparison_path": "/agent/repos/tmp-9199f204c55087ca/artifacts/reports/broken_vs_restored.json"
+}

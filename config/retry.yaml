@@ -1,0 +1,9 @@
+retry:
+  max_retries: 2
+  initial_delay_ms: 50
+  max_delay_ms: 200
+  exponential_backoff: true
+  total_budget_ms: 5000
+  retryable_errors:
+    - timeout
+    - connection_error

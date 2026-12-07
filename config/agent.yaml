@@ -1,0 +1,33 @@
+agent:
+  mode: deterministic  # deterministic | llm
+  session_prefix: SESSION
+
+fault_injection:
+  enabled: true
+  scenarios: []
+
+# Named scenario packs used by the evaluation dataset.
+scenario_packs:
+  order_timeout_once:
+    - id: order_timeout_once
+      tool_name: order.list
+      error_type: timeout
+      fail_first_n_attempts: 1
+
+  order_invalid_date:
+    - id: order_invalid_date
+      tool_name: order.list
+      error_type: validation_error
+      invalid_field: start_date
+
+  order_permission_denied:
+    - id: order_permission_denied
+      tool_name: order.list
+      error_type: permission_error
+      fail_first_n_attempts: 99
+
+  order_timeout_once_for_composite:
+    - id: order_timeout_once_for_composite
+      tool_name: order.list
+      error_type: timeout
+      fail_first_n_attempts: 1
