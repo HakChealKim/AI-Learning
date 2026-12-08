@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import time
 import uuid
 from typing import Any
@@ -234,16 +233,51 @@ def _build_summary(
     return " ".join(parts)
 
 
-def run_llm_interactive(prompt: str) -> str:
-    """Optional LLM tool-calling path; falls back if no API key."""
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
+def run_llm_stream(prompt: str) -> str:
+    """Stream a SiliconFlow chat completion (matches OpenAI-compatible SDK usage)."""
+    from crm_agent.llm import build_openai_client, get_llm_settings
+
+    settings = get_llm_settings()
+    if settings is None:
         return (
-            "OPENAI_API_KEY not set; use deterministic mode via --task. "
-            "Example: python -m crm_agent.agent --task T004"
+            "SILICONFLOW_API_KEY not set; copy .env.example to .env and fill the key. "
+            "Deterministic eval still works: python -m crm_agent.agent --task T004"
         )
 
-    from langchain_openai import ChatOpenAI
+    client = build_openai_client(settings)
+    stream = client.chat.completions.create(
+        model=settings.model,
+        messages=[{"role": "user", "content": prompt}],
+        stream=True,
+    )
+    chunks: list[str] = []
+    for chunk in stream:
+        if not chunk.choices:
+            continue
+        delta = chunk.choices[0].delta
+        if delta.content:
+            print(delta.content, end="", flush=True)
+            chunks.append(delta.content)
+        reasoning = getattr(delta, "reasoning_content", None)
+        if reasoning:
+            print(reasoning, end="", flush=True)
+            chunks.append(reasoning)
+    print()
+    return "".join(chunks)
+
+
+def run_llm_interactive(prompt: str) -> str:
+    """Optional LLM + tools path via SiliconFlow (OpenAI-compatible)."""
+    from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+
+    from crm_agent.llm import build_chat_model, get_llm_settings
+
+    settings = get_llm_settings()
+    if settings is None:
+        return (
+            "SILICONFLOW_API_KEY not set; copy .env.example to .env and fill the key. "
+            "Deterministic eval still works: python -m crm_agent.agent --task T004"
+        )
 
     trace_id, session_id = _new_ids("LLM")
     tracer = TraceCollector(
@@ -260,29 +294,44 @@ def run_llm_interactive(prompt: str) -> str:
         get_order_list_tool(runtime),
         get_opportunity_list_tool(runtime),
     ]
-    model = ChatOpenAI(
-        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
-        temperature=0,
-    ).bind_tools(tools)
-
-    # Minimal single-turn tool loop for learning demos.
-    messages: list[Any] = [
-        (
-            "system",
-            "You are a CRM analyst. Use tools for facts; never invent missing fields.",
-        ),
-        ("human", prompt),
-    ]
-    ai = model.invoke(messages)
-    if not getattr(ai, "tool_calls", None):
-        return str(ai.content)
-
+    model = build_chat_model(settings, temperature=0).bind_tools(tools)
     tool_map = {tool.name: tool for tool in tools}
-    observations: list[str] = []
-    for call in ai.tool_calls:
-        tool = tool_map[call["name"]]
-        observations.append(json.dumps(tool.invoke(call["args"]), ensure_ascii=False))
-    return "\n".join(observations)
+
+    messages: list[Any] = [
+        SystemMessage(
+            content=(
+                "You are a CRM analyst. Call tools for facts; never invent missing "
+                "fields. Prefer customer_get_profile, order_list, opportunity_list."
+            )
+        ),
+        HumanMessage(content=prompt),
+    ]
+
+    # Bounded tool loop; reasoning models may skip tools — still return text.
+    for _ in range(4):
+        ai = model.invoke(messages)
+        messages.append(ai)
+        tool_calls = getattr(ai, "tool_calls", None) or []
+        if not tool_calls:
+            return str(ai.content or "")
+
+        for call in tool_calls:
+            tool = tool_map.get(call["name"])
+            if tool is None:
+                observation = json.dumps({"error": f"unknown tool {call['name']}"})
+            else:
+                observation = json.dumps(
+                    tool.invoke(call["args"]), ensure_ascii=False
+                )
+            messages.append(
+                ToolMessage(content=observation, tool_call_id=call["id"])
+            )
+
+    # Final answer after tool budget.
+    final = model.invoke(messages)
+    if isinstance(final, AIMessage):
+        return str(final.content or "")
+    return str(final)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -293,7 +342,12 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument(
         "--prompt",
-        help="Optional free-form prompt (requires OPENAI_API_KEY)",
+        help="Free-form prompt using SiliconFlow LLM + CRM tools",
+    )
+    parser.add_argument(
+        "--stream",
+        action="store_true",
+        help="With --prompt: stream raw SiliconFlow chat (no tools)",
     )
     parser.add_argument(
         "--json",
@@ -303,7 +357,10 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     if args.prompt:
-        print(run_llm_interactive(args.prompt))
+        if args.stream:
+            run_llm_stream(args.prompt)
+        else:
+            print(run_llm_interactive(args.prompt))
         return
 
     if not args.task:

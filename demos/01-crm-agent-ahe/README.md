@@ -44,10 +44,16 @@ pytest
 ```
 
 
-Optional LLM interactive mode (falls back with a message if unset):
+Optional SiliconFlow LLM mode (OpenAI-compatible). Deterministic `--task` / eval still need no key:
 
 ```bash
-cp .env.example .env   # set OPENAI_API_KEY if desired
+cp .env.example .env
+# set SILICONFLOW_API_KEY=...  (default model: Pro/deepseek-ai/DeepSeek-R1)
+
+# Stream raw chat (same pattern as SiliconFlow docs)
+python -m crm_agent.agent --prompt "推理模型会给市场带来哪些新的机会" --stream
+
+# CRM tools + model (may vary by model tool-calling support)
 python -m crm_agent.agent --prompt "Summarize CUST-001 orders and opportunities"
 ```
 
