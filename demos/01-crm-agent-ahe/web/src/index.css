@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0f1c1a;
+  --panel: #162623;
+  --line: #2a3f3a;
+  --foam: #e8f0ec;
+  --muted: #9bb0a8;
+  --copper: #d9773a;
+  --copper-deep: #b45a24;
+  --ok: #3d9b74;
+  --bad: #d4564e;
+  --warn: #c9a227;
+  color: var(--foam);
+  background: var(--ink);
+  font-family: "Sora", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(217, 119, 58, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(61, 155, 116, 0.12), transparent 50%),
+    linear-gradient(180deg, #0c1715 0%, #0f1c1a 40%, #12201d 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.rise {
+  animation: rise 0.55s ease-out both;
+}
+
+.rise-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.rise-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.rise-delay-3 {
+  animation-delay: 0.24s;
+}

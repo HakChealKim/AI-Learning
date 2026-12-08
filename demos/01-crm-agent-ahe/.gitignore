@@ -10,3 +10,5 @@ build/
 .DS_Store
 artifacts/traces/*.jsonl
 artifacts/evaluations/pytest_*.json
+web/node_modules/
+web/dist/
