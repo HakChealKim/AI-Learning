@@ -8,15 +8,19 @@ import time
 import uuid
 from typing import Any
 
+from pydantic import ValidationError
+
 from crm_agent.config import ARTIFACTS_DIR, resolve_fault_scenarios
 from crm_agent.middleware.fault_injection import FaultInjector
 from crm_agent.middleware.retry import RetryPolicy
+from crm_agent.middleware.validation import tool_error_from_validation
 from crm_agent.observability.trace import TraceCollector
 from crm_agent.observability.trace_store import TraceStore
 from crm_agent.planner import Plan, build_plan
 from crm_agent.schemas import (
     AnalysisResult,
     CustomerProfile,
+    ErrorType,
     EventType,
     OpportunityListOutput,
     OrderListOutput,
@@ -30,11 +34,69 @@ from crm_agent.tools.order import get_order_list_tool
 from crm_agent.tools.runtime import ToolRuntime
 
 
-def tool_observation(tool_map: dict[str, Any], call: dict[str, Any]) -> str:
+_TRACE_TOOL_NAMES = {
+    "customer_get_profile": "customer.get_profile",
+    "order_list": "order.list",
+    "opportunity_list": "opportunity.list",
+}
+
+
+def _error_payload(exc: ToolError) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "error_type": exc.error_type.value,
+        "message": exc.message,
+        "field": exc.field,
+        "retryable": exc.retryable,
+    }
+
+
+def _record_schema_rejection(
+    tracer: TraceCollector,
+    trace_store: TraceStore | None,
+    *,
+    tool_name: str,
+    args: dict[str, Any] | None,
+    message: str,
+) -> None:
+    """Record a schema rejection that never reached ToolRuntime."""
+    step = tracer.next_step()
+    call_event = tracer.emit(
+        event_type=EventType.TOOL_CALL,
+        status=Status.SUCCESS,
+        tool_name=tool_name,
+        args_summary=args,
+        step=step,
+        attempt=1,
+    )
+    validation_event = tracer.emit(
+        event_type=EventType.VALIDATION,
+        status=Status.FAILED,
+        tool_name=tool_name,
+        args_summary=args,
+        error_type=ErrorType.VALIDATION_ERROR,
+        error_message=message,
+        step=step,
+        attempt=1,
+    )
+    if trace_store is not None:
+        trace_store.append(call_event)
+        trace_store.append(validation_event)
+
+
+def tool_observation(
+    tool_map: dict[str, Any],
+    call: dict[str, Any],
+    *,
+    tracer: TraceCollector | None = None,
+    trace_store: TraceStore | None = None,
+) -> str:
     """Run one model tool call and return a JSON observation.
 
-    ToolError is returned to the model instead of crashing the loop.
-    Retry already happened inside ToolRuntime before the error is raised.
+    ToolError and schema ValidationError are returned to the model instead of
+    crashing the loop. Retry already happened inside ToolRuntime before a
+    ToolError is raised. Schema failures happen before that, so they are not
+    retried here either.
     """
     tool = tool_map.get(call["name"])
     if tool is None:
@@ -43,13 +105,19 @@ def tool_observation(tool_map: dict[str, Any], call: dict[str, Any]) -> str:
         try:
             payload = tool.invoke(call["args"])
         except ToolError as exc:
-            payload = {
-                "ok": False,
-                "error_type": exc.error_type.value,
-                "message": exc.message,
-                "field": exc.field,
-                "retryable": exc.retryable,
-            }
+            payload = _error_payload(exc)
+        except ValidationError as exc:
+            tool_error = tool_error_from_validation(exc)
+            args = call.get("args")
+            if tracer is not None:
+                _record_schema_rejection(
+                    tracer,
+                    trace_store,
+                    tool_name=_TRACE_TOOL_NAMES.get(call["name"], call["name"]),
+                    args=args if isinstance(args, dict) else None,
+                    message=tool_error.message,
+                )
+            payload = _error_payload(tool_error)
     return json.dumps(payload, ensure_ascii=False)
 
 
@@ -341,7 +409,12 @@ def run_llm_interactive(prompt: str) -> str:
         for call in tool_calls:
             messages.append(
                 ToolMessage(
-                    content=tool_observation(tool_map, call),
+                    content=tool_observation(
+                        tool_map,
+                        call,
+                        tracer=tracer,
+                        trace_store=runtime.trace_store,
+                    ),
                     tool_call_id=call["id"],
                 )
             )
