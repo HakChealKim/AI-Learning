@@ -357,7 +357,7 @@ def run_llm_stream(prompt: str) -> str:
     return "".join(chunks)
 
 
-def run_llm_interactive(prompt: str) -> str:
+def run_llm_interactive(prompt: str, *, fault_pack: str | None = None) -> str:
     """Optional LLM + tools path via SiliconFlow (OpenAI-compatible)."""
     from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
@@ -376,7 +376,7 @@ def run_llm_interactive(prompt: str) -> str:
     )
     runtime = ToolRuntime(
         tracer=tracer,
-        fault_injector=FaultInjector([]),
+        fault_injector=FaultInjector(resolve_fault_scenarios(fault_pack)),
         retry_policy=RetryPolicy.from_config(),
         trace_store=TraceStore(),
     )
@@ -446,13 +446,25 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Print AnalysisResult as JSON",
     )
+    parser.add_argument(
+        "--fault-pack",
+        help=(
+            "With --prompt, inject a named scenario pack from config/agent.yaml "
+            "(for example order_timeout_once or order_permission_denied)"
+        ),
+    )
     args = parser.parse_args(argv)
+
+    if args.fault_pack and not args.prompt:
+        parser.error("--fault-pack is only used with --prompt")
+    if args.fault_pack and args.stream:
+        parser.error("--fault-pack does not apply to --stream")
 
     if args.prompt:
         if args.stream:
             run_llm_stream(args.prompt)
         else:
-            print(run_llm_interactive(args.prompt))
+            print(run_llm_interactive(args.prompt, fault_pack=args.fault_pack))
         return
 
     if not args.task:
