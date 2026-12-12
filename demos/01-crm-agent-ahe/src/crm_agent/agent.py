@@ -30,6 +30,29 @@ from crm_agent.tools.order import get_order_list_tool
 from crm_agent.tools.runtime import ToolRuntime
 
 
+def tool_observation(tool_map: dict[str, Any], call: dict[str, Any]) -> str:
+    """Run one model tool call and return a JSON observation.
+
+    ToolError is returned to the model instead of crashing the loop.
+    Retry already happened inside ToolRuntime before the error is raised.
+    """
+    tool = tool_map.get(call["name"])
+    if tool is None:
+        payload: Any = {"error": f"unknown tool {call['name']}"}
+    else:
+        try:
+            payload = tool.invoke(call["args"])
+        except ToolError as exc:
+            payload = {
+                "ok": False,
+                "error_type": exc.error_type.value,
+                "message": exc.message,
+                "field": exc.field,
+                "retryable": exc.retryable,
+            }
+    return json.dumps(payload, ensure_ascii=False)
+
+
 def _new_ids(task_id: str) -> tuple[str, str]:
     trace_id = f"TRACE-{uuid.uuid4().hex[:8].upper()}"
     session_id = f"SESSION-{task_id}-{uuid.uuid4().hex[:6].upper()}"
@@ -316,15 +339,11 @@ def run_llm_interactive(prompt: str) -> str:
             return str(ai.content or "")
 
         for call in tool_calls:
-            tool = tool_map.get(call["name"])
-            if tool is None:
-                observation = json.dumps({"error": f"unknown tool {call['name']}"})
-            else:
-                observation = json.dumps(
-                    tool.invoke(call["args"]), ensure_ascii=False
-                )
             messages.append(
-                ToolMessage(content=observation, tool_call_id=call["id"])
+                ToolMessage(
+                    content=tool_observation(tool_map, call),
+                    tool_call_id=call["id"],
+                )
             )
 
     # Final answer after tool budget.
