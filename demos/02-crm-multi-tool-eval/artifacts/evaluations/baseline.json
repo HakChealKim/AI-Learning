@@ -1,0 +1,2331 @@
+{
+  "name": "baseline",
+  "dataset_version": "2026-03-14.agentbench.v1",
+  "generated_at": "2026-12-14T09:38:36.929550+00:00",
+  "tool_schemas": {
+    "customer.get_profile": {
+      "name": "customer.get_profile",
+      "description": "Get CRM customer profile by id",
+      "parameters": {
+        "examples": [
+          {
+            "customer_id": "CUST-001"
+          }
+        ],
+        "properties": {
+          "customer_id": {
+            "minLength": 1,
+            "title": "Customer Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "title": "CustomerProfileInput",
+        "type": "object"
+      }
+    },
+    "order.list": {
+      "name": "order.list",
+      "description": "List customer orders in a date range",
+      "parameters": {
+        "properties": {
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "start_date": {
+            "title": "Start Date",
+            "type": "string"
+          },
+          "end_date": {
+            "title": "End Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "start_date",
+          "end_date"
+        ],
+        "title": "OrderListInput",
+        "type": "object"
+      }
+    },
+    "opportunity.list": {
+      "name": "opportunity.list",
+      "description": "List customer opportunities by status",
+      "parameters": {
+        "properties": {
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "open",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ],
+        "title": "OpportunityListInput",
+        "type": "object"
+      }
+    }
+  },
+  "metrics": {
+    "tool_selection_accuracy": 1.0,
+    "parameter_accuracy": 1.0,
+    "task_success_rate": 1.0,
+    "evidence_coverage": 1.0,
+    "average_tool_calls": 1.875,
+    "average_latency_ms": 0.0,
+    "total_tasks": 32,
+    "passed_tasks": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009",
+      "E010",
+      "E011",
+      "E012",
+      "E013",
+      "E014",
+      "E015",
+      "E016",
+      "E017",
+      "E018",
+      "E019",
+      "E020",
+      "E021",
+      "E022",
+      "E023",
+      "E024",
+      "E025",
+      "E026",
+      "E027",
+      "E028",
+      "E029",
+      "E030",
+      "E031",
+      "E032"
+    ],
+    "failed_tasks": []
+  },
+  "trajectories": [
+    {
+      "task_id": "E001",
+      "category": "single",
+      "description": "Profile CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile; customer=CUST-001 status=active",
+      "trace_id": "TRACE-89A4BDEF",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E001",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "single",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile; customer=CUST-001 status=active",
+          "trace_id": "TRACE-89A4BDEF",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true,
+              "fact_customer_status": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "evidence_ids": "EVD-6bb34e17"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E002",
+      "category": "single",
+      "description": "Orders CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=orders; orders=2 amount=16500.0",
+      "trace_id": "TRACE-F2D9B18D",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E002",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "single",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=orders; orders=2 amount=16500.0",
+          "trace_id": "TRACE-F2D9B18D",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true,
+              "fact_order_count": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-fe5e2dd4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E003",
+      "category": "single",
+      "description": "Open opps CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=opportunities; opps=1",
+      "trace_id": "TRACE-59950FF9",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E003",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "single",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=opportunities; opps=1",
+          "trace_id": "TRACE-59950FF9",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true,
+              "fact_open_opportunity_count": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-89d7c931"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E004",
+      "category": "single",
+      "description": "Profile CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-002"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-002"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile; customer=CUST-002 status=active",
+      "trace_id": "TRACE-4BA84B02",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E004",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "single",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile; customer=CUST-002 status=active",
+          "trace_id": "TRACE-4BA84B02",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "evidence_ids": "EVD-b0244168"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E005",
+      "category": "single",
+      "description": "Orders CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=orders; orders=1 amount=800.0",
+      "trace_id": "TRACE-1E475302",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E005",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "single",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=orders; orders=1 amount=800.0",
+          "trace_id": "TRACE-1E475302",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-d0376154"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E006",
+      "category": "single",
+      "description": "Opps CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=opportunities; opps=1",
+      "trace_id": "TRACE-0BE2C392",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E006",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "single",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=opportunities; opps=1",
+          "trace_id": "TRACE-0BE2C392",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-b869b88d"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E007",
+      "category": "single",
+      "description": "Profile inactive CUST-003",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-003"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-003"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile; customer=CUST-003 status=inactive",
+      "trace_id": "TRACE-9B96F03A",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E007",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "single",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile; customer=CUST-003 status=inactive",
+          "trace_id": "TRACE-9B96F03A",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true,
+              "fact_customer_status": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "evidence_ids": "EVD-4db16d34"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E008",
+      "category": "single",
+      "description": "Orders CUST-003 empty",
+      "selected_calls": [
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-003",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-003",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=orders; orders=0 amount=0",
+      "trace_id": "TRACE-EF86D26F",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E008",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "single",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=orders; orders=0 amount=0",
+          "trace_id": "TRACE-EF86D26F",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true,
+              "fact_order_count": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-d85ec5bd"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E009",
+      "category": "dual",
+      "description": "Profile+Orders CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile_orders; customer=CUST-001 status=active; orders=2 amount=16500.0",
+      "trace_id": "TRACE-72AD9985",
+      "steps_used": 2,
+      "score": {
+        "task_id": "E009",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "category": "dual",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile_orders; customer=CUST-001 status=active; orders=2 amount=16500.0",
+          "trace_id": "TRACE-72AD9985",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-98eab114,EVD-719dc46e"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E010",
+      "category": "dual",
+      "description": "Profile+Opps CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile_opps; customer=CUST-001 status=active; opps=1",
+      "trace_id": "TRACE-F940C63F",
+      "steps_used": 2,
+      "score": {
+        "task_id": "E010",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "category": "dual",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile_opps; customer=CUST-001 status=active; opps=1",
+          "trace_id": "TRACE-F940C63F",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-67bfce60,EVD-dbb14b0a"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E011",
+      "category": "dual",
+      "description": "Orders+Opps CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=orders_opps; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+      "trace_id": "TRACE-C84F4C38",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E011",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "dual",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=orders_opps; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+          "trace_id": "TRACE-C84F4C38",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-8d15704f,EVD-68c065f8,EVD-8426a17e"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E012",
+      "category": "dual",
+      "description": "Profile+Orders CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile_orders; customer=CUST-002 status=active; orders=1 amount=800.0",
+      "trace_id": "TRACE-BDC5FC05",
+      "steps_used": 2,
+      "score": {
+        "task_id": "E012",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "category": "dual",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile_orders; customer=CUST-002 status=active; orders=1 amount=800.0",
+          "trace_id": "TRACE-BDC5FC05",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-0133308a,EVD-92e85ac7"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E013",
+      "category": "dual",
+      "description": "Profile+Opps CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile_opps; customer=CUST-002 status=active; opps=1",
+      "trace_id": "TRACE-534B8DCA",
+      "steps_used": 2,
+      "score": {
+        "task_id": "E013",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "category": "dual",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile_opps; customer=CUST-002 status=active; opps=1",
+          "trace_id": "TRACE-534B8DCA",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-a3adb396,EVD-a7ac9cee"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E014",
+      "category": "dual",
+      "description": "Profile+Orders CUST-003",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-003"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-003",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-003"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-003",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile_orders; customer=CUST-003 status=inactive; orders=0 amount=0",
+      "trace_id": "TRACE-B45E6EFE",
+      "steps_used": 2,
+      "score": {
+        "task_id": "E014",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "category": "dual",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile_orders; customer=CUST-003 status=inactive; orders=0 amount=0",
+          "trace_id": "TRACE-B45E6EFE",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-d12d1b63,EVD-5ecd152a"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E015",
+      "category": "dual",
+      "description": "Narrow window orders after profile",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-11-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-11-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile_orders; customer=CUST-001 status=active; orders=1 amount=4500.0",
+      "trace_id": "TRACE-5973A38D",
+      "steps_used": 2,
+      "score": {
+        "task_id": "E015",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "category": "dual",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile_orders; customer=CUST-001 status=active; orders=1 amount=4500.0",
+          "trace_id": "TRACE-5973A38D",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true,
+              "fact_order_count": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-3cca0261,EVD-1503e28e"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E016",
+      "category": "dual",
+      "description": "Closed opps filter after profile",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "closed"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "closed"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=profile_opps; customer=CUST-001 status=active; opps=1",
+      "trace_id": "TRACE-A1666548",
+      "steps_used": 2,
+      "score": {
+        "task_id": "E016",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "category": "dual",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=profile_opps; customer=CUST-001 status=active; opps=1",
+          "trace_id": "TRACE-A1666548",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-d8461e66,EVD-c04b25bd"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E017",
+      "category": "triple",
+      "description": "Full summary CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=summary; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+      "trace_id": "TRACE-17A363F1",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E017",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "triple",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=summary; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+          "trace_id": "TRACE-17A363F1",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true,
+              "fact_open_opportunity_count": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-5c867b4e,EVD-03f13b68,EVD-7b4743a0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E018",
+      "category": "triple",
+      "description": "Analyze CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=analyze; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+      "trace_id": "TRACE-2FDFE1CA",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E018",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "triple",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=analyze; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+          "trace_id": "TRACE-2FDFE1CA",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-7a2bf376,EVD-9b9a084d,EVD-f37b33c4"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E019",
+      "category": "triple",
+      "description": "Summary CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=summary; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+      "trace_id": "TRACE-41ED891C",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E019",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "triple",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=summary; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+          "trace_id": "TRACE-41ED891C",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-a96784f2,EVD-ec0cafaa,EVD-c1ba8fcb"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E020",
+      "category": "triple",
+      "description": "Analyze CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=analyze; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+      "trace_id": "TRACE-67EFCF98",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E020",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "triple",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=analyze; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+          "trace_id": "TRACE-67EFCF98",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-5282754e,EVD-52aa3b2a,EVD-9f02083d"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E021",
+      "category": "triple",
+      "description": "Summary CUST-001 all opps",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "all"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "all"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=summary; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=2",
+      "trace_id": "TRACE-2724A0FF",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E021",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "triple",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=summary; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=2",
+          "trace_id": "TRACE-2724A0FF",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-2047f808,EVD-0f1a07a6,EVD-f77be1e2"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E022",
+      "category": "triple",
+      "description": "Analyze CUST-001 narrow orders",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-10-01",
+            "end_date": "2026-10-31"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-10-01",
+            "end_date": "2026-10-31"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=analyze; customer=CUST-001 status=active; orders=1 amount=12000.0; opps=1",
+      "trace_id": "TRACE-9E22008F",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E022",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "triple",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=analyze; customer=CUST-001 status=active; orders=1 amount=12000.0; opps=1",
+          "trace_id": "TRACE-9E22008F",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-0ad198d8,EVD-df36c28c,EVD-11457741"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E023",
+      "category": "dynamic",
+      "description": "Skip pipeline when inactive",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-003"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-003"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=dynamic_active_pipeline; customer=CUST-003 status=inactive; stop=inactive_customer_short_circuit",
+      "trace_id": "TRACE-7E0CF118",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E023",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "dynamic",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": "inactive_customer_short_circuit",
+          "summary": "intent=dynamic_active_pipeline; customer=CUST-003 status=inactive; stop=inactive_customer_short_circuit",
+          "trace_id": "TRACE-7E0CF118",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "evidence_ids": "EVD-a05ef679"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E024",
+      "category": "dynamic",
+      "description": "Active pipeline CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=dynamic_active_pipeline; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+      "trace_id": "TRACE-957FBF8F",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E024",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "dynamic",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=dynamic_active_pipeline; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+          "trace_id": "TRACE-957FBF8F",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-00660410,EVD-96c32c70,EVD-b81e24f5"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E025",
+      "category": "dynamic",
+      "description": "High-value gate pass CUST-001",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-001"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=dynamic_high_value; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+      "trace_id": "TRACE-72743996",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E025",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "dynamic",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=dynamic_high_value; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+          "trace_id": "TRACE-72743996",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-68c6e8aa,EVD-f3e1871b,EVD-06a4d2bf"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E026",
+      "category": "dynamic",
+      "description": "High-value gate block CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=dynamic_high_value; customer=CUST-002 status=active; orders=1 amount=800.0; stop=order_total_below_threshold",
+      "trace_id": "TRACE-064E5A33",
+      "steps_used": 2,
+      "score": {
+        "task_id": "E026",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "category": "dynamic",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": "order_total_below_threshold",
+          "summary": "intent=dynamic_high_value; customer=CUST-002 status=active; orders=1 amount=800.0; stop=order_total_below_threshold",
+          "trace_id": "TRACE-064E5A33",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-2f7a2ead,EVD-631b59c3"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E027",
+      "category": "dynamic",
+      "description": "Active pipeline CUST-002",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-002"
+          }
+        },
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        },
+        {
+          "tool_name": "opportunity.list",
+          "required_args": {
+            "customer_id": "CUST-002",
+            "status": "open"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=dynamic_active_pipeline; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+      "trace_id": "TRACE-0841201F",
+      "steps_used": 3,
+      "score": {
+        "task_id": "E027",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "category": "dynamic",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=dynamic_active_pipeline; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+          "trace_id": "TRACE-0841201F",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "profile_facts": "customer.get_profile",
+              "order_facts": "order.list",
+              "opportunity_facts": "opportunity.list",
+              "evidence_ids": "EVD-66cfb3cb,EVD-59c74d2b,EVD-70a4b56f"
+            }
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E028",
+      "category": "failure",
+      "description": "Missing customer",
+      "selected_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "args": {
+            "customer_id": "CUST-999"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "customer.get_profile",
+          "required_args": {
+            "customer_id": "CUST-999"
+          }
+        }
+      ],
+      "outcome": "failed",
+      "summary": "Stopped (not_found): Customer 'CUST-999' not found",
+      "trace_id": "TRACE-5BECFC41",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E028",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "failure",
+        "details": {
+          "outcome": "failed",
+          "error_type": "not_found",
+          "stop_reason": "not_found",
+          "summary": "Stopped (not_found): Customer 'CUST-999' not found",
+          "trace_id": "TRACE-5BECFC41",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {}
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E029",
+      "category": "failure",
+      "description": "Order permission denied",
+      "selected_calls": [
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "failed",
+      "summary": "Stopped (permission_error): Permission denied",
+      "trace_id": "TRACE-1CF2EA92",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E029",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "failure",
+        "details": {
+          "outcome": "failed",
+          "error_type": "permission_error",
+          "stop_reason": "permission_error",
+          "summary": "Stopped (permission_error): Permission denied",
+          "trace_id": "TRACE-1CF2EA92",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {}
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E030",
+      "category": "failure",
+      "description": "Order invalid date injection",
+      "selected_calls": [
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "failed",
+      "summary": "Stopped (validation_error): Value error, Date must be YYYY-MM-DD, got 'not-a-date'",
+      "trace_id": "TRACE-8C498CB3",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E030",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "failure",
+        "details": {
+          "outcome": "failed",
+          "error_type": "validation_error",
+          "stop_reason": "validation_error",
+          "summary": "Stopped (validation_error): Value error, Date must be YYYY-MM-DD, got 'not-a-date'",
+          "trace_id": "TRACE-8C498CB3",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {}
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E031",
+      "category": "failure",
+      "description": "Inverted date range",
+      "selected_calls": [
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-12-01",
+            "end_date": "2026-09-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-12-01",
+            "end_date": "2026-09-01"
+          }
+        }
+      ],
+      "outcome": "failed",
+      "summary": "Stopped (validation_error): Value error, start_date must not be later than end_date",
+      "trace_id": "TRACE-09465FC5",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E031",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "failure",
+        "details": {
+          "outcome": "failed",
+          "error_type": "validation_error",
+          "stop_reason": "validation_error",
+          "summary": "Stopped (validation_error): Value error, start_date must not be later than end_date",
+          "trace_id": "TRACE-09465FC5",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {}
+          }
+        }
+      }
+    },
+    {
+      "task_id": "E032",
+      "category": "failure",
+      "description": "Timeout once then recover",
+      "selected_calls": [
+        {
+          "tool_name": "order.list",
+          "args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "gold_calls": [
+        {
+          "tool_name": "order.list",
+          "required_args": {
+            "customer_id": "CUST-001",
+            "start_date": "2026-09-01",
+            "end_date": "2026-12-01"
+          }
+        }
+      ],
+      "outcome": "success",
+      "summary": "intent=orders; orders=2 amount=16500.0",
+      "trace_id": "TRACE-13629FA6",
+      "steps_used": 1,
+      "score": {
+        "task_id": "E032",
+        "passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "category": "failure",
+        "details": {
+          "outcome": "success",
+          "error_type": null,
+          "stop_reason": null,
+          "summary": "intent=orders; orders=2 amount=16500.0",
+          "trace_id": "TRACE-13629FA6",
+          "verification": {
+            "passed": true,
+            "checks": {
+              "order_total_ok": true,
+              "opportunity_status_ok": true
+            },
+            "unsupported": [],
+            "evidence_map": {
+              "order_facts": "order.list",
+              "evidence_ids": "EVD-df7f06b3"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "failures": []
+}

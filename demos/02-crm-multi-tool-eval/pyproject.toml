@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crm-multi-tool-eval"
+version = "0.2.0"
+description = "CRM multi-MCP AgentBench-style evaluation (tool selection, verifier, 32-task suite)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain-core>=0.3.0",
+  "langchain-openai>=0.2.0",
+  "openai>=1.40.0",
+  "python-dotenv>=1.0.0",
+  "pydantic>=2.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+crm-eval-agent = "crm_eval.cli:main"
+crm-eval-run = "crm_eval.evaluation.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

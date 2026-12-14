@@ -1,0 +1,21 @@
+agent:
+  max_steps: 8
+  mode: reactive  # reactive | llm
+
+retry:
+  max_retries: 2
+  retryable_errors: [timeout, connection_error]
+
+fault_packs:
+  order_timeout_once:
+    - tool_name: order.list
+      error_type: timeout
+      fail_first_n_attempts: 1
+  order_permission:
+    - tool_name: order.list
+      error_type: permission_error
+      fail_first_n_attempts: 99
+  order_bad_date:
+    - tool_name: order.list
+      error_type: validation_error
+      invalid_field: start_date
