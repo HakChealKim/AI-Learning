@@ -8,15 +8,19 @@ import time
 import uuid
 from typing import Any
 
+from pydantic import ValidationError
+
 from crm_agent.config import ARTIFACTS_DIR, resolve_fault_scenarios
 from crm_agent.middleware.fault_injection import FaultInjector
 from crm_agent.middleware.retry import RetryPolicy
+from crm_agent.middleware.validation import tool_error_from_validation
 from crm_agent.observability.trace import TraceCollector
 from crm_agent.observability.trace_store import TraceStore
 from crm_agent.planner import Plan, build_plan
 from crm_agent.schemas import (
     AnalysisResult,
     CustomerProfile,
+    ErrorType,
     EventType,
     OpportunityListOutput,
     OrderListOutput,
@@ -28,6 +32,93 @@ from crm_agent.tools.customer import get_customer_profile_tool
 from crm_agent.tools.opportunity import get_opportunity_list_tool
 from crm_agent.tools.order import get_order_list_tool
 from crm_agent.tools.runtime import ToolRuntime
+
+
+_TRACE_TOOL_NAMES = {
+    "customer_get_profile": "customer.get_profile",
+    "order_list": "order.list",
+    "opportunity_list": "opportunity.list",
+}
+
+
+def _error_payload(exc: ToolError) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "error_type": exc.error_type.value,
+        "message": exc.message,
+        "field": exc.field,
+        "retryable": exc.retryable,
+    }
+
+
+def _record_schema_rejection(
+    tracer: TraceCollector,
+    trace_store: TraceStore | None,
+    *,
+    tool_name: str,
+    args: dict[str, Any] | None,
+    message: str,
+) -> None:
+    """Record a schema rejection that never reached ToolRuntime."""
+    step = tracer.next_step()
+    call_event = tracer.emit(
+        event_type=EventType.TOOL_CALL,
+        status=Status.SUCCESS,
+        tool_name=tool_name,
+        args_summary=args,
+        step=step,
+        attempt=1,
+    )
+    validation_event = tracer.emit(
+        event_type=EventType.VALIDATION,
+        status=Status.FAILED,
+        tool_name=tool_name,
+        args_summary=args,
+        error_type=ErrorType.VALIDATION_ERROR,
+        error_message=message,
+        step=step,
+        attempt=1,
+    )
+    if trace_store is not None:
+        trace_store.append(call_event)
+        trace_store.append(validation_event)
+
+
+def tool_observation(
+    tool_map: dict[str, Any],
+    call: dict[str, Any],
+    *,
+    tracer: TraceCollector | None = None,
+    trace_store: TraceStore | None = None,
+) -> str:
+    """Run one model tool call and return a JSON observation.
+
+    ToolError and schema ValidationError are returned to the model instead of
+    crashing the loop. Retry already happened inside ToolRuntime before a
+    ToolError is raised. Schema failures happen before that, so they are not
+    retried here either.
+    """
+    tool = tool_map.get(call["name"])
+    if tool is None:
+        payload: Any = {"error": f"unknown tool {call['name']}"}
+    else:
+        try:
+            payload = tool.invoke(call["args"])
+        except ToolError as exc:
+            payload = _error_payload(exc)
+        except ValidationError as exc:
+            tool_error = tool_error_from_validation(exc)
+            args = call.get("args")
+            if tracer is not None:
+                _record_schema_rejection(
+                    tracer,
+                    trace_store,
+                    tool_name=_TRACE_TOOL_NAMES.get(call["name"], call["name"]),
+                    args=args if isinstance(args, dict) else None,
+                    message=tool_error.message,
+                )
+            payload = _error_payload(tool_error)
+    return json.dumps(payload, ensure_ascii=False)
 
 
 def _new_ids(task_id: str) -> tuple[str, str]:
@@ -266,7 +357,7 @@ def run_llm_stream(prompt: str) -> str:
     return "".join(chunks)
 
 
-def run_llm_interactive(prompt: str) -> str:
+def run_llm_interactive(prompt: str, *, fault_pack: str | None = None) -> str:
     """Optional LLM + tools path via SiliconFlow (OpenAI-compatible)."""
     from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 
@@ -285,7 +376,7 @@ def run_llm_interactive(prompt: str) -> str:
     )
     runtime = ToolRuntime(
         tracer=tracer,
-        fault_injector=FaultInjector([]),
+        fault_injector=FaultInjector(resolve_fault_scenarios(fault_pack)),
         retry_policy=RetryPolicy.from_config(),
         trace_store=TraceStore(),
     )
@@ -316,15 +407,16 @@ def run_llm_interactive(prompt: str) -> str:
             return str(ai.content or "")
 
         for call in tool_calls:
-            tool = tool_map.get(call["name"])
-            if tool is None:
-                observation = json.dumps({"error": f"unknown tool {call['name']}"})
-            else:
-                observation = json.dumps(
-                    tool.invoke(call["args"]), ensure_ascii=False
-                )
             messages.append(
-                ToolMessage(content=observation, tool_call_id=call["id"])
+                ToolMessage(
+                    content=tool_observation(
+                        tool_map,
+                        call,
+                        tracer=tracer,
+                        trace_store=runtime.trace_store,
+                    ),
+                    tool_call_id=call["id"],
+                )
             )
 
     # Final answer after tool budget.
@@ -354,13 +446,25 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Print AnalysisResult as JSON",
     )
+    parser.add_argument(
+        "--fault-pack",
+        help=(
+            "With --prompt, inject a named scenario pack from config/agent.yaml "
+            "(for example order_timeout_once or order_permission_denied)"
+        ),
+    )
     args = parser.parse_args(argv)
+
+    if args.fault_pack and not args.prompt:
+        parser.error("--fault-pack is only used with --prompt")
+    if args.fault_pack and args.stream:
+        parser.error("--fault-pack does not apply to --stream")
 
     if args.prompt:
         if args.stream:
             run_llm_stream(args.prompt)
         else:
-            print(run_llm_interactive(args.prompt))
+            print(run_llm_interactive(args.prompt, fault_pack=args.fault_pack))
         return
 
     if not args.task:
