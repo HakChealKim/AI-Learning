@@ -16,13 +16,19 @@ This repo implements the MVP from `CRM-Agent-AHE-Exercise.md` with **LangChain S
 
 ## Web playground
 
-Interactive browser UI (sample CRM data, same T001–T010 harness):
+Published app shell with a **demo registry** (`web/src/demos/registry.ts`):
+
+- Week 01: interactive AHE harness playground
+- Week 02: online baseline eval viewer (metrics, trajectories, report)
+
+Add a weekly demo by creating `DemoNN*.tsx` and appending one entry to the registry.
 
 ```bash
 cd web
 npm install
 npm run dev
 ```
+
 
 ## Quick start (Python lab)
 
