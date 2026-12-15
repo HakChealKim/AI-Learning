@@ -31,7 +31,7 @@
 |------|--------|----------|
 | Task Success Rate | ✅ | `metrics.task_success_rate=1.0`；定义含选工具/参数/期望 outcome+verifier，不只是无异常结束 |
 | Tool Selection Accuracy | ✅ | `tool_selection_accuracy=1.0` |
-| Parameter Accuracy | ✅ | `parameter_accuracy=1.0`；已核 E015/016/017/022/E031（见 §5）；**不校验业务合法性** |
+| Parameter Accuracy | ✅ | 已核 E015/016/017/022/031 |
 | Evidence Coverage | 半有 | 有字段且=1.0，但是 `evidence_ids/成功工具数`；E031 verify 空通过是具体线索（见 §5）→ Day5 加深 |
 | Tool Calls / Task | 半有 | 有 `average_tool_calls=1.875`；有分布观察（见下）；无无效调用率指标 |
 | Latency | 半有 | 有 `average_latency_ms=0.0`（本地 mock）；无按类别汇总 |
