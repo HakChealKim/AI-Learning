@@ -35,7 +35,7 @@
 | Evidence Coverage | 半有 | 有字段且=1.0，但是 `evidence_ids/成功工具数`；E031 verify 空通过是具体线索（见 §5）→ Day5 加深 |
 | Tool Calls / Task | 半有 | 有 `average_tool_calls=1.875`；有分布观察（见下）；无无效调用率指标 |
 | Latency | 半有 | 有 `average_latency_ms=0.0`（本地 mock）；无按类别汇总 |
-| Recovery Rate | ❌ | `baseline.json` 的 `metrics` **无** `recovery_rate`（`"recovery_rate" in m` → False）；`metrics.py` 的 `SuiteMetrics` / `aggregate` 也无 recovery 字段 → **缺口** |
+| Recovery Rate | ❌ | E032 可手工观察恢复，缺 suite 指标；补 429/冲突/格式 |
 
 ### metrics key 清单
 
