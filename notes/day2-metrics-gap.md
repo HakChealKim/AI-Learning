@@ -108,19 +108,85 @@ E031 的 gold 本身就是非法日期，故仍可 `param_ok=True`。
 
 ---
 
-## 6. 待补（TODO）
+## 6. 实验：故障覆盖与恢复（已完成）
+
+### 6.1 现有 fault_packs 与覆盖
+
+现有包：`order_timeout_once`、`order_permission`、`order_bad_date`。
+
+| 类型 | 覆盖 |
+|------|------|
+| 超时 | E032（可恢复 → success） |
+| 权限 | E029（`permission_error` → failed） |
+| 参数错误 | E030、E031（`validation_error`） |
+| 资源不存在 | E028（`not_found`） |
+| 空结果对照 | E008（CUST-003 空订单）、E023（inactive 跳过管线） |
+| 429 限流 | **缺失**（无故障包） |
+| 冲突 409 | **缺失** |
+| 格式异常 | **缺失** |
+
+### 6.2 429 说明与建议故障包
+
+429 = HTTP Too Many Requests：临时性、**可重试**，宜按 `Retry-After` 退避。
+
+| 错误 | 重试？ |
+|------|--------|
+| 429 | 可重试（退避） |
+| 超时 | 可重试 |
+| 401/403 | 不可重试 |
+| 400/422 | 不可重试 |
+
+建议新增：`order_rate_limited_once`（第一次 429，第二次正常），扩大可恢复样本。
+
+### 6.3 E032 Trace：已有恢复机制
+
+Trace：`TRACE-FC04CEA9` 事件序列：
+
+1. step3 `tool_call`  
+2. `validation(success)`  
+3. `tool_result(failed, timeout, attempt=1)`  
+4. `retry(retrying, timeout)`  
+5. `validation(success, attempt=2)`  
+6. `tool_result(success, attempt=2)`  
+7. step4 `verify`  
+8. step5 `task_end success`  
+
+结论：
+
+- 系统**已有**超时重试恢复；trace 已记 `retry` 与 `attempt`。  
+- Recovery Rate 缺的是**度量**，不是机制。  
+- `task_end` / `verify` 的 `attempt` 仍为 1 → `attempt` 是**单次工具调用级**，不是任务级。
+
+### 6.4 Recovery Rate 草案
+
+- **分母**：出现过可重试故障的任务数（`tool_result` failed，且 `error_type` ∈ timeout / 429 等）  
+- **分子**：其中 `task_end` 为 success 的任务数  
+
+当前分母实质上只有 E032 → 需补 429、冲突、格式异常故障包以扩大样本。
+
+### 6.5 待核：重试是否计入 Tool Calls
+
+TODO：核对 E032 的重试是否计入 `average_tool_calls`。  
+baseline 平均 1.875，疑似只统计 `selected_calls`，**未含** Runtime 内重试次数。
+
+---
+
+## 7. 待补（TODO）
 
 - [ ] Evidence Coverage：已有线索（§5.5 空通过 / 事件状态）；仍需加深「结论↔证据」与 Day5  
-- [ ] 故障：429、冲突、格式异常三类未覆盖  
+- [ ] 故障：429、冲突、格式异常三类未覆盖（建议先加 `order_rate_limited_once`）  
 - [ ] 与 AgentBench FC 五环境对照表  
 - [x] 人工抽 5 题核参数（E015/E016/E017/E022/E031，见 §5）  
-- [ ] 在 `SuiteMetrics`/`aggregate` 补 Recovery Rate（或 Day5 一并做）；可基于 trace `attempt`  
+- [x] 故障覆盖与 E032 恢复机制核对（见 §6）；Suite 级 Recovery Rate 度量仍缺  
+- [ ] 在 `SuiteMetrics`/`aggregate` 落地 Recovery Rate 草案（§6.4）；可基于 trace `retry`/`attempt`  
+- [ ] 核对 E032 重试是否计入 `average_tool_calls`（疑似只计 `selected_calls`）  
 - [ ] 补参数合法性检查（与 Parameter Accuracy 金标比对分开）
 
-## 7. 检查点
+## 8. 检查点
 
 - [x] 七项指标已对照 `baseline.json` + `metrics.py` 标出有/无  
 - [x] 人工核参（含 E031 预期失败）  
-- [ ] Evidence / Recovery：Recovery 明确缺失；Evidence 半有 + §5.5 线索 → Day5 补  
+- [x] 故障覆盖清单 + E032 恢复 / Recovery 草案（§6）  
+- [ ] Evidence / Recovery：Recovery **机制有、度量无**；Evidence 半有 + §5.5 线索 → Day5 补  
 - [ ] 两个「业务成功但证据不足」风险场景  
 - [x] 写明：论文指标与 CRM 指标分开统计
