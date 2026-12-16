@@ -32,7 +32,7 @@
 | Task Success Rate | ✅ | `metrics.task_success_rate=1.0`；定义含选工具/参数/期望 outcome+verifier，不只是无异常结束 |
 | Tool Selection Accuracy | ✅ | `tool_selection_accuracy=1.0` |
 | Parameter Accuracy | ✅ | 已核 E015/016/017/022/031 |
-| Evidence Coverage | 半有 | 有字段且=1.0，但是 `evidence_ids/成功工具数`；E031 verify 空通过是具体线索（见 §5）→ Day5 加深 |
+| Evidence Coverage | 半有 | E001 空通过：未调用工具仍 ok |
 | Tool Calls / Task | 半有 | 有 `average_tool_calls=1.875`；有分布观察（见下）；无无效调用率指标 |
 | Latency | 半有 | 有 `average_latency_ms=0.0`（本地 mock）；无按类别汇总 |
 | Recovery Rate | ❌ | E032 可手工观察恢复，缺 suite 指标；补 429/冲突/格式 |
@@ -171,9 +171,20 @@ baseline 平均 1.875，疑似只统计 `selected_calls`，**未含** Runtime �
 
 ---
 
+## 6.6 实验补充：E001 Evidence Coverage 空通过
+
+- 任务 E001：只调 `customer.get_profile`，**未查**订单 / 商机。  
+- 但 `checks` 里 `order_total_ok` 与 `opportunity_status_ok` 仍为 **True**。  
+- `evidence_map` 只有 `profile_facts`（无 order/opportunity 证据）。  
+
+结论：Evidence Coverage **已有字段**，但缺少「应查未查」扣分——期望未设时检查默认放行，形成空通过。  
+（与 §5.5 E031 无订单数据仍 ok 同源；E001 更直接展示「单工具题上的空通过」。）
+
+---
+
 ## 7. 待补（TODO）
 
-- [ ] Evidence Coverage：已有线索（§5.5 空通过 / 事件状态）；仍需加深「结论↔证据」与 Day5  
+- [ ] Evidence Coverage：已有线索（§5.5、**§6.6 E001 空通过**）；缺「应查未查」扣分；Day5 加深「结论↔证据」  
 - [ ] 故障：429、冲突、格式异常三类未覆盖（建议先加 `order_rate_limited_once`）  
 - [ ] 与 AgentBench FC 五环境对照表  
 - [x] 人工抽 5 题核参数（E015/E016/E017/E022/E031，见 §5）  
@@ -187,6 +198,6 @@ baseline 平均 1.875，疑似只统计 `selected_calls`，**未含** Runtime �
 - [x] 七项指标已对照 `baseline.json` + `metrics.py` 标出有/无  
 - [x] 人工核参（含 E031 预期失败）  
 - [x] 故障覆盖清单 + E032 恢复 / Recovery 草案（§6）  
-- [ ] Evidence / Recovery：Recovery **机制有、度量无**；Evidence 半有 + §5.5 线索 → Day5 补  
+- [ ] Evidence / Recovery：Recovery **机制有、度量无**；Evidence 半有 + §5.5 / §6.6（E001 空通过）→ Day5 补  
 - [ ] 两个「业务成功但证据不足」风险场景  
 - [x] 写明：论文指标与 CRM 指标分开统计
