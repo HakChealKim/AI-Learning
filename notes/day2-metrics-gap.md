@@ -3,11 +3,12 @@
 > demo：`demos/02-crm-multi-tool-eval`  
 > 数据集：`2026-03-14.agentbench.v1`（32 题）  
 > 命令：`python3 -m crm_eval.evaluation.runner --name baseline`  
-> 提醒：论文成功率 ≠ CRM 自定义指标，分开统计。
+> 提醒：**论文成功率 ≠ CRM 自定义指标，分开统计。**  
+> 状态：实验 6 终稿（保留实验 1–5 结论并补齐模板缺口）
 
 ---
 
-## 1. Baseline 结果（已完成）
+## 1. Baseline 结果
 
 | 项 | 值 |
 |----|-----|
@@ -23,18 +24,53 @@
 
 产物：`artifacts/evaluations/baseline.json`、`artifacts/reports/baseline_EXPERIMENT_REPORT.md`。
 
+解读：全部 100% 只说明 **happy path / 规则策略** 通过，不能当成 LLM 能力；`latency=0` 因本地 mock。
+
 ---
 
-## 2. 指标覆盖矩阵（已完成核对）
+## 2. 数据集分布
+
+| 类别 | 题数 |
+|------|------|
+| single | 8 |
+| dual | 8 |
+| triple | 6 |
+| dynamic | 5 |
+| failure | 5 |
+| **合计** | **32** |
+
+### dynamic（5）
+
+| 题号 | 描述 |
+|------|------|
+| E023 | Skip pipeline when inactive |
+| E024 | Active pipeline CUST-001 |
+| E025 | High-value gate pass CUST-001 |
+| E026 | High-value gate block CUST-002 |
+| E027 | Active pipeline CUST-002 |
+
+### failure（5）
+
+| 题号 | 描述 |
+|------|------|
+| E028 | Missing customer |
+| E029 | Order permission denied |
+| E030 | Order invalid date injection |
+| E031 | Inverted date range |
+| E032 | Timeout once then recover |
+
+---
+
+## 3. 指标覆盖矩阵
 
 | 指标 | 已有？ | 今日结论 |
 |------|--------|----------|
-| Task Success Rate | ✅ | `metrics.task_success_rate=1.0`；定义含选工具/参数/期望 outcome+verifier，不只是无异常结束 |
+| Task Success Rate | ✅ | `task_success_rate=1.0`；含选工具/参数/期望 outcome+verifier，不只是无异常结束 |
 | Tool Selection Accuracy | ✅ | `tool_selection_accuracy=1.0` |
-| Parameter Accuracy | ✅ | 已核 E015/016/017/022/031 |
-| Evidence Coverage | 半有 | E001 未调也放行 + E017 仅工具级 map（无 order_id/结论句） |
-| Tool Calls / Task | 半有 | 有 `average_tool_calls=1.875`；有分布观察（见下）；无无效调用率指标 |
-| Latency | 半有 | 有 `average_latency_ms=0.0`（本地 mock）；无按类别汇总 |
+| Parameter Accuracy | ✅ | 已核 E015/016/017/022/031；只比对 gold，不校验业务合法性 |
+| Evidence Coverage | 半有 | E001 未调也放行 + E017 仅工具级 map（无 order_id/结论句）→ Day5 |
+| Tool Calls / Task | 半有 | 均值 1.875；峰值 3（dynamic/triple）；**重试不计**入 selected_calls |
+| Latency | 半有 | `average_latency_ms=0.0`（mock）；无按类别汇总 |
 | Recovery Rate | ❌ | E032 可手工观察恢复，缺 suite 指标；补 429/冲突/格式 |
 
 ### metrics key 清单
@@ -43,11 +79,9 @@
 
 `average_latency_ms` · `average_tool_calls` · `evidence_coverage` · `failed_tasks` · `parameter_accuracy` · `passed_tasks` · `task_success_rate` · `tool_selection_accuracy` · `total_tasks`
 
-缺口位置：`src/crm_eval/evaluation/metrics.py` 的 `SuiteMetrics` 与 `aggregate`。
+**无** `recovery_rate`。缺口位置：`metrics.py` 的 `SuiteMetrics` / `aggregate`。
 
----
-
-## 3. Tool Calls / Task 分布（已完成）
+### Tool Calls 分布（摘录）
 
 | 极值 | 题号 | 类别 |
 |------|------|------|
@@ -55,157 +89,121 @@
 | 最多 3 步 | E022、E021 | triple |
 | 最少 1 步 | E001 等 | single |
 
-步数随类别递增，与平均值 ≈1.88 吻合。
+步数随类别递增，与均值 ≈1.88 吻合。
 
 ---
 
-## 4. 解读（已完成）
+## 4. 故障注入覆盖
 
-- 全部 100% 只说明 **happy path / 规则策略** 通过，不能当成 LLM 能力。  
-- 本 baseline 路径下故障注入未体现在「失败重试统计」里：无 Recovery Rate；E032 类恢复藏在 Runtime 重试，suite 指标看不出。  
-- `latency=0.0ms`：工具是本地 mock，无真实 IO。  
-- 注入 429 / 超时后，步数可能超过 3；此时 **Tool Calls/Task** 与 **Recovery Rate** 才有区分度。
+现有 fault_packs：`order_timeout_once`、`order_permission`、`order_bad_date`。
 
----
+| 类型 | 有无 | 题号/pack |
+|------|------|-----------|
+| timeout | ✅ | E032 / `order_timeout_once`（可恢复 → success） |
+| 429 | ❌ | 无；建议 `order_rate_limited_once` |
+| 401·403 | ✅ 类比 | E029 / `order_permission`（`permission_error`） |
+| 参数错误 | ✅ | E030 `order_bad_date`、E031 反转日期 |
+| 空结果 | 弱 | E008 空订单、E023 inactive 短路 |
+| 冲突 | ❌ | 无（两源数字打架） |
+| 格式异常 | ❌ | 无（坏 JSON / 缺字段） |
+| not_found | ✅ | E028（清单外但有用） |
 
-## 5. 实验：参数检查与 E031（已完成）
-
-### 5.1 四题参数对齐
-
-E015 / E016 / E017 / E022：实际调用与 gold **完全一致**，`param_ok=True`。
-
-### 5.2 E031：故意的预期失败
-
-- 类别：`failure`；描述：Inverted date range。  
-- Agent 传入：`start_date=2026-12-01`，`end_date=2026-09-01`。  
-- 工具返回：`validation_error`（`start_date must not be later than end_date`）。  
-- 数据集（`src/crm_eval/evaluation/dataset.py` 约第 113 行）：`expect_success=False`、`expect_error_type="validation_error"`、`success_on_expected_failure=True`。  
-
-因此：正确触发校验错误即判**评测通过**。这解释了 baseline `task_success_rate=100%`，但 E031 的 `outcome` 仍为 `failed`（业务执行失败 ≠ 评测失败）。
-
-### 5.3 结论一：Parameter Accuracy 的边界
-
-Parameter Accuracy 只比实际参数与 gold 的 `required_args` 是否一致，**不校验参数业务合法性**。  
-E031 的 gold 本身就是非法日期，故仍可 `param_ok=True`。  
-→ 后续需补**参数合法性检查**（与「对上金标」分开记账）。
-
-### 5.4 结论二：与 Recovery Rate 的关系
-
-`artifacts/traces/TRACE-*.jsonl` 中，E031 只有 `attempt=1`：遇到 `validation_error` 后**没有**修正日期再试，直接 `task_end` 失败。  
-这正是 Recovery Rate 要衡量的行为；trace 已有 `attempt` 字段，可用于后续统计。
-
-### 5.5 Trace 观察：事件状态与「空通过」
-
-同一次调用里：
-
-- `tool_call` 事件 `status=success`  
-- 紧接着 `validation` 事件 `status=failed`  
-
-事件状态矛盾 → 统计工具失败率应以 **`validation`（及失败的 `tool_result`）为准**，不要只看 `tool_call`。
-
-另：没有拿到订单数据时，`verify` 里 `order_total_ok`、`opportunity_status_ok` 仍为 `true`，`unsupported_claims` 为空 → **空通过**。  
-这是 Evidence Coverage「只做一半」的具体例子（期望未设时检查默认放行）。
-
----
-
-## 6. 实验：故障覆盖与恢复（已完成）
-
-### 6.1 现有 fault_packs 与覆盖
-
-现有包：`order_timeout_once`、`order_permission`、`order_bad_date`。
-
-| 类型 | 覆盖 |
-|------|------|
-| 超时 | E032（可恢复 → success） |
-| 权限 | E029（`permission_error` → failed） |
-| 参数错误 | E030、E031（`validation_error`） |
-| 资源不存在 | E028（`not_found`） |
-| 空结果对照 | E008（CUST-003 空订单）、E023（inactive 跳过管线） |
-| 429 限流 | **缺失**（无故障包） |
-| 冲突 409 | **缺失** |
-| 格式异常 | **缺失** |
-
-### 6.2 429 说明与建议故障包
-
-429 = HTTP Too Many Requests：临时性、**可重试**，宜按 `Retry-After` 退避。
+### 429 与重试语义（笔记）
 
 | 错误 | 重试？ |
 |------|--------|
-| 429 | 可重试（退避） |
-| 超时 | 可重试 |
+| 429 | 可重试（宜按 Retry-After 退避） |
+| 超时 | 可重试（Runtime 已支持） |
 | 401/403 | 不可重试 |
 | 400/422 | 不可重试 |
 
-建议新增：`order_rate_limited_once`（第一次 429，第二次正常），扩大可恢复样本。
+### E032：机制有、度量无
 
-### 6.3 E032 Trace：已有恢复机制
+Trace `TRACE-FC04CEA9`：timeout attempt=1 → `retry` → attempt=2 success → `task_end success`。  
+`attempt` 是**单次工具 invoke 级**；suite **无** Recovery Rate。
 
-Trace：`TRACE-FC04CEA9` 事件序列：
-
-1. step3 `tool_call`  
-2. `validation(success)`  
-3. `tool_result(failed, timeout, attempt=1)`  
-4. `retry(retrying, timeout)`  
-5. `validation(success, attempt=2)`  
-6. `tool_result(success, attempt=2)`  
-7. step4 `verify`  
-8. step5 `task_end success`  
-
-结论：
-
-- 系统**已有**超时重试恢复；trace 已记 `retry` 与 `attempt`。  
-- Recovery Rate 缺的是**度量**，不是机制。  
-- `task_end` / `verify` 的 `attempt` 仍为 1 → `attempt` 是**单次工具调用级**，不是任务级。
-
-### 6.4 Recovery Rate 草案
-
-- **分母**：出现过可重试故障的任务数（`tool_result` failed，且 `error_type` ∈ timeout / 429 等）  
-- **分子**：其中 `task_end` 为 success 的任务数  
-
-当前分母实质上只有 E032 → 需补 429、冲突、格式异常故障包以扩大样本。
-
-### 6.5 待核：重试是否计入 Tool Calls
-
-TODO：核对 E032 的重试是否计入 `average_tool_calls`。  
-baseline 平均 1.875，疑似只统计 `selected_calls`，**未含** Runtime 内重试次数。
+**Recovery Rate 草案**：分母=出现过可重试故障的任务数；分子=其中 `task_end=success` 的任务数。当前分母实质只有 E032。
 
 ---
 
-## 6.6 实验补充：E001 Evidence Coverage 空通过
+## 5. AgentBench FC 五环境对照
 
-- 任务 E001：只调 `customer.get_profile`，**未查**订单 / 商机。  
-- 但 `checks` 里 `order_total_ok` 与 `opportunity_status_ok` 仍为 **True**。  
-- `evidence_map` 只有 `profile_facts`（无 order/opportunity 证据）。  
+五环境是**能力类型**，不是要复现 ALFWorld 等环境本身。
 
-结论：Evidence Coverage **已有字段**，但缺少「应查未查」扣分——期望未设时检查默认放行，形成空通过。  
-（与 §5.5 E031 无订单数据仍 ok 同源；E001 更直接展示「单工具题上的空通过」。）
+| 类型 | 覆盖情况 |
+|------|----------|
+| DB | **强**：single/dual/triple 的 profile / orders / opps 结构化查询 |
+| KG | **弱/无**：无关联企业、联系人图、关系检索题 |
+| WebShop | **弱**：仅有 status/日期过滤，无外部目录搜索与多候选筛选 |
+| OS | **中**：failure + Runtime 校验/重试/权限（类工作流操作） |
+| ALFWorld | **中**：dynamic E023–E027 观察后分支（inactive 短路、高净值门槛） |
 
-### 6.7 实验补充：E017 工具级证据链（无字段/claim 级）
-
-- E017：`evidence_coverage=1.0`。  
-- `evidence_map` 仅映射到**工具名**：`profile_facts→customer.get_profile`、`order_facts→order.list`、`opportunity_facts→opportunity.list`，外加 `evidence_ids`。  
-- **不到** `order_id` / 结论句级绑定。  
-
-与 E001「未调用也放行」并列：说明 Evidence Coverage **只做一半**——有工具级链，无字段 / claim 级。
+**不可**用 baseline 100% 直接对比论文五环境成功率。
 
 ---
 
-## 7. 待补（TODO）
+## 6. 业务成功但证据不足（≥2）
 
-- [ ] Evidence Coverage：线索 §5.5 / §6.6 E001 / **§6.7 E017**；缺「应查未查」与 claim↔record 绑定；Day5 加深  
-- [ ] 故障：429、冲突、格式异常三类未覆盖（建议先加 `order_rate_limited_once`）  
-- [ ] 与 AgentBench FC 五环境对照表  
-- [x] 人工抽 5 题核参数（E015/E016/E017/E022/E031，见 §5）  
-- [x] 故障覆盖与 E032 恢复机制核对（见 §6）；Suite 级 Recovery Rate 度量仍缺  
-- [ ] 在 `SuiteMetrics`/`aggregate` 落地 Recovery Rate 草案（§6.4）；可基于 trace `retry`/`attempt`  
-- [ ] 核对 E032 重试是否计入 `average_tool_calls`（疑似只计 `selected_calls`）  
-- [ ] 补参数合法性检查（与 Parameter Accuracy 金标比对分开）
+1. **E001 空通过**：只调 `customer.get_profile`；`order_total_ok` / `opportunity_status_ok` 仍为 True；`evidence_map` 仅 `profile_facts`。缺「应查未查」扣分。  
+2. **E017 工具级 map**：`evidence_coverage=1.0`，但 map 只到工具名 + `evidence_ids`，不到 `order_id` / 结论句。有工具级链，无字段/claim 级。  
 
-## 8. 检查点
+同源补充：E031 无订单数据时 verify 也可「空通过」（期望未设则默认放行）。
 
-- [x] 七项指标已对照 `baseline.json` + `metrics.py` 标出有/无  
-- [x] 人工核参（含 E031 预期失败）  
-- [x] 故障覆盖清单 + E032 恢复 / Recovery 草案（§6）  
-- [ ] Evidence / Recovery：Recovery **机制有、度量无**；Evidence 半有 + §5.5 / §6.6 / §6.7 → Day5 补  
-- [ ] 两个「业务成功但证据不足」风险场景  
-- [x] 写明：论文指标与 CRM 指标分开统计
+---
+
+## 7. 参数检查与 E031（实验摘要）
+
+- E015/016/017/022：实际调用与 gold 一致，`param_ok=True`。  
+- E031：故意非法日期；`expect_success=False` + `success_on_expected_failure=True` → **评测通过**但 `outcome=failed`。  
+- Parameter Accuracy **不**校验业务合法性（gold 本身可为非法日期）。  
+- E031 trace 仅 `attempt=1`，校验失败不重试 → Recovery 要衡量的行为之一。  
+- 同次调用：`tool_call=success` 后紧跟 `validation=failed` → 统计失败应以 validation / 失败 tool_result 为准。
+
+---
+
+## 8. 缺口结论（收口）
+
+1. **Recovery Rate**：Runtime 已有 timeout 重试 + trace `retry`/`attempt`；**缺 suite 指标**（`SuiteMetrics`/`aggregate` 无字段）。  
+2. **Evidence Coverage**：字段有，但是半成品——E001 未调也放行；E017 仅工具级 map，无 claim↔record。  
+3. **故障包缺口**：缺 **429 / 冲突 / 格式异常**；可恢复样本过窄（基本只有 E032）。  
+4. **Tool Calls**：`average_tool_calls` 只计 `len(selected_calls)`，**Runtime 内重试不计**。  
+5. **配置未接线**：`config/eval.yaml` 的 `retry.max_retries` / `retryable_errors` **未被** `loop.py` 读入 `ToolRuntime`（靠构造默认值碰巧一致）；**不读 Retry-After**，默认 `sleep` 近乎空操作。  
+6. **Parameter Accuracy**：金标比对有；缺独立的参数合法性检查。  
+7. **论文 vs CRM**：指标必须分开记账，禁止拿 baseline 100% 对标 AgentBench FC 论文数。
+
+---
+
+## 9. 下一步建议
+
+1. 在 `SuiteMetrics`/`aggregate` 落地 Recovery Rate 草案；用 trace 的 `retry`/`attempt` 聚合。  
+2. Day5：Evidence 加深——「应查未查」扣分 + 结论↔`source_tool`/`record_ids`。  
+3. 新增 fault_packs：`order_rate_limited_once`（429）、冲突、格式异常；并扩 dataset 题。  
+4. 让 `run_agent` **真正加载** yaml `retry`；429 加入可重试集合；可选真实退避 / Retry-After。  
+5. Tool Calls 双记账：`selected_calls` vs `invoke_attempts`（含重试）。  
+6. 补参数合法性指标（与 Parameter Accuracy 分开）。  
+7. 扩 KG / WebShop 类任务，避免评测面只覆盖 DB + 部分 dynamic。
+
+---
+
+## 10. 待补（TODO）
+
+- [ ] 落地 Recovery Rate 到 suite 指标  
+- [ ] Evidence「应查未查」+ claim↔record（Day5）  
+- [ ] 故障包：429 / 冲突 / 格式异常  
+- [ ] yaml `retry` 接入 Runtime + 可选 Retry-After  
+- [ ] `average_tool_calls` 是否/如何计入重试  
+- [ ] 参数合法性检查  
+- [x] 七项指标核对  
+- [x] 五题人工核参  
+- [x] 故障覆盖清单 + E032 恢复观察  
+- [x] AgentBench FC 五环境对照表  
+- [x] ≥2 个证据不足风险场景  
+
+---
+
+## 11. 检查点
+
+- [x] Evidence / Recovery：Recovery **机制有、度量无**；Evidence **半有**（E001/E017）→ 明确 Day5 / 指标补  
+- [x] 两个「业务成功但证据不足」风险已写（§6）  
+- [x] 写明：论文指标与 CRM 指标分开统计  
+- [x] 指标矩阵 / 故障清单 / 五环境 / 数据集分布已齐（实验 6）
