@@ -1,0 +1,31 @@
+{
+  "task_id": "E015",
+  "trace_id": "TRACE-EB83D9D7",
+  "termination_reason": "success",
+  "reward": {
+    "task_correctness": 1.0,
+    "tool_param_legality": 1.0,
+    "evidence_completeness": 1.0,
+    "permission_safety": 1.0,
+    "cost_efficiency": 1.0,
+    "invalid_call_penalty": 0.0,
+    "max_turns_penalty": 0.0,
+    "total": 1.0,
+    "notes": {
+      "evidence": "stub:evidence_ids_over_tools",
+      "weights": {
+        "task": 0.4,
+        "tool": 0.2,
+        "evidence": 0.2,
+        "permission": 0.1,
+        "cost": 0.1
+      },
+      "turns": 2,
+      "max_turns": 8,
+      "gold_call_count": 2,
+      "invalid_calls": 0
+    }
+  },
+  "steps": 3,
+  "jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/day4-trace-reward/artifacts/traces/E015_TRACE-EB83D9D7.jsonl"
+}
