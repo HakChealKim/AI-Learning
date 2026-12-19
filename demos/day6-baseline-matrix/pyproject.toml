@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "day6-baseline-matrix"
+version = "0.1.0"
+description = "AgentRL Day6: Prompt-only vs rules+verifier baseline matrix"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+day6-matrix = "day6_baseline_matrix.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

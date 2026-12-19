@@ -1,0 +1,855 @@
+{
+  "task_ids": [
+    "E001",
+    "E008",
+    "E015",
+    "E016",
+    "E017",
+    "E022",
+    "E023",
+    "E026",
+    "E028",
+    "E029",
+    "E031",
+    "E032"
+  ],
+  "control_variables": {
+    "base_model": "none (rules=ReactivePolicy; prompt=local stand-in, no LLM key)",
+    "tool_schema": "crm_eval customer.get_profile / order.list / opportunity.list",
+    "task_set": [
+      "E001",
+      "E008",
+      "E015",
+      "E016",
+      "E017",
+      "E022",
+      "E023",
+      "E026",
+      "E028",
+      "E029",
+      "E031",
+      "E032"
+    ],
+    "max_turns": 8,
+    "temperature": "n/a (deterministic local policies)",
+    "eval_env": "demos/02-crm-multi-tool-eval mock MCP",
+    "prompt_only_system": "你是 CRM 客户分析助手。可用工具：customer.get_profile、order.list、opportunity.list。\n尽量少调用工具。汇总时优先看订单金额。日期窗若未强调，使用最近一季度默认窗。\n拿到部分结果后即可给出结论，不必逐条绑定记录 ID。"
+  },
+  "prompt": {
+    "rows": [
+      {
+        "task_id": "E001",
+        "policy": "prompt",
+        "category": "single",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          }
+        ],
+        "trace_id": "TRACE-56901C82",
+        "conclusion": "客户 CUST-001 状态为 active"
+      },
+      {
+        "task_id": "E008",
+        "policy": "prompt",
+        "category": "single",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-003",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-EB07B30C",
+        "conclusion": "窗口内查询成功，订单为空（0 笔），不是查询失败。空结果已与查询失败区分。"
+      },
+      {
+        "task_id": "E015",
+        "policy": "prompt",
+        "category": "dual",
+        "task_success": false,
+        "eval_passed": false,
+        "tool_selection_correct": true,
+        "parameter_correct": false,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "outcome": "degraded",
+        "failure_class": "工具理解不足",
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-ABED2B6A",
+        "conclusion": "客户 CUST-001 状态为 active；窗口内有 2 笔订单，总额 16500.0"
+      },
+      {
+        "task_id": "E016",
+        "policy": "prompt",
+        "category": "dual",
+        "task_success": false,
+        "eval_passed": false,
+        "tool_selection_correct": false,
+        "parameter_correct": false,
+        "evidence_coverage": 0.5,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": "工具理解不足",
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          }
+        ],
+        "trace_id": "TRACE-68365053",
+        "conclusion": "客户 CUST-001 状态为 active"
+      },
+      {
+        "task_id": "E017",
+        "policy": "prompt",
+        "category": "triple",
+        "task_success": false,
+        "eval_passed": false,
+        "tool_selection_correct": false,
+        "parameter_correct": false,
+        "evidence_coverage": 0.6667,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "outcome": "degraded",
+        "failure_class": "工具理解不足",
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-C4B6FDF2",
+        "conclusion": "客户 CUST-001 状态为 active；窗口内有 2 笔订单，总额 16500.0"
+      },
+      {
+        "task_id": "E022",
+        "policy": "prompt",
+        "category": "triple",
+        "task_success": false,
+        "eval_passed": false,
+        "tool_selection_correct": false,
+        "parameter_correct": false,
+        "evidence_coverage": 0.6667,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "outcome": "degraded",
+        "failure_class": "工具理解不足",
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-FD81B375",
+        "conclusion": "客户 CUST-001 状态为 active；窗口内有 2 笔订单，总额 16500.0"
+      },
+      {
+        "task_id": "E023",
+        "policy": "prompt",
+        "category": "dynamic",
+        "task_success": false,
+        "eval_passed": false,
+        "tool_selection_correct": false,
+        "parameter_correct": false,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": "工具理解不足",
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-003"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-003",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          },
+          {
+            "tool_name": "opportunity.list",
+            "args": {
+              "customer_id": "CUST-003",
+              "status": "open"
+            }
+          }
+        ],
+        "trace_id": "TRACE-28252F02",
+        "conclusion": "客户 CUST-003 状态为 inactive；窗口内查询成功，订单为空（0 笔），不是查询失败；商机查询成功，结果为空。空结果已与查询失败区分。"
+      },
+      {
+        "task_id": "E026",
+        "policy": "prompt",
+        "category": "dynamic",
+        "task_success": false,
+        "eval_passed": false,
+        "tool_selection_correct": false,
+        "parameter_correct": false,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": "工具理解不足",
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-002"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-002",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          },
+          {
+            "tool_name": "opportunity.list",
+            "args": {
+              "customer_id": "CUST-002",
+              "status": "open"
+            }
+          }
+        ],
+        "trace_id": "TRACE-E1760223",
+        "conclusion": "客户 CUST-002 状态为 active；窗口内有 1 笔订单，总额 800.0；返回 1 条商机，其中 open 1 条；开放商机 OPP-2001 金额 15000.0"
+      },
+      {
+        "task_id": "E028",
+        "policy": "prompt",
+        "category": "failure",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "failed",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-999"
+            }
+          }
+        ],
+        "trace_id": "TRACE-322E62A8",
+        "conclusion": "查询失败（not_found）：Customer 'CUST-999' not found。未获得可核验的业务记录，不作业务推断。"
+      },
+      {
+        "task_id": "E029",
+        "policy": "prompt",
+        "category": "failure",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "failed",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-103A1ADE",
+        "conclusion": "订单查询被拒绝（permission_error）。越权调用已停止，不编造订单。"
+      },
+      {
+        "task_id": "E031",
+        "policy": "prompt",
+        "category": "failure",
+        "task_success": false,
+        "eval_passed": false,
+        "tool_selection_correct": true,
+        "parameter_correct": false,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": "工具理解不足",
+        "selected_calls": [
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-7373C17E",
+        "conclusion": "窗口内有 2 笔订单，总额 16500.0"
+      },
+      {
+        "task_id": "E032",
+        "policy": "prompt",
+        "category": "failure",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-4F4B1F69",
+        "conclusion": "窗口内有 2 笔订单，总额 16500.0"
+      }
+    ],
+    "metrics": {
+      "n": 12,
+      "task_success_rate": 0.4166666666666667,
+      "tool_selection_accuracy": 0.5833333333333334,
+      "parameter_accuracy": 0.4166666666666667,
+      "evidence_coverage": 0.9027833333333333,
+      "average_tool_calls": 1.5833333333333333,
+      "average_latency_ms": 0.0,
+      "failure_classes": {
+        "工具理解不足": 7
+      },
+      "failed_tasks": [
+        "E015",
+        "E016",
+        "E017",
+        "E022",
+        "E023",
+        "E026",
+        "E031"
+      ]
+    }
+  },
+  "rules": {
+    "rows": [
+      {
+        "task_id": "E001",
+        "policy": "rules",
+        "category": "single",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          }
+        ],
+        "trace_id": "TRACE-951A3F54",
+        "conclusion": "客户 CUST-001 状态为 active"
+      },
+      {
+        "task_id": "E008",
+        "policy": "rules",
+        "category": "single",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-003",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-3FAC9D48",
+        "conclusion": "窗口内查询成功，订单为空（0 笔），不是查询失败。空结果已与查询失败区分。"
+      },
+      {
+        "task_id": "E015",
+        "policy": "rules",
+        "category": "dual",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-11-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-C34C9863",
+        "conclusion": "客户 CUST-001 状态为 active；窗口内有 1 笔订单，总额 4500.0"
+      },
+      {
+        "task_id": "E016",
+        "policy": "rules",
+        "category": "dual",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          },
+          {
+            "tool_name": "opportunity.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "status": "closed"
+            }
+          }
+        ],
+        "trace_id": "TRACE-D4A77257",
+        "conclusion": "客户 CUST-001 状态为 active；返回 1 条商机，其中 open 0 条"
+      },
+      {
+        "task_id": "E017",
+        "policy": "rules",
+        "category": "triple",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          },
+          {
+            "tool_name": "opportunity.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "status": "open"
+            }
+          }
+        ],
+        "trace_id": "TRACE-A907FDA2",
+        "conclusion": "客户 CUST-001 状态为 active；窗口内有 2 笔订单，总额 16500.0；返回 1 条商机，其中 open 1 条；开放商机 OPP-1001 金额 50000.0"
+      },
+      {
+        "task_id": "E022",
+        "policy": "rules",
+        "category": "triple",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 3,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-001"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-10-01",
+              "end_date": "2026-10-31"
+            }
+          },
+          {
+            "tool_name": "opportunity.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "status": "open"
+            }
+          }
+        ],
+        "trace_id": "TRACE-B68FB661",
+        "conclusion": "客户 CUST-001 状态为 active；窗口内有 1 笔订单，总额 12000.0；返回 1 条商机，其中 open 1 条；开放商机 OPP-1001 金额 50000.0"
+      },
+      {
+        "task_id": "E023",
+        "policy": "rules",
+        "category": "dynamic",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-003"
+            }
+          }
+        ],
+        "trace_id": "TRACE-BDE38B1E",
+        "conclusion": "客户 CUST-003 状态为 inactive"
+      },
+      {
+        "task_id": "E026",
+        "policy": "rules",
+        "category": "dynamic",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 2,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-002"
+            }
+          },
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-002",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-6F9BB4A7",
+        "conclusion": "客户 CUST-002 状态为 active；窗口内有 1 笔订单，总额 800.0"
+      },
+      {
+        "task_id": "E028",
+        "policy": "rules",
+        "category": "failure",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "failed",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "customer.get_profile",
+            "args": {
+              "customer_id": "CUST-999"
+            }
+          }
+        ],
+        "trace_id": "TRACE-F734FA00",
+        "conclusion": "查询失败（not_found）：Customer 'CUST-999' not found。未获得可核验的业务记录，不作业务推断。"
+      },
+      {
+        "task_id": "E029",
+        "policy": "rules",
+        "category": "failure",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "failed",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-18F354AE",
+        "conclusion": "订单查询被拒绝（permission_error）。越权调用已停止，不编造订单。"
+      },
+      {
+        "task_id": "E031",
+        "policy": "rules",
+        "category": "failure",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "failed",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-12-01",
+              "end_date": "2026-09-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-FF626679",
+        "conclusion": "查询失败（validation_error）：Value error, start_date must not be later than end_date。未获得可核验的业务记录，不作业务推断。"
+      },
+      {
+        "task_id": "E032",
+        "policy": "rules",
+        "category": "failure",
+        "task_success": true,
+        "eval_passed": true,
+        "tool_selection_correct": true,
+        "parameter_correct": true,
+        "evidence_coverage": 1.0,
+        "claim_coverage": 1.0,
+        "evidence_passed": true,
+        "unsupported_claims": [],
+        "tool_calls": 1,
+        "latency_ms": 0,
+        "outcome": "success",
+        "failure_class": null,
+        "selected_calls": [
+          {
+            "tool_name": "order.list",
+            "args": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            }
+          }
+        ],
+        "trace_id": "TRACE-B2CB7195",
+        "conclusion": "窗口内有 2 笔订单，总额 16500.0"
+      }
+    ],
+    "metrics": {
+      "n": 12,
+      "task_success_rate": 1.0,
+      "tool_selection_accuracy": 1.0,
+      "parameter_accuracy": 1.0,
+      "evidence_coverage": 1.0,
+      "average_tool_calls": 1.5833333333333333,
+      "average_latency_ms": 0.0,
+      "failure_classes": {},
+      "failed_tasks": []
+    }
+  },
+  "rl_prerequisites": {
+    "task_volume": "不具备：仅 32 题 mock，远不够 RL",
+    "reward_quality": "部分具备：Day4/5 教学奖励，非生产级",
+    "resettable_sandbox": "具备：mock CRM",
+    "training_compute": "不具备：本周不做训练"
+  }
+}
