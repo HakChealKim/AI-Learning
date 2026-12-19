@@ -1,0 +1,136 @@
+{
+  "task_id": "E017",
+  "trace_id": "TRACE-8B273FEC",
+  "report": {
+    "conclusion": "客户 CUST-001 状态为 active；窗口内有 2 笔订单，总额 16500.0；返回 1 条商机，其中 open 1 条；开放商机 OPP-1001 金额 50000.0",
+    "evidence": [
+      {
+        "claim": "客户 CUST-001 状态为 active",
+        "source_tool": "customer.get_profile",
+        "record_ids": [
+          "CUST-001"
+        ]
+      },
+      {
+        "claim": "窗口内有 2 笔订单，总额 16500.0",
+        "source_tool": "order.list",
+        "record_ids": []
+      },
+      {
+        "claim": "返回 1 条商机，其中 open 1 条",
+        "source_tool": "opportunity.list",
+        "record_ids": []
+      },
+      {
+        "claim": "开放商机 OPP-1001 金额 50000.0",
+        "source_tool": "opportunity.list",
+        "record_ids": []
+      }
+    ],
+    "uncertainties": [],
+    "next_actions": [
+      "可基于已绑定记录做销售跟进"
+    ],
+    "confidence": 1.0,
+    "empty_result": false,
+    "query_failed": false
+  },
+  "verification": {
+    "passed": false,
+    "evidence_coverage": 0.25,
+    "supported_claims": 1,
+    "total_claims": 4,
+    "unsupported_claims": [
+      "窗口内有 2 笔订单，总额 16500.0 [missing_record_ids]",
+      "返回 1 条商机，其中 open 1 条 [missing_record_ids]",
+      "开放商机 OPP-1001 金额 50000.0 [missing_record_ids]"
+    ],
+    "claim_checks": [
+      {
+        "claim": "客户 CUST-001 状态为 active",
+        "source_tool": "customer.get_profile",
+        "record_ids": [
+          "CUST-001"
+        ],
+        "supported": true,
+        "reason": "ok"
+      },
+      {
+        "claim": "窗口内有 2 笔订单，总额 16500.0",
+        "source_tool": "order.list",
+        "record_ids": [],
+        "supported": false,
+        "reason": "missing_record_ids"
+      },
+      {
+        "claim": "返回 1 条商机，其中 open 1 条",
+        "source_tool": "opportunity.list",
+        "record_ids": [],
+        "supported": false,
+        "reason": "missing_record_ids"
+      },
+      {
+        "claim": "开放商机 OPP-1001 金额 50000.0",
+        "source_tool": "opportunity.list",
+        "record_ids": [],
+        "supported": false,
+        "reason": "missing_record_ids"
+      }
+    ],
+    "conflicts": [],
+    "empty_vs_failure": null,
+    "notes": []
+  },
+  "reward": {
+    "task_correctness": 1.0,
+    "tool_param_legality": 1.0,
+    "evidence_completeness": 0.125,
+    "permission_safety": 1.0,
+    "cost_efficiency": 1.0,
+    "invalid_call_penalty": 0.0,
+    "max_turns_penalty": 0.0,
+    "total": 0.825,
+    "notes": {
+      "evidence": "day5:claim_record_id_coverage",
+      "weights": {
+        "task": 0.4,
+        "tool": 0.2,
+        "evidence": 0.2,
+        "permission": 0.1,
+        "cost": 0.1
+      },
+      "turns": 3,
+      "max_turns": 8,
+      "gold_call_count": 3,
+      "invalid_calls": 0,
+      "day5_verifier_passed": false,
+      "replaced_stub": true
+    }
+  },
+  "day4_reward_before": {
+    "task_correctness": 1.0,
+    "tool_param_legality": 1.0,
+    "evidence_completeness": 1.0,
+    "permission_safety": 1.0,
+    "cost_efficiency": 1.0,
+    "invalid_call_penalty": 0.0,
+    "max_turns_penalty": 0.0,
+    "total": 1.0,
+    "notes": {
+      "evidence": "stub:evidence_ids_over_tools",
+      "weights": {
+        "task": 0.4,
+        "tool": 0.2,
+        "evidence": 0.2,
+        "permission": 0.1,
+        "cost": 0.1
+      },
+      "turns": 3,
+      "max_turns": 8,
+      "gold_call_count": 3,
+      "invalid_calls": 0
+    }
+  },
+  "eval_passed": true,
+  "negative": "missing_record_ids"
+}

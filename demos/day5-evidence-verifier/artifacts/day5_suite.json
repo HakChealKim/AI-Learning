@@ -1,0 +1,104 @@
+{
+  "average_evidence_coverage": 1.0,
+  "runs": [
+    {
+      "task_id": "E001",
+      "trace_id": "TRACE-9D31BAA3",
+      "passed": true,
+      "evidence_coverage": 1.0,
+      "unsupported": [],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/E001_TRACE-9D31BAA3.json",
+      "jsonl_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/traces/E001_TRACE-9D31BAA3.jsonl",
+      "reward_total": 1.0,
+      "evidence_completeness": 1.0
+    },
+    {
+      "task_id": "E017",
+      "trace_id": "TRACE-14221DDC",
+      "passed": true,
+      "evidence_coverage": 1.0,
+      "unsupported": [],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/E017_TRACE-14221DDC.json",
+      "jsonl_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/traces/E017_TRACE-14221DDC.jsonl",
+      "reward_total": 1.0,
+      "evidence_completeness": 1.0
+    },
+    {
+      "task_id": "E008",
+      "trace_id": "TRACE-DA28D88F",
+      "passed": true,
+      "evidence_coverage": 1.0,
+      "unsupported": [],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/E008_TRACE-DA28D88F.json",
+      "jsonl_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/traces/E008_TRACE-DA28D88F.jsonl",
+      "reward_total": 1.0,
+      "evidence_completeness": 1.0
+    },
+    {
+      "task_id": "E028",
+      "trace_id": "TRACE-20BF53E9",
+      "passed": true,
+      "evidence_coverage": 1.0,
+      "unsupported": [],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/E028_TRACE-20BF53E9.json",
+      "jsonl_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/traces/E028_TRACE-20BF53E9.jsonl",
+      "reward_total": 1.0,
+      "evidence_completeness": 1.0
+    },
+    {
+      "task_id": "E031",
+      "trace_id": "TRACE-133CF079",
+      "passed": true,
+      "evidence_coverage": 1.0,
+      "unsupported": [],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/E031_TRACE-133CF079.json",
+      "jsonl_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/traces/E031_TRACE-133CF079.jsonl",
+      "reward_total": 1.0,
+      "evidence_completeness": 1.0
+    },
+    {
+      "task_id": "E029",
+      "trace_id": "TRACE-0FFFEBD8",
+      "passed": true,
+      "evidence_coverage": 1.0,
+      "unsupported": [],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/E029_TRACE-0FFFEBD8.json",
+      "jsonl_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/traces/E029_TRACE-0FFFEBD8.jsonl",
+      "reward_total": 1.0,
+      "evidence_completeness": 1.0
+    },
+    {
+      "task_id": "C001",
+      "trace_id": "TRACE-40A8763E",
+      "passed": true,
+      "evidence_coverage": 1.0,
+      "unsupported": [],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/C001_TRACE-40A8763E.json",
+      "jsonl_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/traces/C001_TRACE-40A8763E.jsonl",
+      "reward_total": 1.0,
+      "evidence_completeness": 1.0
+    }
+  ],
+  "negatives": [
+    {
+      "task_id": "E017",
+      "negative": "missing_record_ids",
+      "passed": false,
+      "unsupported": [
+        "窗口内有 2 笔订单，总额 16500.0 [missing_record_ids]",
+        "返回 1 条商机，其中 open 1 条 [missing_record_ids]",
+        "开放商机 OPP-1001 金额 50000.0 [missing_record_ids]"
+      ],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/E017_TRACE-8B273FEC_missing_record_ids.json"
+    },
+    {
+      "task_id": "E001",
+      "negative": "unsupported",
+      "passed": false,
+      "unsupported": [
+        "近 90 天有 3 笔订单 [source_tool_not_called]"
+      ],
+      "report_path": "/agent/repos/tmp-9199f204c55087ca/demos/day5-evidence-verifier/artifacts/reports/E001_TRACE-953F1029_unsupported.json"
+    }
+  ]
+}

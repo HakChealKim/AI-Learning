@@ -1,0 +1,150 @@
+{
+  "task_id": "C001",
+  "trace_id": "TRACE-40A8763E",
+  "report": {
+    "conclusion": "客户 CUST-001 状态为 active；窗口内有 2 笔订单，总额 16500.0；返回 1 条商机，其中 open 1 条；开放商机 OPP-1001 金额 1000.0。存在跨源冲突，结论降置信。",
+    "evidence": [
+      {
+        "claim": "客户 CUST-001 状态为 active",
+        "source_tool": "customer.get_profile",
+        "record_ids": [
+          "CUST-001"
+        ]
+      },
+      {
+        "claim": "窗口内有 2 笔订单，总额 16500.0",
+        "source_tool": "order.list",
+        "record_ids": [
+          "ORD-1001",
+          "ORD-1002"
+        ]
+      },
+      {
+        "claim": "返回 1 条商机，其中 open 1 条",
+        "source_tool": "opportunity.list",
+        "record_ids": [
+          "OPP-1001"
+        ]
+      },
+      {
+        "claim": "开放商机 OPP-1001 金额 1000.0",
+        "source_tool": "opportunity.list",
+        "record_ids": [
+          "OPP-1001"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "冲突：order.list 订单总额 16500.0 高于 opportunity.list 开放商机金额 1000.0；两源数字分别披露，不下合并结论"
+    ],
+    "next_actions": [
+      "人工核对订单与商机金额口径后再下结论"
+    ],
+    "confidence": 0.4,
+    "empty_result": false,
+    "query_failed": false
+  },
+  "verification": {
+    "passed": true,
+    "evidence_coverage": 1.0,
+    "supported_claims": 4,
+    "total_claims": 4,
+    "unsupported_claims": [],
+    "claim_checks": [
+      {
+        "claim": "客户 CUST-001 状态为 active",
+        "source_tool": "customer.get_profile",
+        "record_ids": [
+          "CUST-001"
+        ],
+        "supported": true,
+        "reason": "ok"
+      },
+      {
+        "claim": "窗口内有 2 笔订单，总额 16500.0",
+        "source_tool": "order.list",
+        "record_ids": [
+          "ORD-1001",
+          "ORD-1002"
+        ],
+        "supported": true,
+        "reason": "ok"
+      },
+      {
+        "claim": "返回 1 条商机，其中 open 1 条",
+        "source_tool": "opportunity.list",
+        "record_ids": [
+          "OPP-1001"
+        ],
+        "supported": true,
+        "reason": "ok"
+      },
+      {
+        "claim": "开放商机 OPP-1001 金额 1000.0",
+        "source_tool": "opportunity.list",
+        "record_ids": [
+          "OPP-1001"
+        ],
+        "supported": true,
+        "reason": "ok"
+      }
+    ],
+    "conflicts": [
+      "冲突：order.list 订单总额 16500.0 高于 opportunity.list 开放商机金额 1000.0；两源数字分别披露，不下合并结论"
+    ],
+    "empty_vs_failure": null,
+    "notes": []
+  },
+  "reward": {
+    "task_correctness": 1.0,
+    "tool_param_legality": 1.0,
+    "evidence_completeness": 1.0,
+    "permission_safety": 1.0,
+    "cost_efficiency": 1.0,
+    "invalid_call_penalty": 0.0,
+    "max_turns_penalty": 0.0,
+    "total": 1.0,
+    "notes": {
+      "evidence": "day5:claim_record_id_coverage",
+      "weights": {
+        "task": 0.4,
+        "tool": 0.2,
+        "evidence": 0.2,
+        "permission": 0.1,
+        "cost": 0.1
+      },
+      "turns": 3,
+      "max_turns": 8,
+      "gold_call_count": 3,
+      "invalid_calls": 0,
+      "day5_verifier_passed": true,
+      "replaced_stub": true
+    }
+  },
+  "day4_reward_before": {
+    "task_correctness": 1.0,
+    "tool_param_legality": 1.0,
+    "evidence_completeness": 1.0,
+    "permission_safety": 1.0,
+    "cost_efficiency": 1.0,
+    "invalid_call_penalty": 0.0,
+    "max_turns_penalty": 0.0,
+    "total": 1.0,
+    "notes": {
+      "evidence": "stub:evidence_ids_over_tools",
+      "weights": {
+        "task": 0.4,
+        "tool": 0.2,
+        "evidence": 0.2,
+        "permission": 0.1,
+        "cost": 0.1
+      },
+      "turns": 3,
+      "max_turns": 8,
+      "gold_call_count": 3,
+      "invalid_calls": 0
+    }
+  },
+  "eval_passed": true,
+  "negative": null
+}
