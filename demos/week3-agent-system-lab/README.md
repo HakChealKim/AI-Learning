@@ -1,19 +1,51 @@
 # Week 3 — AI Agent System Engineering Lab
 
-企业向 Agent 系统工程实验平台。第一阶段场景是 CRM 客户分析。
+Phase 1 可运行切片：Session、规则 Intent、MCP Tool Registry、Tool Executor、CRM 客户分析 CLI、基础 Trace。
 
-**当前只完成架构方案，尚未编码。** 规格要求先确认再实现。
+架构文档见 [docs/](docs/README.md)。用户已确认 D1–D7：
 
-请阅读 [docs/README.md](docs/README.md)，并确认 [docs/05-phase1-plan.md](docs/05-phase1-plan.md) 第 8 节决策后再开工。
+- PostgreSQL 只保留设计；Phase 1 用 SQLite，单测用内存
+- 默认规则 Intent；LLM 仅为抽象接口
+- CLI 先行，无 FastAPI
+- 代码在本目录
+- 只复用上周三工具；缺沟通/跟进/风险数据写入 `uncertainties`
+- 只读依赖 demo02，不复制金标题库
+- 不把 Day5 verifier 接成 replan 闸；报告可含 `record_ids`
 
-## 文档
+本阶段**没有**实现 Planning Tree、完整评测矩阵、RAG SEO、真实多 MCP。
 
-- [技术架构说明](docs/01-architecture.md)
-- [模块依赖关系](docs/02-module-dependencies.md)
-- [数据库设计](docs/03-database-design.md)
-- [核心接口定义](docs/04-core-interfaces.md)
-- [第一阶段实施计划](docs/05-phase1-plan.md)
+## 安装
 
-## 与上周关系
+```bash
+cd demos/week3-agent-system-lab
+python3 -m pip install -e ../02-crm-multi-tool-eval -q
+python3 -m pip install -e ".[dev]" -q
+```
 
-复用 `demos/02-crm-multi-tool-eval` 的 mock MCP 与 32 题资产，以及 Day4 Trace 字段、Day5 报告形状。不从零重做评测，不改上周 demo 源码。
+## 跑 Demo
+
+```bash
+python3 -m agent_system_lab demo
+python3 -m agent_system_lab demo --query "请综合分析客户 CUST-003 的档案、订单和商机"
+python3 -m agent_system_lab export-suite --copy-web
+```
+
+默认综合分析 `CUST-001`。产物：
+
+- `artifacts/reports/week3_phase1_demo.json`
+- `artifacts/reports/week3_phase1_suite.json`
+- `artifacts/reports/week3_phase1_suite.md`
+- `artifacts/traces/TRACE-*.jsonl`
+
+## 测试
+
+```bash
+pytest
+```
+
+## 复用与边界
+
+- 工具执行走 `demos/02-crm-multi-tool-eval` 的 mock MCP 与故障包
+- Trace JSONL 对齐 Day4 字段；Phase 1 `reward` 固定 `0.0`，`reward_source=disabled_phase1`
+- 报告形状对齐 Day5，但验证失败不会触发 Replan
+- 静态展示页在 `demos/01-crm-agent-ahe/web`，需另行 republish 才会出现在已发布站点

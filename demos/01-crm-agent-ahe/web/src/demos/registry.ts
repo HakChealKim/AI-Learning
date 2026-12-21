@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import Demo01CrmAhe from './Demo01CrmAhe'
 import Demo02MultiToolEval from './Demo02MultiToolEval'
+import Demo03Week3AgentLab from './Demo03Week3AgentLab'
 
 export type DemoEntry = {
   id: string
@@ -28,6 +29,13 @@ export const DEMOS: DemoEntry[] = [
     title: 'Multi-Tool Eval',
     blurb: 'AgentBench-style 32-task suite, verifier metrics, trajectories.',
     Component: Demo02MultiToolEval,
+  },
+  {
+    id: '03-agent-system-lab',
+    week: '03',
+    title: 'Agent System Lab',
+    blurb: 'Phase 1 CRM demo artifacts: session, intent, three tools, trace.',
+    Component: Demo03Week3AgentLab,
   },
 ]
 

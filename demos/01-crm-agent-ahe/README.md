@@ -20,6 +20,7 @@ Published app shell with a **demo registry** (`web/src/demos/registry.ts`):
 
 - Week 01: interactive AHE harness playground
 - Week 02: online baseline eval viewer (metrics, trajectories, report)
+- Week 03: static Phase 1 Agent System Lab artifacts (session, intent, three tools, trace)
 
 Add a weekly demo by creating `DemoNN*.tsx` and appending one entry to the registry.
 

@@ -1,14 +1,6 @@
-# Week 3｜AI Agent System Engineering Lab — 架构方案（待确认）
+# Week 3｜AI Agent System Engineering Lab
 
-本目录**只放架构文档**。规格要求：先输出方案，经用户确认后再编码。
-
-当前状态：
-
-- 未创建可运行应用代码
-- 未脚手架 Phase 1 实现
-- 未改 `demos/01`、`demos/02`、`day4`–`day6`
-
-## 文档
+架构文档在确认后保留。Phase 1 代码已按确认的 D1–D7 落地，见上级 [README.md](../README.md)。
 
 | 文件 | 内容 |
 |------|------|
@@ -18,7 +10,4 @@
 | [04-core-interfaces.md](04-core-interfaces.md) | 核心接口定义 |
 | [05-phase1-plan.md](05-phase1-plan.md) | 第一阶段实施计划 |
 
-规格原文：用户 2026-12-21 提交的《AI Agent System Engineering Lab — 项目开发说明》。  
-上周结论：`notes/day7-retro-and-next-demo.md`（选题 A：Evidence-aware CRM Analyst；不从零重做 30 题评测）。
-
-编码前必须确认 [05-phase1-plan.md](05-phase1-plan.md) 里的决策清单。
+已确认决策：SQLite stand-in、规则 Intent、CLI 先行、目录 `demos/week3-agent-system-lab`、只复用三工具、只读依赖 demo02、Phase 1 不接 Day5 verifier 闸。

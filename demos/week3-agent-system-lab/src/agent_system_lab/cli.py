@@ -1,0 +1,220 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from agent_system_lab.models import UserTurnRequest
+from agent_system_lab.paths import DEFAULT_SQLITE, REPORTS_DIR, TRACES_DIR
+from agent_system_lab.runtime import AgentRuntime
+from agent_system_lab.session.manager import SessionManager
+from agent_system_lab.session.persistence import SqliteSessionPersistence
+
+WEB_DATA_DIR = (
+    Path(__file__).resolve().parents[3]
+    / "01-crm-agent-ahe"
+    / "web"
+    / "src"
+    / "demos"
+    / "data"
+)
+
+
+def _runtime(sqlite_path: Path) -> AgentRuntime:
+    store = SqliteSessionPersistence(sqlite_path)
+    return AgentRuntime(SessionManager(store), persist_trace=True, traces_dir=TRACES_DIR)
+
+
+def _dump_response(response) -> dict:
+    payload = response.model_dump(mode="json")
+    payload["trace_events"] = getattr(response, "_trace_events", [])
+    payload["trace_rows"] = getattr(response, "_trace_rows", [])
+    payload["trace_jsonl"] = str(TRACES_DIR / f"{response.trace_id}.jsonl")
+    payload["trace_events_jsonl"] = str(TRACES_DIR / f"{response.trace_id}.events.jsonl")
+    return payload
+
+
+def run_demo(args: argparse.Namespace) -> int:
+    runtime = _runtime(Path(args.sqlite))
+    query = args.query
+    if args.customer and args.customer not in query:
+        query = f"{query} {args.customer}"
+    response = runtime.handle(
+        UserTurnRequest(
+            session_id=args.session_id,
+            user_id=args.user_id,
+            tenant_id=args.tenant_id,
+            query=query,
+            task_id=args.task_id,
+            fault_pack=args.fault_pack,
+        )
+    )
+    payload = _dump_response(response)
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    out = Path(args.out) if args.out else REPORTS_DIR / "week3_phase1_demo.json"
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.json:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+    else:
+        print(f"session_id={response.session_id}")
+        print(f"trace_id={response.trace_id}")
+        print(f"intent={response.intent.intent.value}")
+        if response.report:
+            print(response.report.conclusion)
+            print("record_ids:")
+            for item in response.report.evidence:
+                print(f"  - {item.source_tool}: {item.record_ids}")
+        if response.error:
+            print(f"error={response.error.code.value}: {response.error.message}")
+        print(f"wrote {out}")
+    return 0 if response.error is None else 2
+
+
+def export_suite(args: argparse.Namespace) -> int:
+    runtime = _runtime(Path(args.sqlite))
+    cases = [
+        {
+            "case_id": "CUST001-COMPREHENSIVE",
+            "title": "CUST-001 综合分析",
+            "query": "请综合分析客户 CUST-001 的档案、订单和商机",
+            "task_id": "E017",
+        },
+        {
+            "case_id": "CUST003-INACTIVE",
+            "title": "CUST-003 inactive 短路",
+            "query": "请综合分析客户 CUST-003 的档案、订单和商机",
+            "task_id": "E023",
+        },
+        {
+            "case_id": "CUST001-BAD-DATE",
+            "title": "反转日期窗不得改写",
+            "query": "查询客户 CUST-001 的订单 2026-12-01 到 2026-09-01",
+            "task_id": "E031",
+        },
+        {
+            "case_id": "RAG-NOT-IMPLEMENTED",
+            "title": "RAG_SEARCH 本阶段未实现",
+            "query": "请做一次 RAG 文档搜索",
+            "task_id": "RAG-PHASE1",
+        },
+    ]
+    runs = []
+    for case in cases:
+        response = runtime.handle(
+            UserTurnRequest(
+                user_id="demo-user",
+                tenant_id="tenant-demo",
+                query=case["query"],
+                task_id=case["task_id"],
+            )
+        )
+        runs.append({**case, "result": _dump_response(response)})
+
+    suite = {
+        "policy_version": "week3-phase1-orchestrator-v1",
+        "intent_recognizer": "rule-based",
+        "persistence": "sqlite-stand-in",
+        "tools": [
+            "customer.get_profile",
+            "order.list",
+            "opportunity.list",
+        ],
+        "notes": [
+            "Phase 1 静态展示页使用本次真实 CLI 运行产物。",
+            "未跑 demo02 全量 32 题，因此本文件不含 Task Success 等评测百分比。",
+            "Day5 verifier 未作为 replan 闸接入。",
+            "报告可含 record_ids；缺沟通/跟进/风险工具时写入 uncertainties。",
+        ],
+        "runs": runs,
+    }
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    suite_path = REPORTS_DIR / "week3_phase1_suite.json"
+    suite_path.write_text(json.dumps(suite, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    md_lines = [
+        "# Week 3 Phase 1 CRM Demo",
+        "",
+        f"- Policy: `{suite['policy_version']}`",
+        f"- Intent: `{suite['intent_recognizer']}`",
+        f"- Persistence: `{suite['persistence']}`",
+        "- Tools: customer.get_profile, order.list, opportunity.list",
+        "- 本报告只记录本次运行事实，不含新的评测百分比。",
+        "",
+    ]
+    for run in runs:
+        result = run["result"]
+        md_lines.append(f"## {run['case_id']}｜{run['title']}")
+        md_lines.append("")
+        md_lines.append(f"- query: {run['query']}")
+        md_lines.append(f"- intent: `{result['intent']['intent']}`")
+        md_lines.append(f"- trace_id: `{result['trace_id']}`")
+        md_lines.append(f"- termination: `{result['termination_reason']}`")
+        if result.get("error"):
+            md_lines.append(
+                f"- error: `{result['error']['code']}` {result['error']['message']}"
+            )
+        report = result.get("report")
+        if report:
+            md_lines.append(f"- conclusion: {report['conclusion']}")
+            md_lines.append("- evidence:")
+            for item in report["evidence"]:
+                md_lines.append(
+                    f"  - {item['source_tool']} {item['record_ids']}: {item['claim']}"
+                )
+            if report["uncertainties"]:
+                md_lines.append("- uncertainties:")
+                for note in report["uncertainties"]:
+                    md_lines.append(f"  - {note}")
+        md_lines.append("")
+    md_path = REPORTS_DIR / "week3_phase1_suite.md"
+    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+
+    if args.copy_web:
+        WEB_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        (WEB_DATA_DIR / "week3-phase1-suite.json").write_text(
+            suite_path.read_text(encoding="utf-8"), encoding="utf-8"
+        )
+        (WEB_DATA_DIR / "week3-phase1-suite.md").write_text(
+            md_path.read_text(encoding="utf-8"), encoding="utf-8"
+        )
+
+    print(f"wrote {suite_path}")
+    print(f"wrote {md_path}")
+    if args.copy_web:
+        print(f"copied web artifacts to {WEB_DATA_DIR}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 1")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    demo = sub.add_parser("demo", help="Run one CRM customer-analysis turn")
+    demo.add_argument("--query", default="请综合分析客户 CUST-001 的档案、订单和商机")
+    demo.add_argument("--customer", default=None)
+    demo.add_argument("--user-id", default="demo-user")
+    demo.add_argument("--tenant-id", default="tenant-demo")
+    demo.add_argument("--session-id", default=None)
+    demo.add_argument("--task-id", default="E017")
+    demo.add_argument("--fault-pack", default=None)
+    demo.add_argument("--sqlite", default=str(DEFAULT_SQLITE))
+    demo.add_argument("--out", default=None)
+    demo.add_argument("--json", action="store_true")
+    demo.set_defaults(func=run_demo)
+
+    export = sub.add_parser("export-suite", help="Run fixed demo cases and write artifacts")
+    export.add_argument("--sqlite", default=str(DEFAULT_SQLITE))
+    export.add_argument("--copy-web", action="store_true")
+    export.set_defaults(func=export_suite)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

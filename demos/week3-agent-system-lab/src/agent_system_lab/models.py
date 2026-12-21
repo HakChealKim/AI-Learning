@@ -1,0 +1,174 @@
+"""Phase 1 Pydantic models. Field names follow docs/04-core-interfaces.md."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from enum import Enum
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+class IntentLabel(str, Enum):
+    CUSTOMER_PROFILE = "CUSTOMER_PROFILE"
+    CUSTOMER_PURCHASE = "CUSTOMER_PURCHASE"
+    CUSTOMER_RISK = "CUSTOMER_RISK"
+    CUSTOMER_OPPORTUNITY = "CUSTOMER_OPPORTUNITY"
+    CUSTOMER_FOLLOWUP = "CUSTOMER_FOLLOWUP"
+    CUSTOMER_COMPREHENSIVE = "CUSTOMER_COMPREHENSIVE"
+    RAG_SEARCH = "RAG_SEARCH"
+    SEO_ANALYSIS = "SEO_ANALYSIS"
+    GENERAL_QA = "GENERAL_QA"
+
+
+class IntentResult(BaseModel):
+    intent: IntentLabel
+    entities: dict[str, Any] = Field(default_factory=dict)
+    required_data: list[str] = Field(default_factory=list)
+    requires_tools: bool = False
+    complexity: Literal["low", "medium", "high"] = "low"
+    inherited_from_session: bool = False
+    corrected: bool = False
+
+
+class ToolErrorCode(str, Enum):
+    INVALID_ARGUMENT = "INVALID_ARGUMENT"
+    TOOL_TIMEOUT = "TOOL_TIMEOUT"
+    TOOL_UNAVAILABLE = "TOOL_UNAVAILABLE"
+    PERMISSION_DENIED = "PERMISSION_DENIED"
+    EMPTY_RESULT = "EMPTY_RESULT"
+    DATA_CONFLICT = "DATA_CONFLICT"
+    RATE_LIMIT = "RATE_LIMIT"
+    VERIFICATION_FAILED = "VERIFICATION_FAILED"
+    NOT_FOUND = "NOT_FOUND"
+    NOT_IMPLEMENTED = "NOT_IMPLEMENTED"
+
+
+class ToolErrorPayload(BaseModel):
+    code: ToolErrorCode
+    message: str
+    retryable: bool = False
+    field: str | None = None
+
+
+class ToolResult(BaseModel):
+    success: bool
+    tool: str
+    data: Any | None = None
+    source: str = "crm-mock-v1"
+    timestamp: str = Field(default_factory=utc_now_iso)
+    record_count: int = 0
+    error: ToolErrorPayload | None = None
+    evidence_id: str | None = None
+    empty_result: bool = False
+    attempts: int = 1
+
+
+class EvidenceItem(BaseModel):
+    claim: str
+    source_tool: str
+    record_ids: list[str] = Field(default_factory=list)
+
+
+class AnalysisReport(BaseModel):
+    conclusion: str
+    evidence: list[EvidenceItem] = Field(default_factory=list)
+    uncertainties: list[str] = Field(default_factory=list)
+    next_actions: list[str] = Field(default_factory=list)
+    confidence: float = 1.0
+    empty_result: bool = False
+    query_failed: bool = False
+
+
+class SessionMessage(BaseModel):
+    message_id: str
+    turn_index: int
+    role: Literal["user", "assistant", "system"]
+    content: str
+    intent_snapshot: IntentResult | None = None
+    trace_id: str | None = None
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
+class SessionRecord(BaseModel):
+    session_id: str
+    user_id: str
+    tenant_id: str
+    status: Literal["active", "closed", "expired"] = "active"
+    conversation_history: list[SessionMessage] = Field(default_factory=list)
+    current_task: dict[str, Any] | None = None
+    current_plan: dict[str, Any] | None = None
+    session_summary: str | None = None
+    memory_reference: str | None = None
+    last_intent: IntentResult | None = None
+    created_at: str = Field(default_factory=utc_now_iso)
+    updated_at: str = Field(default_factory=utc_now_iso)
+    version: int = 1
+
+
+class RetryPolicy(BaseModel):
+    max_retries: int = 2
+    retryable_errors: list[ToolErrorCode] = Field(
+        default_factory=lambda: [
+            ToolErrorCode.TOOL_TIMEOUT,
+            ToolErrorCode.TOOL_UNAVAILABLE,
+        ]
+    )
+
+
+class ToolSpec(BaseModel):
+    tool_name: str
+    server_id: str = "crm-mock-v1"
+    description: str
+    input_schema: dict[str, Any]
+    output_schema: dict[str, Any]
+    permission: str = "crm.read"
+    tenant_scope: str = "global_mock"
+    timeout_ms: int = 5000
+    retry_policy: RetryPolicy = Field(default_factory=RetryPolicy)
+    idempotency: Literal["read_only", "idempotent", "non_idempotent"] = "read_only"
+    risk_level: Literal["low", "medium", "high"] = "low"
+    enabled: bool = True
+
+
+class TraceEvent(BaseModel):
+    trace_id: str
+    session_id: str
+    tenant_id: str
+    task_id: str
+    step: int
+    turn_index: int
+    event_type: str
+    tool_name: str | None = None
+    args_summary: dict[str, Any] | None = None
+    status: str
+    error_type: str | None = None
+    error_message: str | None = None
+    latency_ms: int = 0
+    attempt: int = 1
+    evidence_id: str | None = None
+    timestamp: str = Field(default_factory=utc_now_iso)
+
+
+class UserTurnRequest(BaseModel):
+    session_id: str | None = None
+    user_id: str
+    tenant_id: str
+    query: str
+    task_id: str = "CRM-DEMO"
+    fault_pack: str | None = None
+
+
+class UserTurnResponse(BaseModel):
+    session_id: str
+    trace_id: str
+    intent: IntentResult
+    report: AnalysisReport | None = None
+    tool_results: list[ToolResult] = Field(default_factory=list)
+    error: ToolErrorPayload | None = None
+    policy_version: str
+    termination_reason: str | None = None
