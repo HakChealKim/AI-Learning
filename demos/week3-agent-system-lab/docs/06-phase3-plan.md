@@ -6,8 +6,7 @@
 
 对照：
 
-- 规格：`/cursor/stores/bc-858035cd-78a6-4f7e-8733-1ccee76fba0f/internal/week3-agent-system-lab-spec.md` §3.7–§3.8、§9
-- 架构： [01-architecture.md](01-architecture.md) §6.6
+- 规格要点已收入本目录架构文档：Observation Processor、Context Manager、Memory 见 [01-architecture.md](01-architecture.md) §6.6
 - 接口草案： [04-core-interfaces.md](04-core-interfaces.md) Observation / Context / Memory `[P3]`
 - 表设计： [03-database-design.md](03-database-design.md) `tool_raw_results`、`memory_items`
 - 已落地代码：Phase 1 Session / Intent / Registry / Executor / Trace；Phase 2 Planner / Planning Tree
