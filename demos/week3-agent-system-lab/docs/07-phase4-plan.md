@@ -2,7 +2,7 @@
 
 > 规格 §9：Phase 4 = Self Verifier、Failure Recovery。  
 > 本文只排 Phase 4。Phase 5–6 保留设计，**不作为本阶段代码任务**。  
-> **当前仍停在确认前：本文不是开工许可。** 未确认第 8 节决策前不写应用代码。
+> **P4-D1–D8 已按建议确认。** 下文决策视为已同意，并已按该范围编码。
 
 对照：
 
@@ -298,9 +298,9 @@ Day7 选题 A 的验收（30 任务可跑、Evidence Coverage 可算、冲突/�
 
 ---
 
-## 8. 请用户确认的决策
+## 8. 已确认的决策
 
-请逐条回复同意或改口。未确认前不写应用代码。Phase 1 的 D1–D7 与 Phase 3 的 P3-D1–D7 继续有效，除非这次改口。
+用户已回复「全部按建议确认」。下列建议项全部生效。Phase 1 的 D1–D7 与 Phase 3 的 P3-D1–D7 继续有效。
 
 ### P4-D1. 持久化（必须确认）
 
@@ -349,14 +349,14 @@ Day7 选题 A 的验收（30 任务可跑、Evidence Coverage 可算、冲突/�
 
 同时满足才算 Phase 4 完成：
 
-- [ ] 用户已确认第 8 节决策
-- [ ] Demo CLI 能跑通 CUST-001，`verification.passed=true`，`record_ids` 仍可追溯
-- [ ] 无 `record_ids` 的订单类结论会被 Verifier 拦住
-- [ ] 空结果与查询失败可区分
-- [ ] 权限拒绝、反转日期会终止且不编造、不改写日期
-- [ ] timeout 一次后仍可由 Executor 恢复
-- [ ] Trace 含 `VERIFY`；失败路径含 `RECOVER`
-- [ ] `verification_reports` 可按 tenant 回查
-- [ ] pytest 含 ≥ 10 条 Phase 4 测试，且 Phase 1–3 测试仍通过；无 LLM key 可运行
-- [ ] README 写明已实现 Verifier 闸与 Recovery，未实现全量评测 / RAG SEO
-- [ ] 没有任何新的、未经跑测的基准百分比，也不把单次 `evidence_coverage` 写成 suite 分数
+- [x] 用户已确认第 8 节决策
+- [x] Demo CLI 能跑通 CUST-001，`verification.passed=true`，`record_ids` 仍可追溯
+- [x] 无 `record_ids` 的订单类结论会被 Verifier 拦住
+- [x] 空结果与查询失败可区分
+- [x] 权限拒绝、反转日期会终止且不编造、不改写日期
+- [x] timeout 一次后仍可由 Executor 恢复
+- [x] Trace 含 `VERIFY`；失败路径含 `RECOVER`
+- [x] `verification_reports` 可按 tenant 回查
+- [x] pytest 含 ≥ 10 条 Phase 4 测试，且 Phase 1–3 测试仍通过；无 LLM key 可运行
+- [x] README 写明已实现 Verifier 闸与 Recovery，未实现全量评测 / RAG SEO
+- [x] 没有任何新的、未经跑测的基准百分比，也不把单次 `evidence_coverage` 写成 suite 分数

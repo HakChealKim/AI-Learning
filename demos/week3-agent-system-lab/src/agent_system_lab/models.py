@@ -265,6 +265,45 @@ class RawToolResult(BaseModel):
     created_at: str = Field(default_factory=utc_now_iso)
 
 
+class ClaimCheck(BaseModel):
+    claim: str
+    source_tool: str
+    record_ids: list[str] = Field(default_factory=list)
+    supported: bool
+    reason: str
+
+
+class VerificationResult(BaseModel):
+    verification_id: str
+    trace_id: str
+    tenant_id: str
+    passed: bool
+    evidence_coverage: float
+    supported_claims: int
+    total_claims: int
+    unsupported_claims: list[str] = Field(default_factory=list)
+    claim_checks: list[ClaimCheck] = Field(default_factory=list)
+    conflicts: list[str] = Field(default_factory=list)
+    empty_vs_failure: str | None = None
+    notes: list[str] = Field(default_factory=list)
+    skipped: bool = False
+    report: dict[str, Any] | None = None
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
+class RecoveryAction(BaseModel):
+    kind: Literal[
+        "retry",
+        "replan",
+        "prune",
+        "terminate",
+        "disclose_empty",
+        "disclose_conflict",
+    ]
+    reason: str
+    retryable: bool = False
+
+
 class UserTurnResponse(BaseModel):
     session_id: str
     trace_id: str
@@ -278,3 +317,5 @@ class UserTurnResponse(BaseModel):
     observations: list[Observation] = Field(default_factory=list)
     context: ContextBundle | None = None
     memory_reference: str | None = None
+    verification: VerificationResult | None = None
+    recovery: RecoveryAction | None = None

@@ -1,6 +1,6 @@
 # Week 3｜AI Agent System Engineering Lab
 
-架构文档在确认后保留。Phase 1 代码已按确认的 D1–D7 落地；Phase 2 在同一实验目录实现 Task Planner 和 Planning Tree；Phase 3 已按确认的 P3-D1–D7 实现 Observation / Context / Memory。Phase 4 实施计划已写出，确认前不编码。见上级 [README.md](../README.md)。
+架构文档在确认后保留。Phase 1 代码已按确认的 D1–D7 落地；Phase 2 在同一实验目录实现 Task Planner 和 Planning Tree；Phase 3 已按确认的 P3-D1–D7 实现 Observation / Context / Memory；Phase 4 已按确认的 P4-D1–D8 实现 Self Verifier 与 Failure Recovery。见上级 [README.md](../README.md)。
 
 | 文件 | 内容 |
 |------|------|
@@ -10,6 +10,6 @@
 | [04-core-interfaces.md](04-core-interfaces.md) | 核心接口定义 |
 | [05-phase1-plan.md](05-phase1-plan.md) | 第一阶段实施计划 |
 | [06-phase3-plan.md](06-phase3-plan.md) | 第三阶段实施计划 |
-| [07-phase4-plan.md](07-phase4-plan.md) | 第四阶段实施计划（待确认） |
+| [07-phase4-plan.md](07-phase4-plan.md) | 第四阶段实施计划 |
 
-已确认决策：SQLite stand-in、规则 Intent、CLI 先行、目录 `demos/week3-agent-system-lab`、只复用三工具、只读依赖 demo02、Phase 1 不接 Day5 verifier 闸。Phase 3 已确认 P3-D1–D7：继续 SQLite、确定性 token 估算、Recent 6 / Long-term 5、按租户+用户共享结构化记忆、报告仍走原始 ToolResult、Trace 存压缩 Observation、无工具路径也组装 Context。Phase 4 待确认项见 `07-phase4-plan.md` 第 8 节。
+已确认决策：SQLite stand-in、规则 Intent、CLI 先行、目录 `demos/week3-agent-system-lab`、只复用三工具、只读依赖 demo02、Phase 1 不接 Day5 verifier 闸。Phase 3 已确认 P3-D1–D7：继续 SQLite、确定性 token 估算、Recent 6 / Long-term 5、按租户+用户共享结构化记忆、报告仍走原始 ToolResult、Trace 存压缩 Observation、无工具路径也组装 Context。Phase 4 已确认 P4-D1–D8：继续 SQLite 并建 `verification_reports`、Week 3 内重写 Day5 规则、同一回合最多 replan 1 次、冲突用 Week 3 检测与夹具、timeout 重试留在 Executor、参数/权限错误终止、空结果只披露、`RATE_LIMIT` 终止且不新增故障包。
