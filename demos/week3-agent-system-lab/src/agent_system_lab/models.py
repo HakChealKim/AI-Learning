@@ -13,6 +13,45 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+class TaskStatus(str, Enum):
+    PENDING = "PENDING"
+    RUNNING = "RUNNING"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+    SKIPPED = "SKIPPED"
+    RETRYING = "RETRYING"
+
+
+class PlanNode(BaseModel):
+    plan_id: str
+    parent_plan_id: str | None = None
+    intent: str
+    description: str
+    status: TaskStatus = TaskStatus.PENDING
+    dependencies: list[str] = Field(default_factory=list)
+    execution_result: Any | None = None
+    failure_reason: str | None = None
+    created_at: str = Field(default_factory=utc_now_iso)
+    updated_at: str = Field(default_factory=utc_now_iso)
+    tool_name: str | None = None
+    arguments: dict[str, Any] = Field(default_factory=dict)
+    parallel_group: str | None = None
+    node_kind: Literal["root", "task"] = "task"
+
+
+class Plan(BaseModel):
+    plan_id: str
+    session_id: str
+    tenant_id: str
+    intent: str
+    entities: dict[str, Any] = Field(default_factory=dict)
+    status: TaskStatus = TaskStatus.PENDING
+    nodes: list[PlanNode] = Field(default_factory=list)
+    version: int = 1
+    created_at: str = Field(default_factory=utc_now_iso)
+    updated_at: str = Field(default_factory=utc_now_iso)
+
+
 class IntentLabel(str, Enum):
     CUSTOMER_PROFILE = "CUSTOMER_PROFILE"
     CUSTOMER_PURCHASE = "CUSTOMER_PURCHASE"
@@ -172,3 +211,4 @@ class UserTurnResponse(BaseModel):
     error: ToolErrorPayload | None = None
     policy_version: str
     termination_reason: str | None = None
+    plan: Plan | None = None

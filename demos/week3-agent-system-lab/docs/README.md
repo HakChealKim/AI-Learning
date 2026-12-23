@@ -1,6 +1,6 @@
 # Week 3｜AI Agent System Engineering Lab
 
-架构文档在确认后保留。Phase 1 代码已按确认的 D1–D7 落地，见上级 [README.md](../README.md)。
+架构文档在确认后保留。Phase 1 代码已按确认的 D1–D7 落地；Phase 2 在同一实验目录实现 Task Planner 和 Planning Tree，见上级 [README.md](../README.md)。
 
 | 文件 | 内容 |
 |------|------|

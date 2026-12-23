@@ -66,10 +66,11 @@ class SessionManager:
         intent: IntentResult,
         task: dict,
         report: AnalysisReport | None,
+        plan: dict | None = None,
     ) -> SessionRecord:
         session.last_intent = intent
         session.current_task = task
-        session.current_plan = None
+        session.current_plan = plan
         if report is not None:
             session.session_summary = report.conclusion
         session.updated_at = utc_now_iso()

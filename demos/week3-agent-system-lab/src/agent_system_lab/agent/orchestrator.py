@@ -1,4 +1,4 @@
-"""Fixed CRM demo scheduler for Phase 1. Not a Task Planner or Planning Tree."""
+"""Report builder reused by the Phase 2 planner. The fixed Phase 1 loop is no longer the runtime path."""
 
 from __future__ import annotations
 
@@ -18,9 +18,9 @@ from agent_system_lab.models import (
 from agent_system_lab.observability.trace import TraceRecorder
 
 MISSING_SOURCES = (
-    "沟通记录：Phase 1 仅复用 customer.get_profile / order.list / opportunity.list，无沟通 MCP。",
-    "跟进任务：Phase 1 无 follow-up MCP。",
-    "独立风险评分：Phase 1 无风险模型或风险工具，不能编造风险等级。",
+    "沟通记录：当前阶段仅复用 customer.get_profile / order.list / opportunity.list，无沟通 MCP。",
+    "跟进任务：当前阶段无 follow-up MCP。",
+    "独立风险评分：当前阶段无风险模型或风险工具，不能编造风险等级。",
 )
 
 

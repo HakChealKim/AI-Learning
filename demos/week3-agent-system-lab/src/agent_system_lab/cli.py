@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from agent_system_lab.agent.plan_store import SqlitePlanPersistence
 from agent_system_lab.models import UserTurnRequest
 from agent_system_lab.paths import DEFAULT_SQLITE, REPORTS_DIR, TRACES_DIR
 from agent_system_lab.runtime import AgentRuntime
@@ -23,7 +24,12 @@ WEB_DATA_DIR = (
 
 def _runtime(sqlite_path: Path) -> AgentRuntime:
     store = SqliteSessionPersistence(sqlite_path)
-    return AgentRuntime(SessionManager(store), persist_trace=True, traces_dir=TRACES_DIR)
+    return AgentRuntime(
+        SessionManager(store),
+        persist_trace=True,
+        traces_dir=TRACES_DIR,
+        plans=SqlitePlanPersistence(sqlite_path),
+    )
 
 
 def _dump_response(response) -> dict:
@@ -60,6 +66,9 @@ def run_demo(args: argparse.Namespace) -> int:
         print(f"session_id={response.session_id}")
         print(f"trace_id={response.trace_id}")
         print(f"intent={response.intent.intent.value}")
+        if response.plan is not None:
+            print(f"plan_id={response.plan.plan_id}")
+            print(f"plan_status={response.plan.status.value}")
         if response.report:
             print(response.report.conclusion)
             print("record_ids:")
@@ -112,8 +121,9 @@ def export_suite(args: argparse.Namespace) -> int:
         runs.append({**case, "result": _dump_response(response)})
 
     suite = {
-        "policy_version": "week3-phase1-orchestrator-v1",
+        "policy_version": "week3-phase2-planner-v1",
         "intent_recognizer": "rule-based",
+        "planner": "rule-task-planner",
         "persistence": "sqlite-stand-in",
         "tools": [
             "customer.get_profile",
@@ -121,10 +131,11 @@ def export_suite(args: argparse.Namespace) -> int:
             "opportunity.list",
         ],
         "notes": [
-            "Phase 1 静态展示页使用本次真实 CLI 运行产物。",
+            "综合分析由 Task Planner 和 Planning Tree 执行。",
             "未跑 demo02 全量 32 题，因此本文件不含 Task Success 等评测百分比。",
             "Day5 verifier 未作为 replan 闸接入。",
             "报告可含 record_ids；缺沟通/跟进/风险工具时写入 uncertainties。",
+            "未实现 Context Manager、四组评测和 RAG SEO。",
         ],
         "runs": runs,
     }
@@ -133,10 +144,11 @@ def export_suite(args: argparse.Namespace) -> int:
     suite_path.write_text(json.dumps(suite, ensure_ascii=False, indent=2), encoding="utf-8")
 
     md_lines = [
-        "# Week 3 Phase 1 CRM Demo",
+        "# Week 3 Phase 2 CRM Demo",
         "",
         f"- Policy: `{suite['policy_version']}`",
         f"- Intent: `{suite['intent_recognizer']}`",
+        f"- Planner: `{suite['planner']}`",
         f"- Persistence: `{suite['persistence']}`",
         "- Tools: customer.get_profile, order.list, opportunity.list",
         "- 本报告只记录本次运行事实，不含新的评测百分比。",
@@ -187,7 +199,7 @@ def export_suite(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 1")
+    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 2")
     sub = parser.add_subparsers(dest="command", required=True)
 
     demo = sub.add_parser("demo", help="Run one CRM customer-analysis turn")
