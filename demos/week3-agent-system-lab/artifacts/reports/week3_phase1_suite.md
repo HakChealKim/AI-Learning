@@ -1,8 +1,9 @@
-# Week 3 Phase 2 CRM Demo
+# Week 3 Phase 3 CRM Demo
 
-- Policy: `week3-phase2-planner-v1`
+- Policy: `week3-phase3-context-v1`
 - Intent: `rule-based`
 - Planner: `rule-task-planner`
+- Context: `rule-context-v1`
 - Persistence: `sqlite-stand-in`
 - Tools: customer.get_profile, order.list, opportunity.list
 - 本报告只记录本次运行事实，不含新的评测百分比。
@@ -11,7 +12,7 @@
 
 - query: 请综合分析客户 CUST-001 的档案、订单和商机
 - intent: `CUSTOMER_COMPREHENSIVE`
-- trace_id: `TRACE-085697E1`
+- trace_id: `TRACE-CAD5EF2A`
 - termination: `completed`
 - conclusion: Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。
 - evidence:
@@ -28,7 +29,7 @@
 
 - query: 请综合分析客户 CUST-003 的档案、订单和商机
 - intent: `CUSTOMER_COMPREHENSIVE`
-- trace_id: `TRACE-3C2F3B11`
+- trace_id: `TRACE-4E97B9BA`
 - termination: `completed`
 - conclusion: Silent Peak Ltd 当前状态 inactive。 客户为 inactive，按规则在读档后停止扩展查询。
 - evidence:
@@ -42,7 +43,7 @@
 
 - query: 查询客户 CUST-001 的订单 2026-12-01 到 2026-09-01
 - intent: `CUSTOMER_PURCHASE`
-- trace_id: `TRACE-912D2182`
+- trace_id: `TRACE-9CE3F44D`
 - termination: `tool_failed`
 - error: `INVALID_ARGUMENT` Value error, start_date must not be later than end_date
 - conclusion: 查询失败：order.list 返回 INVALID_ARGUMENT。未编造业务数据。
@@ -54,6 +55,6 @@
 
 - query: 请做一次 RAG 文档搜索
 - intent: `RAG_SEARCH`
-- trace_id: `TRACE-0F765E71`
+- trace_id: `TRACE-247BDC8B`
 - termination: `not_implemented`
 - error: `NOT_IMPLEMENTED` RAG_SEARCH is reserved for a later phase

@@ -3,6 +3,11 @@
 from __future__ import annotations
 
 from agent_system_lab.agent.executor import ToolExecutor
+from agent_system_lab.agent.observation import (
+    ObservationProcessor,
+    RuleObservationProcessor,
+    to_raw_record,
+)
 from agent_system_lab.agent.orchestrator import CrmDemoOrchestrator
 from agent_system_lab.agent.planning_tree import PlanningTree
 from agent_system_lab.agent.tool_selector import RuleToolSelector
@@ -10,12 +15,14 @@ from agent_system_lab.models import (
     AnalysisReport,
     IntentLabel,
     IntentResult,
+    Observation,
     Plan,
     TaskStatus,
     ToolErrorPayload,
     ToolResult,
 )
 from agent_system_lab.observability.trace import TraceRecorder
+from agent_system_lab.storage.raw_results import InMemoryRawResultStore, RawResultStore
 
 INACTIVE_STOP_INTENTS = {
     IntentLabel.CUSTOMER_PURCHASE,
@@ -27,11 +34,22 @@ INACTIVE_STOP_INTENTS = {
 
 
 class PlanRunner:
-    def __init__(self, executor: ToolExecutor, selector: RuleToolSelector, tree: PlanningTree) -> None:
+    def __init__(
+        self,
+        executor: ToolExecutor,
+        selector: RuleToolSelector,
+        tree: PlanningTree,
+        *,
+        raw_results: RawResultStore | None = None,
+        processor: ObservationProcessor | None = None,
+    ) -> None:
         self.executor = executor
         self.selector = selector
         self.tree = tree
+        self.raw_results = raw_results or InMemoryRawResultStore()
+        self.processor = processor or RuleObservationProcessor()
         self.report_builder = CrmDemoOrchestrator(executor, selector)
+        self.observations: list[Observation] = []
 
     def run(
         self,
@@ -64,6 +82,14 @@ class PlanRunner:
         )
 
         results = self._results_from_plan()
+        self.observations = []
+        for prior in results:
+            self._record_observation(
+                prior,
+                tenant_id=tenant_id,
+                trace=trace,
+                turn_index=turn_index,
+            )
         calls = 0
         while True:
             ready = self._ready_nodes()
@@ -89,13 +115,19 @@ class PlanRunner:
                 turn_index=turn_index,
             )
             results.append(result)
+            observation = self._record_observation(
+                result,
+                tenant_id=tenant_id,
+                trace=trace,
+                turn_index=turn_index,
+            )
             trace.add_row(
                 turn_index=turn_index,
                 state=f"intent={intent.intent.value}; plan={node.plan_id}",
                 action="tool_call",
                 tool_name=node.tool_name,
                 arguments=node.arguments,
-                observation=result.model_dump(mode="json"),
+                observation=observation.model_dump(mode="json"),
                 termination_reason=None,
             )
             if result.attempts > 1 and tree.node(node.plan_id).status == TaskStatus.RUNNING:
@@ -120,6 +152,7 @@ class PlanRunner:
                 return report, results, result.error, "tool_failed", tree.plan
 
             tree.complete(node.plan_id, result.model_dump(mode="json"))
+            # Keep full ToolResult on the plan node so resume/report can rebuild evidence.
             if (
                 node.tool_name == "customer.get_profile"
                 and isinstance(result.data, dict)
@@ -173,6 +206,36 @@ class PlanRunner:
         for plan_id in pending_ids:
             if self.tree.node(plan_id).status == TaskStatus.PENDING:
                 self.tree.prune(plan_id, reason)
+
+    def _record_observation(
+        self,
+        result: ToolResult,
+        *,
+        tenant_id: str,
+        trace: TraceRecorder,
+        turn_index: int,
+    ) -> Observation:
+        record = to_raw_record(
+            result, trace_id=trace.trace_id, tenant_id=tenant_id
+        )
+        self.raw_results.put(record)
+        observation = self.processor.process(result)
+        self.observations.append(observation)
+        trace.emit(
+            event_type="OBSERVE",
+            status="success" if result.success else "failed",
+            turn_index=turn_index,
+            tool_name=result.tool,
+            args_summary={
+                "raw_result_id": observation.raw_result_id,
+                "record_ids": observation.record_ids,
+                "empty_result": observation.empty_result,
+            },
+            evidence_id=observation.raw_result_id,
+            error_type=observation.error_code,
+            error_message=observation.error_message,
+        )
+        return observation
 
     def _results_from_plan(self) -> list[ToolResult]:
         results: list[ToolResult] = []

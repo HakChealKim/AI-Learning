@@ -1,4 +1,4 @@
-"""Phase 1 Pydantic models. Field names follow docs/04-core-interfaces.md."""
+"""Pydantic models. Field names follow docs/04-core-interfaces.md."""
 
 from __future__ import annotations
 
@@ -202,6 +202,69 @@ class UserTurnRequest(BaseModel):
     fault_pack: str | None = None
 
 
+class Observation(BaseModel):
+    tool: str
+    success: bool
+    empty_result: bool = False
+    record_count: int = 0
+    record_ids: list[str] = Field(default_factory=list)
+    summary: str
+    fields: dict[str, Any] = Field(default_factory=dict)
+    raw_result_id: str
+    error_code: str | None = None
+    error_message: str | None = None
+    duplicate_of: str | None = None
+
+
+class TokenBudget(BaseModel):
+    max_tokens: int = 1200
+    recent_message_limit: int = 6
+    long_term_limit: int = 5
+
+
+class TaskContext(BaseModel):
+    intent: str
+    entities: dict[str, Any] = Field(default_factory=dict)
+    plan_id: str | None = None
+    observations: list[Observation] = Field(default_factory=list)
+
+
+class ContextBundle(BaseModel):
+    system: str
+    task: dict[str, Any] = Field(default_factory=dict)
+    recent: list[dict[str, Any]] = Field(default_factory=list)
+    long_term: list[dict[str, Any]] = Field(default_factory=list)
+    estimated_tokens: int = 0
+    compressed: bool = False
+    over_budget: bool = False
+    dropped_recent: int = 0
+    raw_result_ids: list[str] = Field(default_factory=list)
+    record_ids: list[str] = Field(default_factory=list)
+
+
+class MemoryItem(BaseModel):
+    memory_id: str
+    tenant_id: str
+    user_id: str
+    kind: Literal["customer_focus", "last_report", "inactive_stop"]
+    content: dict[str, Any] = Field(default_factory=dict)
+    source_trace_id: str | None = None
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
+class RawToolResult(BaseModel):
+    result_id: str
+    trace_id: str
+    tenant_id: str
+    tool_name: str
+    success: bool
+    record_count: int = 0
+    source: str = "crm-mock-v1"
+    data: Any | None = None
+    error: dict[str, Any] | None = None
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
 class UserTurnResponse(BaseModel):
     session_id: str
     trace_id: str
@@ -212,3 +275,6 @@ class UserTurnResponse(BaseModel):
     policy_version: str
     termination_reason: str | None = None
     plan: Plan | None = None
+    observations: list[Observation] = Field(default_factory=list)
+    context: ContextBundle | None = None
+    memory_reference: str | None = None

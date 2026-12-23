@@ -67,11 +67,19 @@ class SessionManager:
         task: dict,
         report: AnalysisReport | None,
         plan: dict | None = None,
+        memory_reference: str | None = None,
     ) -> SessionRecord:
         session.last_intent = intent
         session.current_task = task
         session.current_plan = plan
+        if memory_reference is not None:
+            session.memory_reference = memory_reference
+        customer_id = None if task is None else task.get("customer_id")
+        parts = [f"最近意图 {intent.intent.value}"]
+        if customer_id:
+            parts.append(f"客户 {customer_id}")
         if report is not None:
-            session.session_summary = report.conclusion
+            parts.append(f"结论：{report.conclusion}")
+        session.session_summary = "；".join(parts)
         session.updated_at = utc_now_iso()
         return self.store.save(session, expected_version=session.version)

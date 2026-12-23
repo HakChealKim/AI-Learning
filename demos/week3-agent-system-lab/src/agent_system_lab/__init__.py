@@ -1,4 +1,4 @@
-"""Week 3 Agent System Lab — Phase 2."""
+"""Week 3 Agent System Lab — Phase 3."""
 
-__version__ = "0.2.0"
-POLICY_VERSION = "week3-phase2-planner-v1"
+__version__ = "0.3.0"
+POLICY_VERSION = "week3-phase3-context-v1"

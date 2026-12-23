@@ -3,7 +3,9 @@ from __future__ import annotations
 from pathlib import Path
 
 from agent_system_lab import POLICY_VERSION
+from agent_system_lab.agent.context import RuleContextManager
 from agent_system_lab.agent.executor import ToolExecutor
+from agent_system_lab.agent.observation import RuleObservationProcessor
 from agent_system_lab.agent.plan_runner import PlanRunner
 from agent_system_lab.agent.plan_store import InMemoryPlanPersistence, PlanPersistence
 from agent_system_lab.agent.planner import RuleTaskPlanner
@@ -12,17 +14,31 @@ from agent_system_lab.agent.tool_selector import RuleToolSelector
 from agent_system_lab.intent.recognizer import RuleIntentRecognizer
 from agent_system_lab.mcp.adapter import MockCrmAdapter
 from agent_system_lab.mcp.registry import default_registry
+from agent_system_lab.memory.store import (
+    InMemoryMemoryStore,
+    MemoryStore,
+    memory_reference_for,
+    new_memory_id,
+)
 from agent_system_lab.models import (
+    AnalysisReport,
+    ContextBundle,
     IntentLabel,
     IntentResult,
+    MemoryItem,
+    Observation,
+    TaskContext,
+    TokenBudget,
     ToolErrorCode,
     ToolErrorPayload,
+    ToolResult,
     UserTurnRequest,
     UserTurnResponse,
 )
 from agent_system_lab.observability.trace import TraceRecorder
 from agent_system_lab.paths import TRACES_DIR
 from agent_system_lab.session.manager import SessionManager
+from agent_system_lab.storage.raw_results import InMemoryRawResultStore, RawResultStore
 
 
 class AgentRuntime:
@@ -33,13 +49,21 @@ class AgentRuntime:
         persist_trace: bool = True,
         traces_dir: Path | None = None,
         plans: PlanPersistence | None = None,
+        raw_results: RawResultStore | None = None,
+        memory: MemoryStore | None = None,
+        budget: TokenBudget | None = None,
     ) -> None:
         self.sessions = sessions
         self.plans = plans or InMemoryPlanPersistence()
+        self.raw_results = raw_results or InMemoryRawResultStore()
+        self.memory = memory or InMemoryMemoryStore()
+        self.budget = budget or TokenBudget()
         self.intent = RuleIntentRecognizer()
         self.registry = default_registry()
         self.selector = RuleToolSelector()
         self.planner = RuleTaskPlanner(self.selector)
+        self.processor = RuleObservationProcessor()
+        self.context_manager = RuleContextManager(self.memory)
         self.persist_trace = persist_trace
         self.traces_dir = traces_dir or TRACES_DIR
 
@@ -96,6 +120,29 @@ class AgentRuntime:
             plan=tree.plan,
         )
 
+    def build_context(
+        self,
+        *,
+        session_id: str,
+        tenant_id: str,
+        intent: IntentResult | None = None,
+        observations: list[Observation] | None = None,
+        plan_id: str | None = None,
+    ) -> ContextBundle:
+        session = self.sessions.restore(session_id=session_id, tenant_id=tenant_id)
+        resolved_intent = intent or session.last_intent
+        task = TaskContext(
+            intent="" if resolved_intent is None else resolved_intent.intent.value,
+            entities={} if resolved_intent is None else dict(resolved_intent.entities),
+            plan_id=plan_id
+            if plan_id is not None
+            else None
+            if session.current_plan is None
+            else session.current_plan.get("plan_id"),
+            observations=list(observations or []),
+        )
+        return self.context_manager.build(session, task, self.budget)
+
     def _execute_turn(self, *, session, intent, req: UserTurnRequest, plan) -> UserTurnResponse:
         trace = TraceRecorder()
         trace_id = trace.start(
@@ -118,7 +165,8 @@ class AgentRuntime:
         )
 
         report = None
-        tool_results = []
+        tool_results: list[ToolResult] = []
+        observations: list[Observation] = []
         error = None
         reason = "completed"
         finished_plan = plan
@@ -156,13 +204,43 @@ class AgentRuntime:
             adapter = MockCrmAdapter(fault_pack=req.fault_pack)
             executor = ToolExecutor(self.registry, adapter)
             tree = PlanningTree(finished_plan, self.plans)
-            runner = PlanRunner(executor, self.selector, tree)
+            runner = PlanRunner(
+                executor,
+                self.selector,
+                tree,
+                raw_results=self.raw_results,
+                processor=self.processor,
+            )
             report, tool_results, error, reason, finished_plan = runner.run(
                 intent=intent,
                 tenant_id=session.tenant_id,
                 trace=trace,
                 turn_index=turn_index,
             )
+            observations = list(runner.observations)
+
+        context = self.context_manager.build(
+            session,
+            TaskContext(
+                intent=intent.intent.value,
+                entities=dict(intent.entities),
+                plan_id=None if finished_plan is None else finished_plan.plan_id,
+                observations=observations,
+            ),
+            self.budget,
+        )
+        trace.emit(
+            event_type="CONTEXT",
+            status="truncated" if context.over_budget else "success",
+            turn_index=turn_index,
+            args_summary={
+                "estimated_tokens": context.estimated_tokens,
+                "compressed": context.compressed,
+                "over_budget": context.over_budget,
+                "raw_result_ids": context.raw_result_ids,
+                "record_ids": context.record_ids,
+            },
+        )
 
         status = "failed" if error else "success"
         if reason == "paused":
@@ -206,6 +284,9 @@ class AgentRuntime:
             trace.export_jsonl(self.traces_dir / f"{trace_id}.jsonl")
             trace.export_events(self.traces_dir / f"{trace_id}.events.jsonl")
 
+        memory_reference = memory_reference_for(
+            tenant_id=session.tenant_id, user_id=session.user_id
+        )
         session = self.sessions.update_after_turn(
             session,
             intent=intent,
@@ -217,6 +298,15 @@ class AgentRuntime:
             },
             report=report,
             plan=None if finished_plan is None else finished_plan.model_dump(mode="json"),
+            memory_reference=memory_reference,
+        )
+        self._write_memory(
+            session=session,
+            intent=intent,
+            report=report,
+            tool_results=tool_results,
+            observations=observations,
+            trace_id=trace_id,
         )
         assistant = (
             report.conclusion
@@ -240,6 +330,9 @@ class AgentRuntime:
             policy_version=POLICY_VERSION,
             termination_reason=reason,
             plan=finished_plan,
+            observations=observations,
+            context=context,
+            memory_reference=memory_reference,
         )
         response_extra = {
             "events": [event.model_dump(mode="json") for event in trace.events],
@@ -248,3 +341,73 @@ class AgentRuntime:
         object.__setattr__(response, "_trace_events", response_extra["events"])
         object.__setattr__(response, "_trace_rows", response_extra["rows"])
         return response
+
+    def _write_memory(
+        self,
+        *,
+        session,
+        intent: IntentResult,
+        report: AnalysisReport | None,
+        tool_results: list[ToolResult],
+        observations: list[Observation],
+        trace_id: str,
+    ) -> None:
+        customer_id = intent.entities.get("customer_id")
+        if customer_id:
+            self.memory.put(
+                MemoryItem(
+                    memory_id=new_memory_id(),
+                    tenant_id=session.tenant_id,
+                    user_id=session.user_id,
+                    kind="customer_focus",
+                    content={"customer_id": customer_id},
+                    source_trace_id=trace_id,
+                )
+            )
+        if report is not None and not report.query_failed:
+            record_ids = [
+                record_id
+                for item in report.evidence
+                for record_id in item.record_ids
+            ]
+            self.memory.put(
+                MemoryItem(
+                    memory_id=new_memory_id(),
+                    tenant_id=session.tenant_id,
+                    user_id=session.user_id,
+                    kind="last_report",
+                    content={
+                        "conclusion": report.conclusion,
+                        "record_ids": record_ids,
+                        "intent": intent.intent.value,
+                    },
+                    source_trace_id=trace_id,
+                )
+            )
+        profile = next(
+            (
+                item
+                for item in tool_results
+                if item.tool == "customer.get_profile" and item.success
+            ),
+            None,
+        )
+        if (
+            profile is not None
+            and isinstance(profile.data, dict)
+            and profile.data.get("status") == "inactive"
+        ):
+            self.memory.put(
+                MemoryItem(
+                    memory_id=new_memory_id(),
+                    tenant_id=session.tenant_id,
+                    user_id=session.user_id,
+                    kind="inactive_stop",
+                    content={
+                        "customer_id": profile.data.get("customer_id") or customer_id,
+                        "status": "inactive",
+                    },
+                    source_trace_id=trace_id,
+                )
+            )
+        del observations
