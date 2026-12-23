@@ -1,7 +1,8 @@
 {
-  "policy_version": "week3-phase2-planner-v1",
+  "policy_version": "week3-phase3-context-v1",
   "intent_recognizer": "rule-based",
   "planner": "rule-task-planner",
+  "context_manager": "rule-context-v1",
   "persistence": "sqlite-stand-in",
   "tools": [
     "customer.get_profile",
@@ -10,10 +11,11 @@
   ],
   "notes": [
     "综合分析由 Task Planner 和 Planning Tree 执行。",
+    "工具原文写入 tool_raw_results；Context 只保留 Observation 与 record_ids。",
     "未跑 demo02 全量 32 题，因此本文件不含 Task Success 等评测百分比。",
     "Day5 verifier 未作为 replan 闸接入。",
     "报告可含 record_ids；缺沟通/跟进/风险工具时写入 uncertainties。",
-    "未实现 Context Manager、四组评测和 RAG SEO。"
+    "未实现四组评测和 RAG SEO。"
   ],
   "runs": [
     {
@@ -22,8 +24,8 @@
       "query": "请综合分析客户 CUST-001 的档案、订单和商机",
       "task_id": "E017",
       "result": {
-        "session_id": "SES-7F2BA5FC7A",
-        "trace_id": "TRACE-085697E1",
+        "session_id": "SES-A8E3C15781",
+        "trace_id": "TRACE-CAD5EF2A",
         "intent": {
           "intent": "CUSTOMER_COMPREHENSIVE",
           "entities": {
@@ -90,10 +92,10 @@
               "status": "active"
             },
             "source": "crm-mock-v1",
-            "timestamp": "2026-12-23T01:15:08.090384+00:00",
+            "timestamp": "2026-12-23T13:34:07.077800+00:00",
             "record_count": 1,
             "error": null,
-            "evidence_id": "EVD-d087567a",
+            "evidence_id": "EVD-4c803fc3",
             "empty_result": false,
             "attempts": 1
           },
@@ -120,10 +122,10 @@
               "total": 2
             },
             "source": "crm-mock-v1",
-            "timestamp": "2026-12-23T01:15:08.096331+00:00",
+            "timestamp": "2026-12-23T13:34:07.080883+00:00",
             "record_count": 2,
             "error": null,
-            "evidence_id": "EVD-4ab1f5ba",
+            "evidence_id": "EVD-7b6893cc",
             "empty_result": false,
             "attempts": 1
           },
@@ -144,20 +146,20 @@
               "total": 1
             },
             "source": "crm-mock-v1",
-            "timestamp": "2026-12-23T01:15:08.102080+00:00",
+            "timestamp": "2026-12-23T13:34:07.083972+00:00",
             "record_count": 1,
             "error": null,
-            "evidence_id": "EVD-f143a034",
+            "evidence_id": "EVD-9e5af814",
             "empty_result": false,
             "attempts": 1
           }
         ],
         "error": null,
-        "policy_version": "week3-phase2-planner-v1",
+        "policy_version": "week3-phase3-context-v1",
         "termination_reason": "completed",
         "plan": {
-          "plan_id": "PLN-8938DC6673",
-          "session_id": "SES-7F2BA5FC7A",
+          "plan_id": "PLN-00783F0E3F",
+          "session_id": "SES-A8E3C15781",
           "tenant_id": "tenant-demo",
           "intent": "CUSTOMER_COMPREHENSIVE",
           "entities": {
@@ -166,7 +168,7 @@
           "status": "COMPLETED",
           "nodes": [
             {
-              "plan_id": "PLN-8938DC6673",
+              "plan_id": "PLN-00783F0E3F",
               "parent_plan_id": null,
               "intent": "CUSTOMER_COMPREHENSIVE",
               "description": "Plan CUSTOMER_COMPREHENSIVE",
@@ -176,16 +178,16 @@
                 "termination_reason": "completed"
               },
               "failure_reason": null,
-              "created_at": "2026-12-23T01:15:08.084124+00:00",
-              "updated_at": "2026-12-23T01:15:08.103237+00:00",
+              "created_at": "2026-12-23T13:34:07.075348+00:00",
+              "updated_at": "2026-12-23T13:34:07.087375+00:00",
               "tool_name": null,
               "arguments": {},
               "parallel_group": null,
               "node_kind": "root"
             },
             {
-              "plan_id": "PLN-F520F81A3D",
-              "parent_plan_id": "PLN-8938DC6673",
+              "plan_id": "PLN-D188C79ECE",
+              "parent_plan_id": "PLN-00783F0E3F",
               "intent": "CUSTOMER_COMPREHENSIVE",
               "description": "customer.get_profile",
               "status": "COMPLETED",
@@ -201,16 +203,16 @@
                   "status": "active"
                 },
                 "source": "crm-mock-v1",
-                "timestamp": "2026-12-23T01:15:08.090384+00:00",
+                "timestamp": "2026-12-23T13:34:07.077800+00:00",
                 "record_count": 1,
                 "error": null,
-                "evidence_id": "EVD-d087567a",
+                "evidence_id": "EVD-4c803fc3",
                 "empty_result": false,
                 "attempts": 1
               },
               "failure_reason": null,
-              "created_at": "2026-12-23T01:15:08.084150+00:00",
-              "updated_at": "2026-12-23T01:15:08.090437+00:00",
+              "created_at": "2026-12-23T13:34:07.075369+00:00",
+              "updated_at": "2026-12-23T13:34:07.078469+00:00",
               "tool_name": "customer.get_profile",
               "arguments": {
                 "customer_id": "CUST-001"
@@ -219,13 +221,13 @@
               "node_kind": "task"
             },
             {
-              "plan_id": "PLN-0CB7F19CA1",
-              "parent_plan_id": "PLN-8938DC6673",
+              "plan_id": "PLN-A498A5C634",
+              "parent_plan_id": "PLN-00783F0E3F",
               "intent": "CUSTOMER_COMPREHENSIVE",
               "description": "order.list",
               "status": "COMPLETED",
               "dependencies": [
-                "PLN-F520F81A3D"
+                "PLN-D188C79ECE"
               ],
               "execution_result": {
                 "success": true,
@@ -250,16 +252,16 @@
                   "total": 2
                 },
                 "source": "crm-mock-v1",
-                "timestamp": "2026-12-23T01:15:08.096331+00:00",
+                "timestamp": "2026-12-23T13:34:07.080883+00:00",
                 "record_count": 2,
                 "error": null,
-                "evidence_id": "EVD-4ab1f5ba",
+                "evidence_id": "EVD-7b6893cc",
                 "empty_result": false,
                 "attempts": 1
               },
               "failure_reason": null,
-              "created_at": "2026-12-23T01:15:08.084166+00:00",
-              "updated_at": "2026-12-23T01:15:08.096381+00:00",
+              "created_at": "2026-12-23T13:34:07.075383+00:00",
+              "updated_at": "2026-12-23T13:34:07.081599+00:00",
               "tool_name": "order.list",
               "arguments": {
                 "customer_id": "CUST-001",
@@ -270,13 +272,13 @@
               "node_kind": "task"
             },
             {
-              "plan_id": "PLN-2FBC056D48",
-              "parent_plan_id": "PLN-8938DC6673",
+              "plan_id": "PLN-A90ABC5774",
+              "parent_plan_id": "PLN-00783F0E3F",
               "intent": "CUSTOMER_COMPREHENSIVE",
               "description": "opportunity.list",
               "status": "COMPLETED",
               "dependencies": [
-                "PLN-F520F81A3D"
+                "PLN-D188C79ECE"
               ],
               "execution_result": {
                 "success": true,
@@ -295,16 +297,16 @@
                   "total": 1
                 },
                 "source": "crm-mock-v1",
-                "timestamp": "2026-12-23T01:15:08.102080+00:00",
+                "timestamp": "2026-12-23T13:34:07.083972+00:00",
                 "record_count": 1,
                 "error": null,
-                "evidence_id": "EVD-f143a034",
+                "evidence_id": "EVD-9e5af814",
                 "empty_result": false,
                 "attempts": 1
               },
               "failure_reason": null,
-              "created_at": "2026-12-23T01:15:08.084179+00:00",
-              "updated_at": "2026-12-23T01:15:08.102126+00:00",
+              "created_at": "2026-12-23T13:34:07.075396+00:00",
+              "updated_at": "2026-12-23T13:34:07.084597+00:00",
               "tool_name": "opportunity.list",
               "arguments": {
                 "customer_id": "CUST-001",
@@ -315,13 +317,276 @@
             }
           ],
           "version": 8,
-          "created_at": "2026-12-23T01:15:08.084193+00:00",
-          "updated_at": "2026-12-23T01:15:08.103643+00:00"
+          "created_at": "2026-12-23T13:34:07.075408+00:00",
+          "updated_at": "2026-12-23T13:34:07.087847+00:00"
         },
+        "observations": [
+          {
+            "tool": "customer.get_profile",
+            "success": true,
+            "empty_result": false,
+            "record_count": 1,
+            "record_ids": [
+              "CUST-001"
+            ],
+            "summary": "Example Company（CUST-001）状态为 active。",
+            "fields": {
+              "customer_id": "CUST-001",
+              "customer_name": "Example Company",
+              "industry": "Manufacturing",
+              "country": "Japan",
+              "status": "active"
+            },
+            "raw_result_id": "EVD-4c803fc3",
+            "error_code": null,
+            "error_message": null,
+            "duplicate_of": null
+          },
+          {
+            "tool": "order.list",
+            "success": true,
+            "empty_result": false,
+            "record_count": 2,
+            "record_ids": [
+              "ORD-1001",
+              "ORD-1002"
+            ],
+            "summary": "查到 2 笔订单，金额合计 16500。record_ids=ORD-1001, ORD-1002",
+            "fields": {
+              "items": [
+                {
+                  "order_id": "ORD-1001",
+                  "amount": 12000.0,
+                  "currency": "USD",
+                  "status": "completed",
+                  "created_at": "2026-10-15"
+                },
+                {
+                  "order_id": "ORD-1002",
+                  "amount": 4500.0,
+                  "currency": "USD",
+                  "status": "completed",
+                  "created_at": "2026-11-02"
+                }
+              ],
+              "total": 2
+            },
+            "raw_result_id": "EVD-7b6893cc",
+            "error_code": null,
+            "error_message": null,
+            "duplicate_of": null
+          },
+          {
+            "tool": "opportunity.list",
+            "success": true,
+            "empty_result": false,
+            "record_count": 1,
+            "record_ids": [
+              "OPP-1001"
+            ],
+            "summary": "查到 1 条商机。record_ids=OPP-1001",
+            "fields": {
+              "items": [
+                {
+                  "opportunity_id": "OPP-1001",
+                  "name": "Annual Supply Contract",
+                  "amount": 50000.0,
+                  "currency": "USD",
+                  "stage": "proposal",
+                  "status": "open"
+                }
+              ],
+              "total": 1
+            },
+            "raw_result_id": "EVD-9e5af814",
+            "error_code": null,
+            "error_message": null,
+            "duplicate_of": null
+          }
+        ],
+        "context": {
+          "system": "只读 mock CRM。结论必须带 source_tool 与 record_ids。禁止编造沟通、跟进或风险数据；缺工具时写入 uncertainties。",
+          "task": {
+            "intent": "CUSTOMER_COMPREHENSIVE",
+            "entities": {
+              "customer_id": "CUST-001"
+            },
+            "plan_id": "PLN-00783F0E3F",
+            "observations": [
+              {
+                "tool": "customer.get_profile",
+                "success": true,
+                "empty_result": false,
+                "record_count": 1,
+                "record_ids": [
+                  "CUST-001"
+                ],
+                "summary": "Example Company（CUST-001）状态为 active。",
+                "fields": {
+                  "customer_id": "CUST-001",
+                  "customer_name": "Example Company",
+                  "industry": "Manufacturing",
+                  "country": "Japan",
+                  "status": "active"
+                },
+                "raw_result_id": "EVD-4c803fc3",
+                "error_code": null,
+                "error_message": null,
+                "duplicate_of": null
+              },
+              {
+                "tool": "order.list",
+                "success": true,
+                "empty_result": false,
+                "record_count": 2,
+                "record_ids": [
+                  "ORD-1001",
+                  "ORD-1002"
+                ],
+                "summary": "查到 2 笔订单，金额合计 16500。record_ids=ORD-1001, ORD-1002",
+                "fields": {
+                  "items": [
+                    {
+                      "order_id": "ORD-1001",
+                      "amount": 12000.0,
+                      "currency": "USD",
+                      "status": "completed",
+                      "created_at": "2026-10-15"
+                    },
+                    {
+                      "order_id": "ORD-1002",
+                      "amount": 4500.0,
+                      "currency": "USD",
+                      "status": "completed",
+                      "created_at": "2026-11-02"
+                    }
+                  ],
+                  "total": 2
+                },
+                "raw_result_id": "EVD-7b6893cc",
+                "error_code": null,
+                "error_message": null,
+                "duplicate_of": null
+              },
+              {
+                "tool": "opportunity.list",
+                "success": true,
+                "empty_result": false,
+                "record_count": 1,
+                "record_ids": [
+                  "OPP-1001"
+                ],
+                "summary": "查到 1 条商机。record_ids=OPP-1001",
+                "fields": {
+                  "items": [
+                    {
+                      "opportunity_id": "OPP-1001",
+                      "name": "Annual Supply Contract",
+                      "amount": 50000.0,
+                      "currency": "USD",
+                      "stage": "proposal",
+                      "status": "open"
+                    }
+                  ],
+                  "total": 1
+                },
+                "raw_result_id": "EVD-9e5af814",
+                "error_code": null,
+                "error_message": null,
+                "duplicate_of": null
+              }
+            ],
+            "record_ids": [
+              "CUST-001",
+              "ORD-1001",
+              "ORD-1002",
+              "OPP-1001"
+            ],
+            "raw_result_ids": [
+              "EVD-4c803fc3",
+              "EVD-7b6893cc",
+              "EVD-9e5af814"
+            ]
+          },
+          "recent": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "content": "请综合分析客户 CUST-001 的档案、订单和商机"
+            }
+          ],
+          "long_term": [
+            {
+              "kind": "last_report",
+              "content": {
+                "conclusion": "Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。",
+                "record_ids": [
+                  "CUST-001",
+                  "ORD-1001",
+                  "ORD-1002",
+                  "OPP-1001"
+                ],
+                "intent": "CUSTOMER_COMPREHENSIVE"
+              },
+              "source_trace_id": "TRACE-21A87451"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-001"
+              },
+              "source_trace_id": "TRACE-21A87451"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-001"
+              },
+              "source_trace_id": "TRACE-72943D43"
+            },
+            {
+              "kind": "last_report",
+              "content": {
+                "conclusion": "Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。",
+                "record_ids": [
+                  "CUST-001",
+                  "ORD-1001",
+                  "ORD-1002",
+                  "OPP-1001"
+                ],
+                "intent": "CUSTOMER_COMPREHENSIVE"
+              },
+              "source_trace_id": "TRACE-778FDC56"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-001"
+              },
+              "source_trace_id": "TRACE-778FDC56"
+            }
+          ],
+          "estimated_tokens": 744,
+          "compressed": false,
+          "over_budget": false,
+          "dropped_recent": 0,
+          "raw_result_ids": [
+            "EVD-4c803fc3",
+            "EVD-7b6893cc",
+            "EVD-9e5af814"
+          ],
+          "record_ids": [
+            "CUST-001",
+            "ORD-1001",
+            "ORD-1002",
+            "OPP-1001"
+          ]
+        },
+        "memory_reference": "MEM-tenant-demo-demo-user",
         "trace_events": [
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 1,
@@ -335,11 +600,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.084060+00:00"
+            "timestamp": "2026-12-23T13:34:07.075284+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 2,
@@ -367,11 +632,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.084098+00:00"
+            "timestamp": "2026-12-23T13:34:07.075321+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 3,
@@ -379,7 +644,7 @@
             "event_type": "PLAN",
             "tool_name": null,
             "args_summary": {
-              "plan_id": "PLN-8938DC6673",
+              "plan_id": "PLN-00783F0E3F",
               "action": "created"
             },
             "status": "success",
@@ -388,11 +653,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.084201+00:00"
+            "timestamp": "2026-12-23T13:34:07.075416+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 4,
@@ -400,7 +665,7 @@
             "event_type": "PLAN",
             "tool_name": null,
             "args_summary": {
-              "plan_id": "PLN-8938DC6673",
+              "plan_id": "PLN-00783F0E3F",
               "node_count": 4,
               "parallel_groups": [
                 "after_profile"
@@ -412,11 +677,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.087024+00:00"
+            "timestamp": "2026-12-23T13:34:07.076474+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 5,
@@ -432,11 +697,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.090248+00:00"
+            "timestamp": "2026-12-23T13:34:07.077660+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 6,
@@ -452,11 +717,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.090286+00:00"
+            "timestamp": "2026-12-23T13:34:07.077694+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 7,
@@ -472,11 +737,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.090401+00:00"
+            "timestamp": "2026-12-23T13:34:07.077818+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 8,
@@ -491,38 +756,62 @@
             "error_message": null,
             "latency_ms": 0,
             "attempt": 1,
-            "evidence_id": "EVD-d087567a",
-            "timestamp": "2026-12-23T01:15:08.090409+00:00"
+            "evidence_id": "EVD-4c803fc3",
+            "timestamp": "2026-12-23T13:34:07.077827+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 9,
             "turn_index": 1,
-            "event_type": "TOOL_SELECTED",
-            "tool_name": "order.list",
+            "event_type": "OBSERVE",
+            "tool_name": "customer.get_profile",
             "args_summary": {
-              "customer_id": "CUST-001",
-              "start_date": "2026-09-01",
-              "end_date": "2026-12-01"
+              "raw_result_id": "EVD-4c803fc3",
+              "record_ids": [
+                "CUST-001"
+              ],
+              "empty_result": false
             },
             "status": "success",
             "error_type": null,
             "error_message": null,
             "latency_ms": 0,
             "attempt": 1,
-            "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.096189+00:00"
+            "evidence_id": "EVD-4c803fc3",
+            "timestamp": "2026-12-23T13:34:07.078426+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
             "step": 10,
             "turn_index": 1,
+            "event_type": "TOOL_SELECTED",
+            "tool_name": "order.list",
+            "args_summary": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-09-01",
+              "end_date": "2026-12-01"
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": null,
+            "timestamp": "2026-12-23T13:34:07.080730+00:00"
+          },
+          {
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
+            "tenant_id": "tenant-demo",
+            "task_id": "E017",
+            "step": 11,
+            "turn_index": 1,
             "event_type": "TOOL_CALL",
             "tool_name": "order.list",
             "args_summary": {
@@ -536,14 +825,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.096226+00:00"
+            "timestamp": "2026-12-23T13:34:07.080767+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
-            "step": 11,
+            "step": 12,
             "turn_index": 1,
             "event_type": "VALIDATION",
             "tool_name": "order.list",
@@ -558,14 +847,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.096346+00:00"
+            "timestamp": "2026-12-23T13:34:07.080899+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
-            "step": 12,
+            "step": 13,
             "turn_index": 1,
             "event_type": "TOOL_RESULT",
             "tool_name": "order.list",
@@ -579,15 +868,40 @@
             "error_message": null,
             "latency_ms": 0,
             "attempt": 1,
-            "evidence_id": "EVD-4ab1f5ba",
-            "timestamp": "2026-12-23T01:15:08.096354+00:00"
+            "evidence_id": "EVD-7b6893cc",
+            "timestamp": "2026-12-23T13:34:07.080907+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
-            "step": 13,
+            "step": 14,
+            "turn_index": 1,
+            "event_type": "OBSERVE",
+            "tool_name": "order.list",
+            "args_summary": {
+              "raw_result_id": "EVD-7b6893cc",
+              "record_ids": [
+                "ORD-1001",
+                "ORD-1002"
+              ],
+              "empty_result": false
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": "EVD-7b6893cc",
+            "timestamp": "2026-12-23T13:34:07.081556+00:00"
+          },
+          {
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
+            "tenant_id": "tenant-demo",
+            "task_id": "E017",
+            "step": 15,
             "turn_index": 1,
             "event_type": "TOOL_SELECTED",
             "tool_name": "opportunity.list",
@@ -601,14 +915,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.101955+00:00"
+            "timestamp": "2026-12-23T13:34:07.083845+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
-            "step": 14,
+            "step": 16,
             "turn_index": 1,
             "event_type": "TOOL_CALL",
             "tool_name": "opportunity.list",
@@ -622,14 +936,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.101989+00:00"
+            "timestamp": "2026-12-23T13:34:07.083875+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
-            "step": 15,
+            "step": 17,
             "turn_index": 1,
             "event_type": "VALIDATION",
             "tool_name": "opportunity.list",
@@ -643,14 +957,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.102094+00:00"
+            "timestamp": "2026-12-23T13:34:07.083986+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
-            "step": 16,
+            "step": 18,
             "turn_index": 1,
             "event_type": "TOOL_RESULT",
             "tool_name": "opportunity.list",
@@ -663,15 +977,72 @@
             "error_message": null,
             "latency_ms": 0,
             "attempt": 1,
-            "evidence_id": "EVD-f143a034",
-            "timestamp": "2026-12-23T01:15:08.102102+00:00"
+            "evidence_id": "EVD-9e5af814",
+            "timestamp": "2026-12-23T13:34:07.083994+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
-            "step": 17,
+            "step": 19,
+            "turn_index": 1,
+            "event_type": "OBSERVE",
+            "tool_name": "opportunity.list",
+            "args_summary": {
+              "raw_result_id": "EVD-9e5af814",
+              "record_ids": [
+                "OPP-1001"
+              ],
+              "empty_result": false
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": "EVD-9e5af814",
+            "timestamp": "2026-12-23T13:34:07.084560+00:00"
+          },
+          {
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
+            "tenant_id": "tenant-demo",
+            "task_id": "E017",
+            "step": 20,
+            "turn_index": 1,
+            "event_type": "CONTEXT",
+            "tool_name": null,
+            "args_summary": {
+              "estimated_tokens": 744,
+              "compressed": false,
+              "over_budget": false,
+              "raw_result_ids": [
+                "EVD-4c803fc3",
+                "EVD-7b6893cc",
+                "EVD-9e5af814"
+              ],
+              "record_ids": [
+                "CUST-001",
+                "ORD-1001",
+                "ORD-1002",
+                "OPP-1001"
+              ]
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": null,
+            "timestamp": "2026-12-23T13:34:07.088890+00:00"
+          },
+          {
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
+            "tenant_id": "tenant-demo",
+            "task_id": "E017",
+            "step": 21,
             "turn_index": 1,
             "event_type": "FINAL_ANSWER",
             "tool_name": null,
@@ -684,14 +1055,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.104256+00:00"
+            "timestamp": "2026-12-23T13:34:07.088907+00:00"
           },
           {
-            "trace_id": "TRACE-085697E1",
-            "session_id": "SES-7F2BA5FC7A",
+            "trace_id": "TRACE-CAD5EF2A",
+            "session_id": "SES-A8E3C15781",
             "tenant_id": "tenant-demo",
             "task_id": "E017",
-            "step": 18,
+            "step": 22,
             "turn_index": 1,
             "event_type": "TASK_END",
             "tool_name": null,
@@ -702,49 +1073,52 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.104290+00:00"
+            "timestamp": "2026-12-23T13:34:07.088925+00:00"
           }
         ],
         "trace_rows": [
           {
-            "trace_id": "TRACE-085697E1",
+            "trace_id": "TRACE-CAD5EF2A",
             "task_id": "E017",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
-            "state": "intent=CUSTOMER_COMPREHENSIVE; plan=PLN-F520F81A3D",
+            "policy_version": "week3-phase3-context-v1",
+            "state": "intent=CUSTOMER_COMPREHENSIVE; plan=PLN-D188C79ECE",
             "action": "tool_call",
             "tool_name": "customer.get_profile",
             "arguments": {
               "customer_id": "CUST-001"
             },
             "observation": {
-              "success": true,
               "tool": "customer.get_profile",
-              "data": {
+              "success": true,
+              "empty_result": false,
+              "record_count": 1,
+              "record_ids": [
+                "CUST-001"
+              ],
+              "summary": "Example Company（CUST-001）状态为 active。",
+              "fields": {
                 "customer_id": "CUST-001",
                 "customer_name": "Example Company",
                 "industry": "Manufacturing",
                 "country": "Japan",
                 "status": "active"
               },
-              "source": "crm-mock-v1",
-              "timestamp": "2026-12-23T01:15:08.090384+00:00",
-              "record_count": 1,
-              "error": null,
-              "evidence_id": "EVD-d087567a",
-              "empty_result": false,
-              "attempts": 1
+              "raw_result_id": "EVD-4c803fc3",
+              "error_code": null,
+              "error_message": null,
+              "duplicate_of": null
             },
             "reward": 0.0,
             "termination_reason": null,
             "reward_source": "disabled_phase1"
           },
           {
-            "trace_id": "TRACE-085697E1",
+            "trace_id": "TRACE-CAD5EF2A",
             "task_id": "E017",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
-            "state": "intent=CUSTOMER_COMPREHENSIVE; plan=PLN-0CB7F19CA1",
+            "policy_version": "week3-phase3-context-v1",
+            "state": "intent=CUSTOMER_COMPREHENSIVE; plan=PLN-A498A5C634",
             "action": "tool_call",
             "tool_name": "order.list",
             "arguments": {
@@ -753,9 +1127,16 @@
               "end_date": "2026-12-01"
             },
             "observation": {
-              "success": true,
               "tool": "order.list",
-              "data": {
+              "success": true,
+              "empty_result": false,
+              "record_count": 2,
+              "record_ids": [
+                "ORD-1001",
+                "ORD-1002"
+              ],
+              "summary": "查到 2 笔订单，金额合计 16500。record_ids=ORD-1001, ORD-1002",
+              "fields": {
                 "items": [
                   {
                     "order_id": "ORD-1001",
@@ -774,24 +1155,21 @@
                 ],
                 "total": 2
               },
-              "source": "crm-mock-v1",
-              "timestamp": "2026-12-23T01:15:08.096331+00:00",
-              "record_count": 2,
-              "error": null,
-              "evidence_id": "EVD-4ab1f5ba",
-              "empty_result": false,
-              "attempts": 1
+              "raw_result_id": "EVD-7b6893cc",
+              "error_code": null,
+              "error_message": null,
+              "duplicate_of": null
             },
             "reward": 0.0,
             "termination_reason": null,
             "reward_source": "disabled_phase1"
           },
           {
-            "trace_id": "TRACE-085697E1",
+            "trace_id": "TRACE-CAD5EF2A",
             "task_id": "E017",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
-            "state": "intent=CUSTOMER_COMPREHENSIVE; plan=PLN-2FBC056D48",
+            "policy_version": "week3-phase3-context-v1",
+            "state": "intent=CUSTOMER_COMPREHENSIVE; plan=PLN-A90ABC5774",
             "action": "tool_call",
             "tool_name": "opportunity.list",
             "arguments": {
@@ -799,9 +1177,15 @@
               "status": "open"
             },
             "observation": {
-              "success": true,
               "tool": "opportunity.list",
-              "data": {
+              "success": true,
+              "empty_result": false,
+              "record_count": 1,
+              "record_ids": [
+                "OPP-1001"
+              ],
+              "summary": "查到 1 条商机。record_ids=OPP-1001",
+              "fields": {
                 "items": [
                   {
                     "opportunity_id": "OPP-1001",
@@ -814,23 +1198,20 @@
                 ],
                 "total": 1
               },
-              "source": "crm-mock-v1",
-              "timestamp": "2026-12-23T01:15:08.102080+00:00",
-              "record_count": 1,
-              "error": null,
-              "evidence_id": "EVD-f143a034",
-              "empty_result": false,
-              "attempts": 1
+              "raw_result_id": "EVD-9e5af814",
+              "error_code": null,
+              "error_message": null,
+              "duplicate_of": null
             },
             "reward": 0.0,
             "termination_reason": null,
             "reward_source": "disabled_phase1"
           },
           {
-            "trace_id": "TRACE-085697E1",
+            "trace_id": "TRACE-CAD5EF2A",
             "task_id": "E017",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
+            "policy_version": "week3-phase3-context-v1",
             "state": "intent=CUSTOMER_COMPREHENSIVE",
             "action": "final_answer",
             "tool_name": null,
@@ -879,8 +1260,8 @@
             "reward_source": "disabled_phase1"
           }
         ],
-        "trace_jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/week3-agent-system-lab/artifacts/traces/TRACE-085697E1.jsonl",
-        "trace_events_jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/week3-agent-system-lab/artifacts/traces/TRACE-085697E1.events.jsonl"
+        "trace_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-CAD5EF2A.jsonl",
+        "trace_events_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-CAD5EF2A.events.jsonl"
       }
     },
     {
@@ -889,8 +1270,8 @@
       "query": "请综合分析客户 CUST-003 的档案、订单和商机",
       "task_id": "E023",
       "result": {
-        "session_id": "SES-3564F69E25",
-        "trace_id": "TRACE-3C2F3B11",
+        "session_id": "SES-1552D895B1",
+        "trace_id": "TRACE-4E97B9BA",
         "intent": {
           "intent": "CUSTOMER_COMPREHENSIVE",
           "entities": {
@@ -942,20 +1323,20 @@
               "status": "inactive"
             },
             "source": "crm-mock-v1",
-            "timestamp": "2026-12-23T01:15:08.110779+00:00",
+            "timestamp": "2026-12-23T13:34:07.095856+00:00",
             "record_count": 1,
             "error": null,
-            "evidence_id": "EVD-65a46b81",
+            "evidence_id": "EVD-5ed90f42",
             "empty_result": false,
             "attempts": 1
           }
         ],
         "error": null,
-        "policy_version": "week3-phase2-planner-v1",
+        "policy_version": "week3-phase3-context-v1",
         "termination_reason": "completed",
         "plan": {
-          "plan_id": "PLN-10360616AA",
-          "session_id": "SES-3564F69E25",
+          "plan_id": "PLN-AD31056DD3",
+          "session_id": "SES-1552D895B1",
           "tenant_id": "tenant-demo",
           "intent": "CUSTOMER_COMPREHENSIVE",
           "entities": {
@@ -964,7 +1345,7 @@
           "status": "COMPLETED",
           "nodes": [
             {
-              "plan_id": "PLN-10360616AA",
+              "plan_id": "PLN-AD31056DD3",
               "parent_plan_id": null,
               "intent": "CUSTOMER_COMPREHENSIVE",
               "description": "Plan CUSTOMER_COMPREHENSIVE",
@@ -974,16 +1355,16 @@
                 "termination_reason": "completed"
               },
               "failure_reason": null,
-              "created_at": "2026-12-23T01:15:08.108751+00:00",
-              "updated_at": "2026-12-23T01:15:08.119180+00:00",
+              "created_at": "2026-12-23T13:34:07.093916+00:00",
+              "updated_at": "2026-12-23T13:34:07.099153+00:00",
               "tool_name": null,
               "arguments": {},
               "parallel_group": null,
               "node_kind": "root"
             },
             {
-              "plan_id": "PLN-7654C7DBBD",
-              "parent_plan_id": "PLN-10360616AA",
+              "plan_id": "PLN-D8E5313250",
+              "parent_plan_id": "PLN-AD31056DD3",
               "intent": "CUSTOMER_COMPREHENSIVE",
               "description": "customer.get_profile",
               "status": "COMPLETED",
@@ -999,16 +1380,16 @@
                   "status": "inactive"
                 },
                 "source": "crm-mock-v1",
-                "timestamp": "2026-12-23T01:15:08.110779+00:00",
+                "timestamp": "2026-12-23T13:34:07.095856+00:00",
                 "record_count": 1,
                 "error": null,
-                "evidence_id": "EVD-65a46b81",
+                "evidence_id": "EVD-5ed90f42",
                 "empty_result": false,
                 "attempts": 1
               },
               "failure_reason": null,
-              "created_at": "2026-12-23T01:15:08.108768+00:00",
-              "updated_at": "2026-12-23T01:15:08.110816+00:00",
+              "created_at": "2026-12-23T13:34:07.093934+00:00",
+              "updated_at": "2026-12-23T13:34:07.096382+00:00",
               "tool_name": "customer.get_profile",
               "arguments": {
                 "customer_id": "CUST-003"
@@ -1017,18 +1398,18 @@
               "node_kind": "task"
             },
             {
-              "plan_id": "PLN-430724C62D",
-              "parent_plan_id": "PLN-10360616AA",
+              "plan_id": "PLN-8130DA70CE",
+              "parent_plan_id": "PLN-AD31056DD3",
               "intent": "CUSTOMER_COMPREHENSIVE",
               "description": "order.list",
               "status": "SKIPPED",
               "dependencies": [
-                "PLN-7654C7DBBD"
+                "PLN-D8E5313250"
               ],
               "execution_result": null,
               "failure_reason": "inactive customer",
-              "created_at": "2026-12-23T01:15:08.108781+00:00",
-              "updated_at": "2026-12-23T01:15:08.113473+00:00",
+              "created_at": "2026-12-23T13:34:07.093949+00:00",
+              "updated_at": "2026-12-23T13:34:07.097220+00:00",
               "tool_name": "order.list",
               "arguments": {
                 "customer_id": "CUST-003",
@@ -1039,18 +1420,18 @@
               "node_kind": "task"
             },
             {
-              "plan_id": "PLN-A0E16604DA",
-              "parent_plan_id": "PLN-10360616AA",
+              "plan_id": "PLN-FCE395C7B6",
+              "parent_plan_id": "PLN-AD31056DD3",
               "intent": "CUSTOMER_COMPREHENSIVE",
               "description": "opportunity.list",
               "status": "SKIPPED",
               "dependencies": [
-                "PLN-7654C7DBBD"
+                "PLN-D8E5313250"
               ],
               "execution_result": null,
               "failure_reason": "inactive customer",
-              "created_at": "2026-12-23T01:15:08.108794+00:00",
-              "updated_at": "2026-12-23T01:15:08.116362+00:00",
+              "created_at": "2026-12-23T13:34:07.093958+00:00",
+              "updated_at": "2026-12-23T13:34:07.098096+00:00",
               "tool_name": "opportunity.list",
               "arguments": {
                 "customer_id": "CUST-003",
@@ -1061,13 +1442,144 @@
             }
           ],
           "version": 6,
-          "created_at": "2026-12-23T01:15:08.108804+00:00",
-          "updated_at": "2026-12-23T01:15:08.120915+00:00"
+          "created_at": "2026-12-23T13:34:07.093968+00:00",
+          "updated_at": "2026-12-23T13:34:07.099706+00:00"
         },
+        "observations": [
+          {
+            "tool": "customer.get_profile",
+            "success": true,
+            "empty_result": false,
+            "record_count": 1,
+            "record_ids": [
+              "CUST-003"
+            ],
+            "summary": "Silent Peak Ltd（CUST-003）状态为 inactive。",
+            "fields": {
+              "customer_id": "CUST-003",
+              "customer_name": "Silent Peak Ltd",
+              "industry": "Logistics",
+              "country": "Germany",
+              "status": "inactive"
+            },
+            "raw_result_id": "EVD-5ed90f42",
+            "error_code": null,
+            "error_message": null,
+            "duplicate_of": null
+          }
+        ],
+        "context": {
+          "system": "只读 mock CRM。结论必须带 source_tool 与 record_ids。禁止编造沟通、跟进或风险数据；缺工具时写入 uncertainties。",
+          "task": {
+            "intent": "CUSTOMER_COMPREHENSIVE",
+            "entities": {
+              "customer_id": "CUST-003"
+            },
+            "plan_id": "PLN-AD31056DD3",
+            "observations": [
+              {
+                "tool": "customer.get_profile",
+                "success": true,
+                "empty_result": false,
+                "record_count": 1,
+                "record_ids": [
+                  "CUST-003"
+                ],
+                "summary": "Silent Peak Ltd（CUST-003）状态为 inactive。",
+                "fields": {
+                  "customer_id": "CUST-003",
+                  "customer_name": "Silent Peak Ltd",
+                  "industry": "Logistics",
+                  "country": "Germany",
+                  "status": "inactive"
+                },
+                "raw_result_id": "EVD-5ed90f42",
+                "error_code": null,
+                "error_message": null,
+                "duplicate_of": null
+              }
+            ],
+            "record_ids": [
+              "CUST-003"
+            ],
+            "raw_result_ids": [
+              "EVD-5ed90f42"
+            ]
+          },
+          "recent": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "content": "请综合分析客户 CUST-003 的档案、订单和商机"
+            }
+          ],
+          "long_term": [
+            {
+              "kind": "last_report",
+              "content": {
+                "conclusion": "Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。",
+                "record_ids": [
+                  "CUST-001",
+                  "ORD-1001",
+                  "ORD-1002",
+                  "OPP-1001"
+                ],
+                "intent": "CUSTOMER_COMPREHENSIVE"
+              },
+              "source_trace_id": "TRACE-CAD5EF2A"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-001"
+              },
+              "source_trace_id": "TRACE-CAD5EF2A"
+            },
+            {
+              "kind": "last_report",
+              "content": {
+                "conclusion": "Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。",
+                "record_ids": [
+                  "CUST-001",
+                  "ORD-1001",
+                  "ORD-1002",
+                  "OPP-1001"
+                ],
+                "intent": "CUSTOMER_COMPREHENSIVE"
+              },
+              "source_trace_id": "TRACE-21A87451"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-001"
+              },
+              "source_trace_id": "TRACE-21A87451"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-001"
+              },
+              "source_trace_id": "TRACE-72943D43"
+            }
+          ],
+          "estimated_tokens": 468,
+          "compressed": false,
+          "over_budget": false,
+          "dropped_recent": 0,
+          "raw_result_ids": [
+            "EVD-5ed90f42"
+          ],
+          "record_ids": [
+            "CUST-003"
+          ]
+        },
+        "memory_reference": "MEM-tenant-demo-demo-user",
         "trace_events": [
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 1,
@@ -1081,11 +1593,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.108705+00:00"
+            "timestamp": "2026-12-23T13:34:07.093868+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 2,
@@ -1113,11 +1625,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.108730+00:00"
+            "timestamp": "2026-12-23T13:34:07.093894+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 3,
@@ -1125,7 +1637,7 @@
             "event_type": "PLAN",
             "tool_name": null,
             "args_summary": {
-              "plan_id": "PLN-10360616AA",
+              "plan_id": "PLN-AD31056DD3",
               "action": "created"
             },
             "status": "success",
@@ -1134,11 +1646,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.108811+00:00"
+            "timestamp": "2026-12-23T13:34:07.093975+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 4,
@@ -1146,7 +1658,7 @@
             "event_type": "PLAN",
             "tool_name": null,
             "args_summary": {
-              "plan_id": "PLN-10360616AA",
+              "plan_id": "PLN-AD31056DD3",
               "node_count": 4,
               "parallel_groups": [
                 "after_profile"
@@ -1158,11 +1670,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.109782+00:00"
+            "timestamp": "2026-12-23T13:34:07.094894+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 5,
@@ -1178,11 +1690,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.110670+00:00"
+            "timestamp": "2026-12-23T13:34:07.095751+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 6,
@@ -1198,11 +1710,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.110698+00:00"
+            "timestamp": "2026-12-23T13:34:07.095779+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 7,
@@ -1218,11 +1730,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.110790+00:00"
+            "timestamp": "2026-12-23T13:34:07.095868+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 8,
@@ -1237,15 +1749,67 @@
             "error_message": null,
             "latency_ms": 0,
             "attempt": 1,
-            "evidence_id": "EVD-65a46b81",
-            "timestamp": "2026-12-23T01:15:08.110797+00:00"
+            "evidence_id": "EVD-5ed90f42",
+            "timestamp": "2026-12-23T13:34:07.095875+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
             "step": 9,
+            "turn_index": 1,
+            "event_type": "OBSERVE",
+            "tool_name": "customer.get_profile",
+            "args_summary": {
+              "raw_result_id": "EVD-5ed90f42",
+              "record_ids": [
+                "CUST-003"
+              ],
+              "empty_result": false
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": "EVD-5ed90f42",
+            "timestamp": "2026-12-23T13:34:07.096350+00:00"
+          },
+          {
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
+            "tenant_id": "tenant-demo",
+            "task_id": "E023",
+            "step": 10,
+            "turn_index": 1,
+            "event_type": "CONTEXT",
+            "tool_name": null,
+            "args_summary": {
+              "estimated_tokens": 468,
+              "compressed": false,
+              "over_budget": false,
+              "raw_result_ids": [
+                "EVD-5ed90f42"
+              ],
+              "record_ids": [
+                "CUST-003"
+              ]
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": null,
+            "timestamp": "2026-12-23T13:34:07.100701+00:00"
+          },
+          {
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
+            "tenant_id": "tenant-demo",
+            "task_id": "E023",
+            "step": 11,
             "turn_index": 1,
             "event_type": "FINAL_ANSWER",
             "tool_name": null,
@@ -1258,14 +1822,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.122175+00:00"
+            "timestamp": "2026-12-23T13:34:07.100718+00:00"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
-            "session_id": "SES-3564F69E25",
+            "trace_id": "TRACE-4E97B9BA",
+            "session_id": "SES-1552D895B1",
             "tenant_id": "tenant-demo",
             "task_id": "E023",
-            "step": 10,
+            "step": 12,
             "turn_index": 1,
             "event_type": "TASK_END",
             "tool_name": null,
@@ -1276,48 +1840,51 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.122209+00:00"
+            "timestamp": "2026-12-23T13:34:07.100735+00:00"
           }
         ],
         "trace_rows": [
           {
-            "trace_id": "TRACE-3C2F3B11",
+            "trace_id": "TRACE-4E97B9BA",
             "task_id": "E023",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
-            "state": "intent=CUSTOMER_COMPREHENSIVE; plan=PLN-7654C7DBBD",
+            "policy_version": "week3-phase3-context-v1",
+            "state": "intent=CUSTOMER_COMPREHENSIVE; plan=PLN-D8E5313250",
             "action": "tool_call",
             "tool_name": "customer.get_profile",
             "arguments": {
               "customer_id": "CUST-003"
             },
             "observation": {
-              "success": true,
               "tool": "customer.get_profile",
-              "data": {
+              "success": true,
+              "empty_result": false,
+              "record_count": 1,
+              "record_ids": [
+                "CUST-003"
+              ],
+              "summary": "Silent Peak Ltd（CUST-003）状态为 inactive。",
+              "fields": {
                 "customer_id": "CUST-003",
                 "customer_name": "Silent Peak Ltd",
                 "industry": "Logistics",
                 "country": "Germany",
                 "status": "inactive"
               },
-              "source": "crm-mock-v1",
-              "timestamp": "2026-12-23T01:15:08.110779+00:00",
-              "record_count": 1,
-              "error": null,
-              "evidence_id": "EVD-65a46b81",
-              "empty_result": false,
-              "attempts": 1
+              "raw_result_id": "EVD-5ed90f42",
+              "error_code": null,
+              "error_message": null,
+              "duplicate_of": null
             },
             "reward": 0.0,
             "termination_reason": null,
             "reward_source": "disabled_phase1"
           },
           {
-            "trace_id": "TRACE-3C2F3B11",
+            "trace_id": "TRACE-4E97B9BA",
             "task_id": "E023",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
+            "policy_version": "week3-phase3-context-v1",
             "state": "intent=CUSTOMER_COMPREHENSIVE",
             "action": "final_answer",
             "tool_name": null,
@@ -1351,8 +1918,8 @@
             "reward_source": "disabled_phase1"
           }
         ],
-        "trace_jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/week3-agent-system-lab/artifacts/traces/TRACE-3C2F3B11.jsonl",
-        "trace_events_jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/week3-agent-system-lab/artifacts/traces/TRACE-3C2F3B11.events.jsonl"
+        "trace_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-4E97B9BA.jsonl",
+        "trace_events_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-4E97B9BA.events.jsonl"
       }
     },
     {
@@ -1361,8 +1928,8 @@
       "query": "查询客户 CUST-001 的订单 2026-12-01 到 2026-09-01",
       "task_id": "E031",
       "result": {
-        "session_id": "SES-6A37294BB7",
-        "trace_id": "TRACE-912D2182",
+        "session_id": "SES-CCBECA3432",
+        "trace_id": "TRACE-9CE3F44D",
         "intent": {
           "intent": "CUSTOMER_PURCHASE",
           "entities": {
@@ -1404,10 +1971,10 @@
               "status": "active"
             },
             "source": "crm-mock-v1",
-            "timestamp": "2026-12-23T01:15:08.135963+00:00",
+            "timestamp": "2026-12-23T13:34:07.114531+00:00",
             "record_count": 1,
             "error": null,
-            "evidence_id": "EVD-fcaa0412",
+            "evidence_id": "EVD-57297af4",
             "empty_result": false,
             "attempts": 1
           },
@@ -1416,7 +1983,7 @@
             "tool": "order.list",
             "data": null,
             "source": "crm-mock-v1",
-            "timestamp": "2026-12-23T01:15:08.141652+00:00",
+            "timestamp": "2026-12-23T13:34:07.120129+00:00",
             "record_count": 0,
             "error": {
               "code": "INVALID_ARGUMENT",
@@ -1424,7 +1991,7 @@
               "retryable": false,
               "field": null
             },
-            "evidence_id": null,
+            "evidence_id": "EVD-b27a74df",
             "empty_result": false,
             "attempts": 1
           }
@@ -1435,11 +2002,11 @@
           "retryable": false,
           "field": null
         },
-        "policy_version": "week3-phase2-planner-v1",
+        "policy_version": "week3-phase3-context-v1",
         "termination_reason": "tool_failed",
         "plan": {
-          "plan_id": "PLN-73256190B5",
-          "session_id": "SES-6A37294BB7",
+          "plan_id": "PLN-E286156C9B",
+          "session_id": "SES-CCBECA3432",
           "tenant_id": "tenant-demo",
           "intent": "CUSTOMER_PURCHASE",
           "entities": {
@@ -1450,7 +2017,7 @@
           "status": "FAILED",
           "nodes": [
             {
-              "plan_id": "PLN-73256190B5",
+              "plan_id": "PLN-E286156C9B",
               "parent_plan_id": null,
               "intent": "CUSTOMER_PURCHASE",
               "description": "Plan CUSTOMER_PURCHASE",
@@ -1458,16 +2025,16 @@
               "dependencies": [],
               "execution_result": null,
               "failure_reason": "Value error, start_date must not be later than end_date",
-              "created_at": "2026-12-23T01:15:08.130276+00:00",
-              "updated_at": "2026-12-23T01:15:08.144860+00:00",
+              "created_at": "2026-12-23T13:34:07.110559+00:00",
+              "updated_at": "2026-12-23T13:34:07.122406+00:00",
               "tool_name": null,
               "arguments": {},
               "parallel_group": null,
               "node_kind": "root"
             },
             {
-              "plan_id": "PLN-C42192213A",
-              "parent_plan_id": "PLN-73256190B5",
+              "plan_id": "PLN-9949139378",
+              "parent_plan_id": "PLN-E286156C9B",
               "intent": "CUSTOMER_PURCHASE",
               "description": "customer.get_profile",
               "status": "COMPLETED",
@@ -1483,16 +2050,16 @@
                   "status": "active"
                 },
                 "source": "crm-mock-v1",
-                "timestamp": "2026-12-23T01:15:08.135963+00:00",
+                "timestamp": "2026-12-23T13:34:07.114531+00:00",
                 "record_count": 1,
                 "error": null,
-                "evidence_id": "EVD-fcaa0412",
+                "evidence_id": "EVD-57297af4",
                 "empty_result": false,
                 "attempts": 1
               },
               "failure_reason": null,
-              "created_at": "2026-12-23T01:15:08.130291+00:00",
-              "updated_at": "2026-12-23T01:15:08.136018+00:00",
+              "created_at": "2026-12-23T13:34:07.110582+00:00",
+              "updated_at": "2026-12-23T13:34:07.115671+00:00",
               "tool_name": "customer.get_profile",
               "arguments": {
                 "customer_id": "CUST-001"
@@ -1501,20 +2068,20 @@
               "node_kind": "task"
             },
             {
-              "plan_id": "PLN-03DDD84A63",
-              "parent_plan_id": "PLN-73256190B5",
+              "plan_id": "PLN-BDCC3550BE",
+              "parent_plan_id": "PLN-E286156C9B",
               "intent": "CUSTOMER_PURCHASE",
               "description": "order.list",
               "status": "FAILED",
               "dependencies": [
-                "PLN-C42192213A"
+                "PLN-9949139378"
               ],
               "execution_result": {
                 "success": false,
                 "tool": "order.list",
                 "data": null,
                 "source": "crm-mock-v1",
-                "timestamp": "2026-12-23T01:15:08.141652+00:00",
+                "timestamp": "2026-12-23T13:34:07.120129+00:00",
                 "record_count": 0,
                 "error": {
                   "code": "INVALID_ARGUMENT",
@@ -1522,13 +2089,13 @@
                   "retryable": false,
                   "field": null
                 },
-                "evidence_id": null,
+                "evidence_id": "EVD-b27a74df",
                 "empty_result": false,
                 "attempts": 1
               },
               "failure_reason": "Value error, start_date must not be later than end_date",
-              "created_at": "2026-12-23T01:15:08.130305+00:00",
-              "updated_at": "2026-12-23T01:15:08.141708+00:00",
+              "created_at": "2026-12-23T13:34:07.110599+00:00",
+              "updated_at": "2026-12-23T13:34:07.121232+00:00",
               "tool_name": "order.list",
               "arguments": {
                 "customer_id": "CUST-001",
@@ -1540,13 +2107,172 @@
             }
           ],
           "version": 6,
-          "created_at": "2026-12-23T01:15:08.130314+00:00",
-          "updated_at": "2026-12-23T01:15:08.145259+00:00"
+          "created_at": "2026-12-23T13:34:07.110613+00:00",
+          "updated_at": "2026-12-23T13:34:07.123006+00:00"
         },
+        "observations": [
+          {
+            "tool": "customer.get_profile",
+            "success": true,
+            "empty_result": false,
+            "record_count": 1,
+            "record_ids": [
+              "CUST-001"
+            ],
+            "summary": "Example Company（CUST-001）状态为 active。",
+            "fields": {
+              "customer_id": "CUST-001",
+              "customer_name": "Example Company",
+              "industry": "Manufacturing",
+              "country": "Japan",
+              "status": "active"
+            },
+            "raw_result_id": "EVD-57297af4",
+            "error_code": null,
+            "error_message": null,
+            "duplicate_of": null
+          },
+          {
+            "tool": "order.list",
+            "success": false,
+            "empty_result": false,
+            "record_count": 0,
+            "record_ids": [],
+            "summary": "order.list 失败：INVALID_ARGUMENT Value error, start_date must not be later than end_date",
+            "fields": {},
+            "raw_result_id": "EVD-b27a74df",
+            "error_code": "INVALID_ARGUMENT",
+            "error_message": "Value error, start_date must not be later than end_date",
+            "duplicate_of": null
+          }
+        ],
+        "context": {
+          "system": "只读 mock CRM。结论必须带 source_tool 与 record_ids。禁止编造沟通、跟进或风险数据；缺工具时写入 uncertainties。",
+          "task": {
+            "intent": "CUSTOMER_PURCHASE",
+            "entities": {
+              "customer_id": "CUST-001",
+              "start_date": "2026-12-01",
+              "end_date": "2026-09-01"
+            },
+            "plan_id": "PLN-E286156C9B",
+            "observations": [
+              {
+                "tool": "customer.get_profile",
+                "success": true,
+                "empty_result": false,
+                "record_count": 1,
+                "record_ids": [
+                  "CUST-001"
+                ],
+                "summary": "Example Company（CUST-001）状态为 active。",
+                "fields": {
+                  "customer_id": "CUST-001",
+                  "customer_name": "Example Company",
+                  "industry": "Manufacturing",
+                  "country": "Japan",
+                  "status": "active"
+                },
+                "raw_result_id": "EVD-57297af4",
+                "error_code": null,
+                "error_message": null,
+                "duplicate_of": null
+              },
+              {
+                "tool": "order.list",
+                "success": false,
+                "empty_result": false,
+                "record_count": 0,
+                "record_ids": [],
+                "summary": "order.list 失败：INVALID_ARGUMENT Value error, start_date must not be later than end_date",
+                "fields": {},
+                "raw_result_id": "EVD-b27a74df",
+                "error_code": "INVALID_ARGUMENT",
+                "error_message": "Value error, start_date must not be later than end_date",
+                "duplicate_of": null
+              }
+            ],
+            "record_ids": [
+              "CUST-001"
+            ],
+            "raw_result_ids": [
+              "EVD-57297af4",
+              "EVD-b27a74df"
+            ]
+          },
+          "recent": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "content": "查询客户 CUST-001 的订单 2026-12-01 到 2026-09-01"
+            }
+          ],
+          "long_term": [
+            {
+              "kind": "inactive_stop",
+              "content": {
+                "customer_id": "CUST-003",
+                "status": "inactive"
+              },
+              "source_trace_id": "TRACE-4E97B9BA"
+            },
+            {
+              "kind": "last_report",
+              "content": {
+                "conclusion": "Silent Peak Ltd 当前状态 inactive。 客户为 inactive，按规则在读档后停止扩展查询。",
+                "record_ids": [
+                  "CUST-003"
+                ],
+                "intent": "CUSTOMER_COMPREHENSIVE"
+              },
+              "source_trace_id": "TRACE-4E97B9BA"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-003"
+              },
+              "source_trace_id": "TRACE-4E97B9BA"
+            },
+            {
+              "kind": "last_report",
+              "content": {
+                "conclusion": "Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。",
+                "record_ids": [
+                  "CUST-001",
+                  "ORD-1001",
+                  "ORD-1002",
+                  "OPP-1001"
+                ],
+                "intent": "CUSTOMER_COMPREHENSIVE"
+              },
+              "source_trace_id": "TRACE-CAD5EF2A"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-001"
+              },
+              "source_trace_id": "TRACE-CAD5EF2A"
+            }
+          ],
+          "estimated_tokens": 583,
+          "compressed": false,
+          "over_budget": false,
+          "dropped_recent": 0,
+          "raw_result_ids": [
+            "EVD-57297af4",
+            "EVD-b27a74df"
+          ],
+          "record_ids": [
+            "CUST-001"
+          ]
+        },
+        "memory_reference": "MEM-tenant-demo-demo-user",
         "trace_events": [
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 1,
@@ -1560,11 +2286,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.130227+00:00"
+            "timestamp": "2026-12-23T13:34:07.110489+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 2,
@@ -1593,11 +2319,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.130256+00:00"
+            "timestamp": "2026-12-23T13:34:07.110532+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 3,
@@ -1605,7 +2331,7 @@
             "event_type": "PLAN",
             "tool_name": null,
             "args_summary": {
-              "plan_id": "PLN-73256190B5",
+              "plan_id": "PLN-E286156C9B",
               "action": "created"
             },
             "status": "success",
@@ -1614,11 +2340,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.130322+00:00"
+            "timestamp": "2026-12-23T13:34:07.110660+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 4,
@@ -1626,7 +2352,7 @@
             "event_type": "PLAN",
             "tool_name": null,
             "args_summary": {
-              "plan_id": "PLN-73256190B5",
+              "plan_id": "PLN-E286156C9B",
               "node_count": 3,
               "parallel_groups": []
             },
@@ -1636,11 +2362,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.133147+00:00"
+            "timestamp": "2026-12-23T13:34:07.112549+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 5,
@@ -1656,11 +2382,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.135856+00:00"
+            "timestamp": "2026-12-23T13:34:07.114295+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 6,
@@ -1676,11 +2402,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.135887+00:00"
+            "timestamp": "2026-12-23T13:34:07.114346+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 7,
@@ -1696,11 +2422,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.135989+00:00"
+            "timestamp": "2026-12-23T13:34:07.114551+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 8,
@@ -1715,15 +2441,39 @@
             "error_message": null,
             "latency_ms": 0,
             "attempt": 1,
-            "evidence_id": "EVD-fcaa0412",
-            "timestamp": "2026-12-23T01:15:08.135997+00:00"
+            "evidence_id": "EVD-57297af4",
+            "timestamp": "2026-12-23T13:34:07.114563+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
             "step": 9,
+            "turn_index": 1,
+            "event_type": "OBSERVE",
+            "tool_name": "customer.get_profile",
+            "args_summary": {
+              "raw_result_id": "EVD-57297af4",
+              "record_ids": [
+                "CUST-001"
+              ],
+              "empty_result": false
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": "EVD-57297af4",
+            "timestamp": "2026-12-23T13:34:07.115610+00:00"
+          },
+          {
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
+            "tenant_id": "tenant-demo",
+            "task_id": "E031",
+            "step": 10,
             "turn_index": 1,
             "event_type": "TOOL_SELECTED",
             "tool_name": "order.list",
@@ -1738,14 +2488,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.141523+00:00"
+            "timestamp": "2026-12-23T13:34:07.119939+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
-            "step": 10,
+            "step": 11,
             "turn_index": 1,
             "event_type": "TOOL_CALL",
             "tool_name": "order.list",
@@ -1760,14 +2510,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.141558+00:00"
+            "timestamp": "2026-12-23T13:34:07.120011+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
-            "step": 11,
+            "step": 12,
             "turn_index": 1,
             "event_type": "VALIDATION",
             "tool_name": "order.list",
@@ -1782,14 +2532,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.141675+00:00"
+            "timestamp": "2026-12-23T13:34:07.120191+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
-            "step": 12,
+            "step": 13,
             "turn_index": 1,
             "event_type": "TOOL_RESULT",
             "tool_name": "order.list",
@@ -1804,14 +2554,65 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.141684+00:00"
+            "timestamp": "2026-12-23T13:34:07.120202+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
-            "step": 13,
+            "step": 14,
+            "turn_index": 1,
+            "event_type": "OBSERVE",
+            "tool_name": "order.list",
+            "args_summary": {
+              "raw_result_id": "EVD-b27a74df",
+              "record_ids": [],
+              "empty_result": false
+            },
+            "status": "failed",
+            "error_type": "INVALID_ARGUMENT",
+            "error_message": "Value error, start_date must not be later than end_date",
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": "EVD-b27a74df",
+            "timestamp": "2026-12-23T13:34:07.121174+00:00"
+          },
+          {
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
+            "tenant_id": "tenant-demo",
+            "task_id": "E031",
+            "step": 15,
+            "turn_index": 1,
+            "event_type": "CONTEXT",
+            "tool_name": null,
+            "args_summary": {
+              "estimated_tokens": 583,
+              "compressed": false,
+              "over_budget": false,
+              "raw_result_ids": [
+                "EVD-57297af4",
+                "EVD-b27a74df"
+              ],
+              "record_ids": [
+                "CUST-001"
+              ]
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": null,
+            "timestamp": "2026-12-23T13:34:07.124798+00:00"
+          },
+          {
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
+            "tenant_id": "tenant-demo",
+            "task_id": "E031",
+            "step": 16,
             "turn_index": 1,
             "event_type": "FINAL_ANSWER",
             "tool_name": null,
@@ -1824,14 +2625,14 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.145839+00:00"
+            "timestamp": "2026-12-23T13:34:07.124818+00:00"
           },
           {
-            "trace_id": "TRACE-912D2182",
-            "session_id": "SES-6A37294BB7",
+            "trace_id": "TRACE-9CE3F44D",
+            "session_id": "SES-CCBECA3432",
             "tenant_id": "tenant-demo",
             "task_id": "E031",
-            "step": 14,
+            "step": 17,
             "turn_index": 1,
             "event_type": "TASK_END",
             "tool_name": null,
@@ -1842,49 +2643,52 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.145864+00:00"
+            "timestamp": "2026-12-23T13:34:07.124837+00:00"
           }
         ],
         "trace_rows": [
           {
-            "trace_id": "TRACE-912D2182",
+            "trace_id": "TRACE-9CE3F44D",
             "task_id": "E031",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
-            "state": "intent=CUSTOMER_PURCHASE; plan=PLN-C42192213A",
+            "policy_version": "week3-phase3-context-v1",
+            "state": "intent=CUSTOMER_PURCHASE; plan=PLN-9949139378",
             "action": "tool_call",
             "tool_name": "customer.get_profile",
             "arguments": {
               "customer_id": "CUST-001"
             },
             "observation": {
-              "success": true,
               "tool": "customer.get_profile",
-              "data": {
+              "success": true,
+              "empty_result": false,
+              "record_count": 1,
+              "record_ids": [
+                "CUST-001"
+              ],
+              "summary": "Example Company（CUST-001）状态为 active。",
+              "fields": {
                 "customer_id": "CUST-001",
                 "customer_name": "Example Company",
                 "industry": "Manufacturing",
                 "country": "Japan",
                 "status": "active"
               },
-              "source": "crm-mock-v1",
-              "timestamp": "2026-12-23T01:15:08.135963+00:00",
-              "record_count": 1,
-              "error": null,
-              "evidence_id": "EVD-fcaa0412",
-              "empty_result": false,
-              "attempts": 1
+              "raw_result_id": "EVD-57297af4",
+              "error_code": null,
+              "error_message": null,
+              "duplicate_of": null
             },
             "reward": 0.0,
             "termination_reason": null,
             "reward_source": "disabled_phase1"
           },
           {
-            "trace_id": "TRACE-912D2182",
+            "trace_id": "TRACE-9CE3F44D",
             "task_id": "E031",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
-            "state": "intent=CUSTOMER_PURCHASE; plan=PLN-03DDD84A63",
+            "policy_version": "week3-phase3-context-v1",
+            "state": "intent=CUSTOMER_PURCHASE; plan=PLN-BDCC3550BE",
             "action": "tool_call",
             "tool_name": "order.list",
             "arguments": {
@@ -1893,31 +2697,27 @@
               "end_date": "2026-09-01"
             },
             "observation": {
-              "success": false,
               "tool": "order.list",
-              "data": null,
-              "source": "crm-mock-v1",
-              "timestamp": "2026-12-23T01:15:08.141652+00:00",
-              "record_count": 0,
-              "error": {
-                "code": "INVALID_ARGUMENT",
-                "message": "Value error, start_date must not be later than end_date",
-                "retryable": false,
-                "field": null
-              },
-              "evidence_id": null,
+              "success": false,
               "empty_result": false,
-              "attempts": 1
+              "record_count": 0,
+              "record_ids": [],
+              "summary": "order.list 失败：INVALID_ARGUMENT Value error, start_date must not be later than end_date",
+              "fields": {},
+              "raw_result_id": "EVD-b27a74df",
+              "error_code": "INVALID_ARGUMENT",
+              "error_message": "Value error, start_date must not be later than end_date",
+              "duplicate_of": null
             },
             "reward": 0.0,
             "termination_reason": null,
             "reward_source": "disabled_phase1"
           },
           {
-            "trace_id": "TRACE-912D2182",
+            "trace_id": "TRACE-9CE3F44D",
             "task_id": "E031",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
+            "policy_version": "week3-phase3-context-v1",
             "state": "intent=CUSTOMER_PURCHASE",
             "action": "final_answer",
             "tool_name": null,
@@ -1940,8 +2740,8 @@
             "reward_source": "disabled_phase1"
           }
         ],
-        "trace_jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/week3-agent-system-lab/artifacts/traces/TRACE-912D2182.jsonl",
-        "trace_events_jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/week3-agent-system-lab/artifacts/traces/TRACE-912D2182.events.jsonl"
+        "trace_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-9CE3F44D.jsonl",
+        "trace_events_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-9CE3F44D.events.jsonl"
       }
     },
     {
@@ -1950,8 +2750,8 @@
       "query": "请做一次 RAG 文档搜索",
       "task_id": "RAG-PHASE1",
       "result": {
-        "session_id": "SES-06D7CAE55C",
-        "trace_id": "TRACE-0F765E71",
+        "session_id": "SES-3AD2184254",
+        "trace_id": "TRACE-247BDC8B",
         "intent": {
           "intent": "RAG_SEARCH",
           "entities": {},
@@ -1969,13 +2769,88 @@
           "retryable": false,
           "field": null
         },
-        "policy_version": "week3-phase2-planner-v1",
+        "policy_version": "week3-phase3-context-v1",
         "termination_reason": "not_implemented",
         "plan": null,
+        "observations": [],
+        "context": {
+          "system": "只读 mock CRM。结论必须带 source_tool 与 record_ids。禁止编造沟通、跟进或风险数据；缺工具时写入 uncertainties。",
+          "task": {
+            "intent": "RAG_SEARCH",
+            "entities": {},
+            "plan_id": null,
+            "observations": [],
+            "record_ids": [],
+            "raw_result_ids": []
+          },
+          "recent": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "content": "请做一次 RAG 文档搜索"
+            }
+          ],
+          "long_term": [
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-001"
+              },
+              "source_trace_id": "TRACE-9CE3F44D"
+            },
+            {
+              "kind": "inactive_stop",
+              "content": {
+                "customer_id": "CUST-003",
+                "status": "inactive"
+              },
+              "source_trace_id": "TRACE-4E97B9BA"
+            },
+            {
+              "kind": "last_report",
+              "content": {
+                "conclusion": "Silent Peak Ltd 当前状态 inactive。 客户为 inactive，按规则在读档后停止扩展查询。",
+                "record_ids": [
+                  "CUST-003"
+                ],
+                "intent": "CUSTOMER_COMPREHENSIVE"
+              },
+              "source_trace_id": "TRACE-4E97B9BA"
+            },
+            {
+              "kind": "customer_focus",
+              "content": {
+                "customer_id": "CUST-003"
+              },
+              "source_trace_id": "TRACE-4E97B9BA"
+            },
+            {
+              "kind": "last_report",
+              "content": {
+                "conclusion": "Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。",
+                "record_ids": [
+                  "CUST-001",
+                  "ORD-1001",
+                  "ORD-1002",
+                  "OPP-1001"
+                ],
+                "intent": "CUSTOMER_COMPREHENSIVE"
+              },
+              "source_trace_id": "TRACE-CAD5EF2A"
+            }
+          ],
+          "estimated_tokens": 336,
+          "compressed": false,
+          "over_budget": false,
+          "dropped_recent": 0,
+          "raw_result_ids": [],
+          "record_ids": []
+        },
+        "memory_reference": "MEM-tenant-demo-demo-user",
         "trace_events": [
           {
-            "trace_id": "TRACE-0F765E71",
-            "session_id": "SES-06D7CAE55C",
+            "trace_id": "TRACE-247BDC8B",
+            "session_id": "SES-3AD2184254",
             "tenant_id": "tenant-demo",
             "task_id": "RAG-PHASE1",
             "step": 1,
@@ -1989,11 +2864,11 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.149701+00:00"
+            "timestamp": "2026-12-23T13:34:07.133318+00:00"
           },
           {
-            "trace_id": "TRACE-0F765E71",
-            "session_id": "SES-06D7CAE55C",
+            "trace_id": "TRACE-247BDC8B",
+            "session_id": "SES-3AD2184254",
             "tenant_id": "tenant-demo",
             "task_id": "RAG-PHASE1",
             "step": 2,
@@ -2015,14 +2890,38 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.149726+00:00"
+            "timestamp": "2026-12-23T13:34:07.133454+00:00"
           },
           {
-            "trace_id": "TRACE-0F765E71",
-            "session_id": "SES-06D7CAE55C",
+            "trace_id": "TRACE-247BDC8B",
+            "session_id": "SES-3AD2184254",
             "tenant_id": "tenant-demo",
             "task_id": "RAG-PHASE1",
             "step": 3,
+            "turn_index": 1,
+            "event_type": "CONTEXT",
+            "tool_name": null,
+            "args_summary": {
+              "estimated_tokens": 336,
+              "compressed": false,
+              "over_budget": false,
+              "raw_result_ids": [],
+              "record_ids": []
+            },
+            "status": "success",
+            "error_type": null,
+            "error_message": null,
+            "latency_ms": 0,
+            "attempt": 1,
+            "evidence_id": null,
+            "timestamp": "2026-12-23T13:34:07.134049+00:00"
+          },
+          {
+            "trace_id": "TRACE-247BDC8B",
+            "session_id": "SES-3AD2184254",
+            "tenant_id": "tenant-demo",
+            "task_id": "RAG-PHASE1",
+            "step": 4,
             "turn_index": 1,
             "event_type": "TASK_END",
             "tool_name": null,
@@ -2033,15 +2932,15 @@
             "latency_ms": 0,
             "attempt": 1,
             "evidence_id": null,
-            "timestamp": "2026-12-23T01:15:08.149746+00:00"
+            "timestamp": "2026-12-23T13:34:07.134086+00:00"
           }
         ],
         "trace_rows": [
           {
-            "trace_id": "TRACE-0F765E71",
+            "trace_id": "TRACE-247BDC8B",
             "task_id": "RAG-PHASE1",
             "turn_index": 1,
-            "policy_version": "week3-phase2-planner-v1",
+            "policy_version": "week3-phase3-context-v1",
             "state": "intent=RAG_SEARCH",
             "action": "error",
             "tool_name": null,
@@ -2057,8 +2956,8 @@
             "reward_source": "disabled_phase1"
           }
         ],
-        "trace_jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/week3-agent-system-lab/artifacts/traces/TRACE-0F765E71.jsonl",
-        "trace_events_jsonl": "/agent/repos/tmp-9199f204c55087ca/demos/week3-agent-system-lab/artifacts/traces/TRACE-0F765E71.events.jsonl"
+        "trace_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-247BDC8B.jsonl",
+        "trace_events_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-247BDC8B.events.jsonl"
       }
     }
   ]
