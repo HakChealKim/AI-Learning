@@ -7,7 +7,8 @@ from pathlib import Path
 from agent_system_lab import POLICY_VERSION
 from agent_system_lab.agent.context import RuleContextManager
 from agent_system_lab.agent.executor import ToolExecutor
-from agent_system_lab.agent.observation import RuleObservationProcessor
+from agent_system_lab.agent.observation import RuleObservationProcessor, to_raw_record
+from agent_system_lab.agent.orchestrator import CrmDemoOrchestrator
 from agent_system_lab.agent.plan_runner import PlanRunner
 from agent_system_lab.agent.plan_store import InMemoryPlanPersistence, PlanPersistence
 from agent_system_lab.agent.planner import RuleTaskPlanner
@@ -77,6 +78,9 @@ class AgentRuntime:
         recovery: FailureRecovery | None = None,
         report_mutator: ReportMutator | None = None,
         max_replans: int = 1,
+        enable_planning: bool = True,
+        enable_verifier_gate: bool = True,
+        enable_recovery: bool = True,
     ) -> None:
         self.sessions = sessions
         self.plans = plans or InMemoryPlanPersistence()
@@ -94,6 +98,9 @@ class AgentRuntime:
         self.recovery = recovery or RuleFailureRecovery()
         self.report_mutator = report_mutator
         self.max_replans = max_replans
+        self.enable_planning = enable_planning
+        self.enable_verifier_gate = enable_verifier_gate
+        self.enable_recovery = enable_recovery
         self.persist_trace = persist_trace
         self.traces_dir = traces_dir or TRACES_DIR
 
@@ -220,38 +227,70 @@ class AgentRuntime:
             )
             reason = "missing_customer_id"
         else:
-            if finished_plan is None:
-                finished_plan = self.planner.plan(intent, session)
-                trace.emit(
-                    event_type="PLAN",
-                    status="success",
-                    turn_index=turn_index,
-                    args_summary={"plan_id": finished_plan.plan_id, "action": "created"},
-                )
-            else:
-                trace.emit(
-                    event_type="RESUME",
-                    status="success",
-                    turn_index=turn_index,
-                    args_summary={"plan_id": finished_plan.plan_id},
-                )
             adapter = MockCrmAdapter(fault_pack=req.fault_pack)
             executor = ToolExecutor(self.registry, adapter)
-            tree = PlanningTree(finished_plan, self.plans)
-            runner = PlanRunner(
-                executor,
-                self.selector,
-                tree,
-                raw_results=self.raw_results,
-                processor=self.processor,
-            )
-            report, tool_results, error, reason, finished_plan = runner.run(
-                intent=intent,
-                tenant_id=session.tenant_id,
-                trace=trace,
-                turn_index=turn_index,
-            )
-            observations = list(runner.observations)
+            if self.enable_planning:
+                if finished_plan is None:
+                    finished_plan = self.planner.plan(intent, session)
+                    trace.emit(
+                        event_type="PLAN",
+                        status="success",
+                        turn_index=turn_index,
+                        args_summary={"plan_id": finished_plan.plan_id, "action": "created"},
+                    )
+                else:
+                    trace.emit(
+                        event_type="RESUME",
+                        status="success",
+                        turn_index=turn_index,
+                        args_summary={"plan_id": finished_plan.plan_id},
+                    )
+                tree = PlanningTree(finished_plan, self.plans)
+                runner = PlanRunner(
+                    executor,
+                    self.selector,
+                    tree,
+                    raw_results=self.raw_results,
+                    processor=self.processor,
+                )
+                report, tool_results, error, reason, finished_plan = runner.run(
+                    intent=intent,
+                    tenant_id=session.tenant_id,
+                    trace=trace,
+                    turn_index=turn_index,
+                )
+                observations = list(runner.observations)
+            else:
+                finished_plan = None
+                orchestrator = CrmDemoOrchestrator(executor, self.selector)
+                report, tool_results, error, reason = orchestrator.run(
+                    intent=intent,
+                    tenant_id=session.tenant_id,
+                    trace=trace,
+                    turn_index=turn_index,
+                )
+                observations = []
+                for result in tool_results:
+                    record = to_raw_record(
+                        result, trace_id=trace_id, tenant_id=session.tenant_id
+                    )
+                    self.raw_results.put(record)
+                    observation = self.processor.process(result)
+                    observations.append(observation)
+                    trace.emit(
+                        event_type="OBSERVE",
+                        status="success" if result.success else "failed",
+                        turn_index=turn_index,
+                        tool_name=result.tool,
+                        args_summary={
+                            "raw_result_id": observation.raw_result_id,
+                            "record_ids": observation.record_ids,
+                            "empty_result": observation.empty_result,
+                        },
+                        evidence_id=observation.raw_result_id,
+                        error_type=observation.error_code,
+                        error_message=observation.error_message,
+                    )
 
         context = self._assemble_context(
             session=session,
@@ -262,10 +301,12 @@ class AgentRuntime:
             turn_index=turn_index,
         )
 
-        if report is None:
+        if report is None or not self.enable_verifier_gate:
             verification = skipped_verification(
                 trace_id=trace_id, tenant_id=session.tenant_id
             )
+            if report is not None and not self.enable_verifier_gate:
+                verification.notes = ["verifier_gate_disabled"]
             self.verifications.put(verification)
             trace.emit(
                 event_type="VERIFY",
@@ -274,6 +315,7 @@ class AgentRuntime:
                 args_summary={
                     "verification_id": verification.verification_id,
                     "skipped": True,
+                    "gate_enabled": self.enable_verifier_gate,
                 },
             )
         else:
@@ -333,6 +375,16 @@ class AgentRuntime:
                                 "replan_count": replan_count,
                             },
                         )
+                    break
+
+                if not self.enable_recovery:
+                    if not verification.passed:
+                        error = ToolErrorPayload(
+                            code=ToolErrorCode.VERIFICATION_FAILED,
+                            message="report failed self-verification; recovery disabled",
+                            retryable=False,
+                        )
+                        reason = "verification_failed"
                     break
 
                 if error is not None:

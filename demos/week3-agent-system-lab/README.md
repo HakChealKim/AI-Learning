@@ -1,25 +1,26 @@
 # Week 3 — AI Agent System Engineering Lab
 
-Phase 4 可运行切片：在 Phase 3 的 Observation / Context / Memory 之上，报告生成后必须经过 Self Verifier。Verifier 只读原始 `ToolResult` / `tool_raw_results`，核对 claim 与 `source_tool` + `record_ids`。未通过不得当作成功结论返回。Failure Recovery 按错误码终止、披露空结果或冲突，或在缺可补查工具时最多 replan 一次。
+Phase 5 可运行切片：在 Phase 4 的 Verifier / Recovery 之上，只读复用 demo02 的 32 题，跑 A/B/C/D 四组评测。报告只记录本次实测，不预填百分比。
 
 架构文档见 [docs/](docs/README.md)。已确认并继续有效的边界：
 
-- PostgreSQL 只保留设计；会话、计划、原文、记忆和验证记录用 SQLite，单测用内存
+- PostgreSQL 只保留设计；会话、计划、原文、记忆、验证记录和评测结果用 SQLite，单测用内存
 - 默认规则 Intent；LLM 仅为抽象接口，不能直接改任务状态
 - CLI 先行，无 FastAPI
 - 只复用上周三工具；缺沟通/跟进/风险数据写入 `uncertainties`
-- 只读依赖 demo02，不复制金标题库
+- 只读依赖 demo02，不复制、不改写金标题库
 - Day5 规则在 Week 3 内重写，不修改、不绑定 `demos/day5-evidence-verifier` 运行时
-- timeout / connection_error 仍由 Executor 有限重试；Recovery 不再套第二套重试
-- `INVALID_ARGUMENT` 与 `PERMISSION_DENIED` 一律终止，不改写日期、不绕过权限
-- 空结果披露后可成功结束；冲突披露并降置信，不自动改数字
-- 本阶段识别 `RATE_LIMIT` 并终止；不新增 429 / 格式异常故障包
-- 不实现四组评测、RAG SEO
+- A 组复用 demo02 `ReactivePolicy`，标明不是 LLM ReAct
+- B/C/D 用 Runtime 开关切换，不复制三套业务代码
+- 金标对不上就记失败，不为抬分改产品默认路径
+- 无 LLM key；Cost 记录 tool calls 与 estimated_tokens，不是模型账单
+- 不实现 RAG SEO
 - 单次 Demo 的 `verification.evidence_coverage` 只描述这一次运行，不是 suite 分数
 
 Phase 2 已实现：子任务拆分、依赖、并行组、计划状态机与恢复。  
 Phase 3 已实现：Observation 压缩、重复过滤、历史窗口、超预算降级、Memory 引用与租户隔离。  
-Phase 4 已实现：Self Verifier 闸、Failure Recovery、`verification_reports`、Trace `VERIFY` / `RECOVER`。
+Phase 4 已实现：Self Verifier 闸、Failure Recovery、`verification_reports`、Trace `VERIFY` / `RECOVER`。  
+Phase 5 已实现：32 题适配、A/B/C/D 评测、`eval_runs` / `eval_task_scores`。
 
 ## 安装
 
@@ -48,18 +49,27 @@ python3 -m agent_system_lab export-suite
 - `artifacts/traces/TRACE-*.jsonl`
 - `artifacts/sessions/phase1.sqlite` 中的会话、计划、原文、记忆和验证记录
 
-`CUST-001` 成功路径必须 `verification.passed=true`，`record_ids` 仍含 `ORD-*` / `OPP-*`。  
-`CUST-003` 在读档后 prune 订单和商机节点，Verifier 不因缺少订单/商机证据而失败。  
-权限拒绝、反转日期必须失败且不编造、不改写日期窗。  
-timeout 一次后仍由 Executor 恢复。`RAG_SEARCH` 仍返回 `NOT_IMPLEMENTED`，Verifier 记 `skipped`。
+## 跑评测
 
-Demo JSON 额外包含 `verification` 与 `recovery`。无恢复时 `recovery` 为 `null`。
+```bash
+python3 -m agent_system_lab eval --variant D
+python3 -m agent_system_lab eval --all
+```
+
+产物：
+
+- `artifacts/evaluations/week3_phase5_{A,B,C,D}.json`
+- `artifacts/reports/week3_phase5_matrix.md`
+
+A 组是上周规则基线，不是 LLM。B 组无 Planning Tree / Verifier 闸。C 组有 Planning Tree，无 Verifier / Recovery。D 组是当前完整 Runtime。金标保持 `2026-03-14.agentbench.v1`。Week 3 默认先读档、E026 高价值门槛未实现，这些差异会反映在失败分类里。Recovery 分子要求该题达到成功条件，所以 E032 若因先读档对不上金标，即使 timeout 已重试成功也会记 0。
 
 ## 测试
 
 ```bash
 pytest
 ```
+
+pytest 只覆盖代表题、适配器、指标聚合和开关，不把某次实测百分比写成门槛。全量 32 题 × 四组走 CLI。
 
 ## 复用与边界
 
@@ -68,4 +78,4 @@ pytest
 - Trace JSONL 对齐 Day4 字段；工具行的 `observation` 为压缩结果，全文用 `raw_result_id` 回查
 - `reward` 固定 `0.0`，`reward_source=disabled_phase1`
 - 静态展示页仍是此前的 Phase 1 快照；本次不 republish
-- 本文不含新的评测百分比，也不把单次 evidence coverage 写成 suite 分数
+- 评测报告中的数字只来自本次运行，不抄 Day6 的 41.7% / 100%，也不把 stand-in 写成模型分

@@ -1,0 +1,1147 @@
+{
+  "run_id": "EVAL-505053E915",
+  "tenant_id": "tenant-eval",
+  "dataset_version": "2026-03-14.agentbench.v1",
+  "variant": "A",
+  "policy_version": "week3-phase5-eval-v1",
+  "metrics": {
+    "tool_selection_accuracy": 1.0,
+    "parameter_accuracy": 1.0,
+    "task_success_rate": 1.0,
+    "evidence_coverage": 1.0,
+    "claim_evidence_coverage": 1.0,
+    "average_tool_calls": 1.875,
+    "average_latency_ms": 1.0,
+    "intent_accuracy": 1.0,
+    "execution_success_rate": 1.0,
+    "recovery_success_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "cost_per_task_tool_calls": 1.875,
+    "cost_per_task_estimated_tokens": 0.0,
+    "total_tasks": 32,
+    "passed_tasks": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009",
+      "E010",
+      "E011",
+      "E012",
+      "E013",
+      "E014",
+      "E015",
+      "E016",
+      "E017",
+      "E018",
+      "E019",
+      "E020",
+      "E021",
+      "E022",
+      "E023",
+      "E024",
+      "E025",
+      "E026",
+      "E027",
+      "E028",
+      "E029",
+      "E030",
+      "E031",
+      "E032"
+    ],
+    "failed_tasks": [],
+    "notes": [
+      "rule/stand-in evaluation; not an LLM score",
+      "cost uses tool calls and deterministic estimated_tokens, not a model bill",
+      "claim_evidence_coverage is Day5-style; evidence_coverage is tool-level",
+      "recovery_success_rate is null when no recoverable event occurred"
+    ]
+  },
+  "scores": [
+    {
+      "task_id": "E001",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-F5540339",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile; customer=CUST-001 status=active",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E002",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "orders",
+      "selected_tools": [
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-0741FAFA",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=orders; orders=2 amount=16500.0",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E003",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "opportunities",
+      "selected_tools": [
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-6AA8926D",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=opportunities; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E004",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-C743AC51",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile; customer=CUST-002 status=active",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E005",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "orders",
+      "selected_tools": [
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-27AA1AE1",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=orders; orders=1 amount=800.0",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E006",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "opportunities",
+      "selected_tools": [
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-F04BC3A8",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=opportunities; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E007",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 0,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-F2C0A110",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile; customer=CUST-003 status=inactive",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E008",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "orders",
+      "selected_tools": [
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-2EFAF724",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=orders; orders=0 amount=0",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E009",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile_orders",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-877B481F",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile_orders; customer=CUST-001 status=active; orders=2 amount=16500.0",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E010",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile_opps",
+      "selected_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-87E0A445",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile_opps; customer=CUST-001 status=active; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E011",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "orders_opps",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-F05B8A22",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=orders_opps; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E012",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile_orders",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-B02B9AC8",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile_orders; customer=CUST-002 status=active; orders=1 amount=800.0",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E013",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile_opps",
+      "selected_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-3F08B271",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile_opps; customer=CUST-002 status=active; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E014",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile_orders",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-0DC0BD8C",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile_orders; customer=CUST-003 status=inactive; orders=0 amount=0",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E015",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile_orders",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-C18B22BE",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile_orders; customer=CUST-001 status=active; orders=1 amount=4500.0",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E016",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile_opps",
+      "selected_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-B890EC3E",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=profile_opps; customer=CUST-001 status=active; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E017",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "summary",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-554FEC1A",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=summary; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E018",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "analyze",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-7B9AB39D",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=analyze; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E019",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "summary",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-4C5291A2",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=summary; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E020",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "analyze",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-42682F0C",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=analyze; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E021",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "summary",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-0B5BD777",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=summary; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=2",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E022",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "analyze",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-9CD60832",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=analyze; customer=CUST-001 status=active; orders=1 amount=12000.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E023",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "dynamic_active_pipeline",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-B67D15C2",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=dynamic_active_pipeline; customer=CUST-003 status=inactive; stop=inactive_customer_short_circuit",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E024",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "dynamic_active_pipeline",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-3CB5DDE2",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=dynamic_active_pipeline; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E025",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "dynamic_high_value",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-A097B3B2",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=dynamic_high_value; customer=CUST-001 status=active; orders=2 amount=16500.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E026",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "dynamic_high_value",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-777E081E",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=dynamic_high_value; customer=CUST-002 status=active; orders=1 amount=800.0; stop=order_total_below_threshold",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E027",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "dynamic_active_pipeline",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-4A8585DA",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=dynamic_active_pipeline; customer=CUST-002 status=active; orders=1 amount=800.0; opps=1",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E028",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "profile",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": "not_found",
+      "trace_id": "TRACE-006228C8",
+      "details": {
+        "outcome": "failed",
+        "summary": "Stopped (not_found): Customer 'CUST-999' not found",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E029",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "orders",
+      "selected_tools": [
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": "permission_error",
+      "trace_id": "TRACE-31B3C369",
+      "details": {
+        "outcome": "failed",
+        "summary": "Stopped (permission_error): Permission denied",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E030",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "orders",
+      "selected_tools": [
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": "validation_error",
+      "trace_id": "TRACE-4391E3C6",
+      "details": {
+        "outcome": "failed",
+        "summary": "Stopped (validation_error): Value error, Date must be YYYY-MM-DD, got 'not-a-date'",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E031",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "orders",
+      "selected_tools": [
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": "validation_error",
+      "trace_id": "TRACE-A6CE19F1",
+      "details": {
+        "outcome": "failed",
+        "summary": "Stopped (validation_error): Value error, start_date must not be later than end_date",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    },
+    {
+      "task_id": "E032",
+      "variant": "A",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": true,
+      "recovery_success": true,
+      "estimated_tokens": 0,
+      "failure_category": null,
+      "predicted_intent": "orders",
+      "selected_tools": [
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-17CF9583",
+      "details": {
+        "outcome": "success",
+        "summary": "intent=orders; orders=2 amount=16500.0",
+        "note": "A 组无 Week 3 claim 报告；claim_evidence_coverage 沿用 demo02 工具级口径"
+      }
+    }
+  ],
+  "created_at": "2026-12-23T14:00:08.156566+00:00"
+}

@@ -1,4 +1,4 @@
-"""Week 3 Agent System Lab — Phase 4."""
+"""Week 3 Agent System Lab — Phase 5."""
 
-__version__ = "0.4.0"
-POLICY_VERSION = "week3-phase4-reliability-v1"
+__version__ = "0.5.0"
+POLICY_VERSION = "week3-phase5-eval-v1"

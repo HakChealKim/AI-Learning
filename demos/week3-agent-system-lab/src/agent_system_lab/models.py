@@ -304,6 +304,69 @@ class RecoveryAction(BaseModel):
     retryable: bool = False
 
 
+class AgentVariant(str, Enum):
+    A = "A"
+    B = "B"
+    C = "C"
+    D = "D"
+
+
+class EvalTaskScore(BaseModel):
+    task_id: str
+    variant: AgentVariant
+    passed: bool
+    tool_selection_correct: bool
+    parameter_correct: bool
+    evidence_coverage: float
+    claim_evidence_coverage: float
+    tool_calls: int
+    latency_ms: int
+    intent_correct: bool
+    execution_success: bool
+    hallucination: bool
+    recoverable_event: bool = False
+    recovery_success: bool | None = None
+    estimated_tokens: int = 0
+    failure_category: str | None = None
+    predicted_intent: str | None = None
+    selected_tools: list[str] = Field(default_factory=list)
+    gold_tools: list[str] = Field(default_factory=list)
+    error_code: str | None = None
+    trace_id: str | None = None
+    details: dict[str, Any] = Field(default_factory=dict)
+
+
+class EvalMetrics(BaseModel):
+    tool_selection_accuracy: float
+    parameter_accuracy: float
+    task_success_rate: float
+    evidence_coverage: float
+    claim_evidence_coverage: float
+    average_tool_calls: float
+    average_latency_ms: float
+    intent_accuracy: float
+    execution_success_rate: float
+    recovery_success_rate: float | None
+    hallucination_rate: float
+    cost_per_task_tool_calls: float
+    cost_per_task_estimated_tokens: float
+    total_tasks: int
+    passed_tasks: list[str] = Field(default_factory=list)
+    failed_tasks: list[str] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+
+
+class EvalRun(BaseModel):
+    run_id: str
+    tenant_id: str
+    dataset_version: str
+    variant: AgentVariant
+    policy_version: str
+    metrics: EvalMetrics
+    scores: list[EvalTaskScore] = Field(default_factory=list)
+    created_at: str = Field(default_factory=utc_now_iso)
+
+
 class UserTurnResponse(BaseModel):
     session_id: str
     trace_id: str

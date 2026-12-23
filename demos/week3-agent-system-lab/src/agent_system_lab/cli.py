@@ -6,9 +6,11 @@ import sys
 from pathlib import Path
 
 from agent_system_lab.agent.plan_store import SqlitePlanPersistence
+from agent_system_lab.evaluation.harness import run_eval, write_artifacts
 from agent_system_lab.memory.store import SqliteMemoryStore
 from agent_system_lab.models import UserTurnRequest
 from agent_system_lab.paths import DEFAULT_SQLITE, REPORTS_DIR, TRACES_DIR
+from agent_system_lab.storage.eval_store import SqliteEvalStore
 from agent_system_lab.runtime import AgentRuntime
 from agent_system_lab.session.manager import SessionManager
 from agent_system_lab.session.persistence import SqliteSessionPersistence
@@ -145,7 +147,7 @@ def export_suite(args: argparse.Namespace) -> int:
         runs.append({**case, "result": _dump_response(response)})
 
     suite = {
-        "policy_version": "week3-phase4-reliability-v1",
+        "policy_version": "week3-phase5-eval-v1",
         "intent_recognizer": "rule-based",
         "planner": "rule-task-planner",
         "context_manager": "rule-context-v1",
@@ -164,7 +166,8 @@ def export_suite(args: argparse.Namespace) -> int:
             "报告生成后经过 Self Verifier；未通过不得当作成功结论。",
             "Failure Recovery 按错误码终止、披露空结果或最多 replan 一次。",
             "报告可含 record_ids；缺沟通/跟进/风险工具时写入 uncertainties。",
-            "未实现四组评测和 RAG SEO。单次 evidence_coverage 不是 suite 分数。",
+            "全量 32 题与 A/B/C/D 对比走 eval 命令；本 suite 仍只记录 4 条 Demo 事实。",
+            "未实现 RAG SEO。单次 evidence_coverage 不是 suite 分数。",
         ],
         "runs": runs,
     }
@@ -173,7 +176,7 @@ def export_suite(args: argparse.Namespace) -> int:
     suite_path.write_text(json.dumps(suite, ensure_ascii=False, indent=2), encoding="utf-8")
 
     md_lines = [
-        "# Week 3 Phase 4 CRM Demo",
+        "# Week 3 Phase 5 CRM Demo",
         "",
         f"- Policy: `{suite['policy_version']}`",
         f"- Intent: `{suite['intent_recognizer']}`",
@@ -243,7 +246,7 @@ def export_suite(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 4")
+    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 5")
     sub = parser.add_subparsers(dest="command", required=True)
 
     demo = sub.add_parser("demo", help="Run one CRM customer-analysis turn")
@@ -263,7 +266,37 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("--sqlite", default=str(DEFAULT_SQLITE))
     export.add_argument("--copy-web", action="store_true")
     export.set_defaults(func=export_suite)
+
+    evaluate = sub.add_parser("eval", help="Run the demo02 32-task evaluation suite")
+    evaluate.add_argument("--variant", choices=["A", "B", "C", "D"], default="D")
+    evaluate.add_argument("--all", action="store_true")
+    evaluate.add_argument("--sqlite", default=str(DEFAULT_SQLITE))
+    evaluate.add_argument("--tenant-id", default="tenant-eval")
+    evaluate.add_argument("--task", action="append", default=None)
+    evaluate.set_defaults(func=run_eval_command)
     return parser
+
+
+def run_eval_command(args: argparse.Namespace) -> int:
+    store = SqliteEvalStore(Path(args.sqlite))
+    payload = run_eval(
+        variant=args.variant,
+        all_variants=args.all,
+        store=store,
+        tenant_id=args.tenant_id,
+        task_ids=args.task,
+    )
+    written = write_artifacts(payload["runs"])
+    for run in payload["runs"]:
+        metrics = run.metrics
+        print(
+            f"variant={run.variant.value} tasks={metrics.total_tasks} "
+            f"task_success={metrics.task_success_rate:.4f} "
+            f"failed={','.join(metrics.failed_tasks) or 'none'}"
+        )
+        print(f"wrote {written[run.variant.value]}")
+    print(f"wrote {written['matrix']}")
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
