@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "week3-agent-system-lab"
-version = "0.5.0"
-description = "Week 3 Agent System Lab Phase 5: evaluation harness and A/B/C/D comparison"
+version = "0.6.0"
+description = "Week 3 Agent System Lab Phase 6: mock RAG SEO on the existing runtime"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

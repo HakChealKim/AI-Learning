@@ -126,11 +126,20 @@ def test_registry_lists_three_readonly_tools() -> None:
         "customer.get_profile",
         "opportunity.list",
         "order.list",
+        "rag.search",
+        "seo.analyze_page",
+        "seo.keyword_research",
     ]
+    crm_names = {"customer.get_profile", "opportunity.list", "order.list"}
     for tool in tools:
         assert tool.input_schema
         assert tool.idempotency == "read_only"
-        assert tool.server_id == "crm-mock-v1"
+        if tool.tool_name in crm_names:
+            assert tool.server_id == "crm-mock-v1"
+        elif tool.tool_name == "rag.search":
+            assert tool.server_id == "rag-mock-v1"
+        else:
+            assert tool.server_id == "seo-mock-v1"
 
 
 def test_executor_profile_success() -> None:
@@ -281,13 +290,15 @@ def test_rag_search_not_implemented(memory_runtime: AgentRuntime) -> None:
         UserTurnRequest(
             user_id="u1",
             tenant_id="t1",
-            query="请做一次 RAG 文档搜索",
+            query="请检索文档：退货政策",
         )
     )
     assert response.intent.intent.value == "RAG_SEARCH"
-    assert response.error is not None
-    assert response.error.code == ToolErrorCode.NOT_IMPLEMENTED
-    assert response.tool_results == []
+    assert response.error is None
+    assert [item.tool for item in response.tool_results] == ["rag.search"]
+    assert response.report is not None
+    record_ids = [rid for item in response.report.evidence for rid in item.record_ids]
+    assert any(item.startswith("DOC-") for item in record_ids)
 
 
 def test_inactive_customer_short_circuit(memory_runtime: AgentRuntime) -> None:

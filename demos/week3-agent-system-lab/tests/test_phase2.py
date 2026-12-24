@@ -238,10 +238,10 @@ def test_rag_still_not_implemented_and_creates_no_plan(memory_runtime: AgentRunt
         UserTurnRequest(
             user_id="u1",
             tenant_id="t1",
-            query="请做一次 RAG 文档搜索",
+            query="请检索文档：退货政策",
         )
     )
-    assert response.error is not None
-    assert response.error.code == ToolErrorCode.NOT_IMPLEMENTED
-    assert response.tool_results == []
-    assert response.plan is None
+    assert response.error is None
+    assert [item.tool for item in response.tool_results] == ["rag.search"]
+    assert response.plan is not None
+    assert any(node.tool_name == "rag.search" for node in response.plan.nodes)

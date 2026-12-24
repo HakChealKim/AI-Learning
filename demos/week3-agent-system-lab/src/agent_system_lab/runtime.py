@@ -23,7 +23,7 @@ from agent_system_lab.agent.verifier import (
     skipped_verification,
 )
 from agent_system_lab.intent.recognizer import RuleIntentRecognizer
-from agent_system_lab.mcp.adapter import MockCrmAdapter
+from agent_system_lab.mcp.adapter import CompositeAdapter
 from agent_system_lab.mcp.registry import default_registry
 from agent_system_lab.memory.store import (
     InMemoryMemoryStore,
@@ -212,24 +212,40 @@ class AgentRuntime:
         tree: PlanningTree | None = None
         runner: PlanRunner | None = None
 
-        if intent.intent in {IntentLabel.RAG_SEARCH, IntentLabel.SEO_ANALYSIS}:
-            error = ToolErrorPayload(
-                code=ToolErrorCode.NOT_IMPLEMENTED,
-                message=f"{intent.intent.value} is reserved for a later phase",
-                retryable=False,
-            )
-            reason = "not_implemented"
-        elif intent.requires_tools and not intent.entities.get("customer_id"):
+        ragseo = intent.intent in {IntentLabel.RAG_SEARCH, IntentLabel.SEO_ANALYSIS}
+        crm_needs_customer = intent.requires_tools and not ragseo
+        if crm_needs_customer and not intent.entities.get("customer_id"):
             error = ToolErrorPayload(
                 code=ToolErrorCode.INVALID_ARGUMENT,
                 message="customer_id is required for CRM tool intents",
                 retryable=False,
             )
             reason = "missing_customer_id"
+        elif intent.intent == IntentLabel.RAG_SEARCH and not intent.entities.get("query_text"):
+            error = ToolErrorPayload(
+                code=ToolErrorCode.INVALID_ARGUMENT,
+                message="query_text is required for RAG_SEARCH",
+                retryable=False,
+                field="query_text",
+            )
+            reason = "missing_query_text"
+        elif (
+            intent.intent == IntentLabel.SEO_ANALYSIS
+            and intent.entities.get("seo_mode") == "keyword"
+            and not intent.entities.get("keyword")
+            and not intent.entities.get("keyword_id")
+        ):
+            error = ToolErrorPayload(
+                code=ToolErrorCode.INVALID_ARGUMENT,
+                message="keyword is required for SEO keyword research",
+                retryable=False,
+                field="keyword",
+            )
+            reason = "missing_keyword"
         else:
-            adapter = MockCrmAdapter(fault_pack=req.fault_pack)
+            adapter = CompositeAdapter(fault_pack=req.fault_pack)
             executor = ToolExecutor(self.registry, adapter)
-            if self.enable_planning:
+            if self.enable_planning or ragseo:
                 if finished_plan is None:
                     finished_plan = self.planner.plan(intent, session)
                     trace.emit(

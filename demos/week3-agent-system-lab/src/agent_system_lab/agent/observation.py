@@ -48,6 +48,21 @@ def extract_record_ids(tool_name: str, data: Any) -> list[str]:
             for item in data.get("items", [])
             if isinstance(item, dict) and item.get("opportunity_id")
         ]
+    if tool_name == "rag.search":
+        return [
+            str(item["doc_id"])
+            for item in data.get("items", [])
+            if isinstance(item, dict) and item.get("doc_id")
+        ]
+    if tool_name == "seo.analyze_page":
+        page_id = data.get("page_id")
+        return [str(page_id)] if page_id else []
+    if tool_name == "seo.keyword_research":
+        return [
+            str(item["keyword_id"])
+            for item in data.get("items", [])
+            if isinstance(item, dict) and item.get("keyword_id")
+        ]
     return []
 
 
@@ -80,6 +95,33 @@ def compress_fields(tool_name: str, data: Any) -> dict[str, Any]:
         if "total" in data:
             fields["total"] = data["total"]
         return fields
+    if tool_name == "rag.search":
+        items = [
+            _pick(item, ("doc_id", "title", "snippet", "score"))
+            for item in data.get("items", [])
+            if isinstance(item, dict)
+        ]
+        fields = {"items": items}
+        if "total" in data:
+            fields["total"] = data["total"]
+        if "query_text" in data:
+            fields["query_text"] = data["query_text"]
+        return fields
+    if tool_name == "seo.analyze_page":
+        return _pick(
+            data,
+            ("page_id", "url", "title", "meta_description", "headings", "word_count"),
+        )
+    if tool_name == "seo.keyword_research":
+        items = [
+            _pick(item, ("keyword_id", "keyword", "related", "covered_by_page_ids"))
+            for item in data.get("items", [])
+            if isinstance(item, dict)
+        ]
+        fields = {"items": items, "search_volume": data.get("search_volume")}
+        if "total" in data:
+            fields["total"] = data["total"]
+        return fields
     return {}
 
 
@@ -106,6 +148,18 @@ def summarize(result: ToolResult, record_ids: list[str], fields: dict[str, Any])
             return "没有符合过滤条件的商机。这是空结果，不是查询失败。"
         ids = ", ".join(record_ids)
         return f"查到 {result.record_count} 条商机。record_ids={ids}"
+    if result.tool == "rag.search":
+        if result.record_count == 0:
+            return "本地文档库没有命中。这是空结果，不是查询失败。"
+        ids = ", ".join(record_ids)
+        return f"检索命中 {result.record_count} 篇文档。record_ids={ids}"
+    if result.tool == "seo.analyze_page":
+        return f"读取页面 {fields.get('page_id', '')}，标题 {fields.get('title', '')}。"
+    if result.tool == "seo.keyword_research":
+        if result.record_count == 0:
+            return "本地关键词表没有匹配。这是空结果，不是查询失败。"
+        ids = ", ".join(record_ids)
+        return f"查到 {result.record_count} 条关键词。record_ids={ids}"
     if result.empty_result or result.record_count == 0:
         return f"{result.tool} 返回空结果，不是查询失败。"
     return f"{result.tool} 成功，record_count={result.record_count}。"

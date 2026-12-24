@@ -348,12 +348,12 @@ def test_inactive_and_bad_date_and_rag_keep_phase2_behavior(
         UserTurnRequest(
             user_id="u1",
             tenant_id="t1",
-            query="请做一次 RAG 文档搜索",
+            query="请检索文档：退货政策",
         )
     )
-    assert rag.error is not None
-    assert rag.error.code == ToolErrorCode.NOT_IMPLEMENTED
-    assert rag.observations == []
-    assert rag.tool_results == []
+    assert rag.error is None
+    assert [item.tool for item in rag.tool_results] == ["rag.search"]
+    assert rag.observations
+    assert rag.observations[0].record_ids
     assert rag.context is not None
-    assert rag.context.task["observations"] == []
+    assert rag.context.task["observations"]

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from agent_system_lab.agent.executor import ToolExecutor
+from agent_system_lab.agent.ragseo_report import build_ragseo_report
 from agent_system_lab.agent.tool_selector import DEFAULT_END, DEFAULT_START, RuleToolSelector
 from agent_system_lab.models import (
     AnalysisReport,
@@ -49,22 +50,23 @@ class CrmDemoOrchestrator:
         trace: TraceRecorder,
         turn_index: int,
     ) -> tuple[AnalysisReport | None, list[ToolResult], ToolErrorPayload | None, str]:
-        if intent.intent in {IntentLabel.RAG_SEARCH, IntentLabel.SEO_ANALYSIS}:
-            error = ToolErrorPayload(
-                code=ToolErrorCode.NOT_IMPLEMENTED,
-                message=f"{intent.intent.value} is reserved for a later phase",
-                retryable=False,
-            )
-            return None, [], error, "not_implemented"
-
         customer_id = intent.entities.get("customer_id")
-        if intent.requires_tools and not customer_id:
+        ragseo = intent.intent in {IntentLabel.RAG_SEARCH, IntentLabel.SEO_ANALYSIS}
+        if intent.requires_tools and not ragseo and not customer_id:
             error = ToolErrorPayload(
                 code=ToolErrorCode.INVALID_ARGUMENT,
                 message="customer_id is required for CRM tool intents",
                 retryable=False,
             )
             return None, [], error, "missing_customer_id"
+        if intent.intent == IntentLabel.RAG_SEARCH and not intent.entities.get("query_text"):
+            error = ToolErrorPayload(
+                code=ToolErrorCode.INVALID_ARGUMENT,
+                message="query_text is required for RAG_SEARCH",
+                retryable=False,
+                field="query_text",
+            )
+            return None, [], error, "missing_query_text"
 
         used_default_window = (
             "start_date" not in intent.entities or "end_date" not in intent.entities
@@ -132,12 +134,15 @@ class CrmDemoOrchestrator:
                 ):
                     break
 
-        report = self._build_report(
-            intent=intent,
-            customer_id=str(customer_id),
-            results=results,
-            used_default_window=used_default_window,
-        )
+        if ragseo:
+            report = build_ragseo_report(intent=intent, results=results)
+        else:
+            report = self._build_report(
+                intent=intent,
+                customer_id=str(customer_id),
+                results=results,
+                used_default_window=used_default_window,
+            )
         return report, results, None, "completed"
 
     def _build_report(

@@ -10,6 +10,7 @@ from agent_system_lab.agent.observation import (
 )
 from agent_system_lab.agent.orchestrator import CrmDemoOrchestrator
 from agent_system_lab.agent.planning_tree import PlanningTree
+from agent_system_lab.agent.ragseo_report import build_ragseo_report
 from agent_system_lab.agent.tool_selector import RuleToolSelector
 from agent_system_lab.models import (
     AnalysisReport,
@@ -169,16 +170,19 @@ class PlanRunner:
         ):
             return None, results, None, "paused", tree.plan
 
-        customer_id = intent.entities.get("customer_id")
-        used_default_window = (
-            "start_date" not in intent.entities or "end_date" not in intent.entities
-        )
-        report = self.report_builder._build_report(
-            intent=intent,
-            customer_id=str(customer_id),
-            results=results,
-            used_default_window=used_default_window,
-        )
+        if intent.intent in {IntentLabel.RAG_SEARCH, IntentLabel.SEO_ANALYSIS}:
+            report = build_ragseo_report(intent=intent, results=results)
+        else:
+            customer_id = intent.entities.get("customer_id")
+            used_default_window = (
+                "start_date" not in intent.entities or "end_date" not in intent.entities
+            )
+            report = self.report_builder._build_report(
+                intent=intent,
+                customer_id=str(customer_id),
+                results=results,
+                used_default_window=used_default_window,
+            )
         if tree.node(root_id).status == TaskStatus.RUNNING:
             tree.complete(root_id, {"termination_reason": "completed"})
         return report, results, None, "completed", tree.plan

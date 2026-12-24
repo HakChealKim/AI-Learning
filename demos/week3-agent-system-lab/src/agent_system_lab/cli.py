@@ -7,8 +7,9 @@ from pathlib import Path
 
 from agent_system_lab.agent.plan_store import SqlitePlanPersistence
 from agent_system_lab.evaluation.harness import run_eval, write_artifacts
+from agent_system_lab.evaluation.ragseo_harness import run_ragseo_eval, write_ragseo_eval
 from agent_system_lab.memory.store import SqliteMemoryStore
-from agent_system_lab.models import UserTurnRequest
+from agent_system_lab.models import IntentLabel, UserTurnRequest
 from agent_system_lab.paths import DEFAULT_SQLITE, REPORTS_DIR, TRACES_DIR
 from agent_system_lab.storage.eval_store import SqliteEvalStore
 from agent_system_lab.runtime import AgentRuntime
@@ -66,7 +67,14 @@ def run_demo(args: argparse.Namespace) -> int:
     )
     payload = _dump_response(response)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = Path(args.out) if args.out else REPORTS_DIR / "week3_phase1_demo.json"
+    if args.out:
+        out = Path(args.out)
+    elif response.intent.intent == IntentLabel.RAG_SEARCH:
+        out = REPORTS_DIR / "week3_phase6_rag_demo.json"
+    elif response.intent.intent == IntentLabel.SEO_ANALYSIS:
+        out = REPORTS_DIR / "week3_phase6_seo_demo.json"
+    else:
+        out = REPORTS_DIR / "week3_phase1_demo.json"
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
@@ -128,10 +136,16 @@ def export_suite(args: argparse.Namespace) -> int:
             "task_id": "E031",
         },
         {
-            "case_id": "RAG-NOT-IMPLEMENTED",
-            "title": "RAG_SEARCH 本阶段未实现",
-            "query": "请做一次 RAG 文档搜索",
-            "task_id": "RAG-PHASE1",
+            "case_id": "RAG-SEARCH",
+            "title": "本地文档检索",
+            "query": "请检索文档：退货政策",
+            "task_id": "R001",
+        },
+        {
+            "case_id": "SEO-PAGE",
+            "title": "本地页面分析",
+            "query": "请分析网站内容 PAGE-001",
+            "task_id": "S001",
         },
     ]
     runs = []
@@ -147,7 +161,7 @@ def export_suite(args: argparse.Namespace) -> int:
         runs.append({**case, "result": _dump_response(response)})
 
     suite = {
-        "policy_version": "week3-phase5-eval-v1",
+        "policy_version": "week3-phase6-ragseo-v1",
         "intent_recognizer": "rule-based",
         "planner": "rule-task-planner",
         "context_manager": "rule-context-v1",
@@ -158,6 +172,9 @@ def export_suite(args: argparse.Namespace) -> int:
             "customer.get_profile",
             "order.list",
             "opportunity.list",
+            "rag.search",
+            "seo.analyze_page",
+            "seo.keyword_research",
         ],
         "notes": [
             "综合分析由 Task Planner 和 Planning Tree 执行。",
@@ -166,8 +183,9 @@ def export_suite(args: argparse.Namespace) -> int:
             "报告生成后经过 Self Verifier；未通过不得当作成功结论。",
             "Failure Recovery 按错误码终止、披露空结果或最多 replan 一次。",
             "报告可含 record_ids；缺沟通/跟进/风险工具时写入 uncertainties。",
-            "全量 32 题与 A/B/C/D 对比走 eval 命令；本 suite 仍只记录 4 条 Demo 事实。",
-            "未实现 RAG SEO。单次 evidence_coverage 不是 suite 分数。",
+            "全量 32 题与 A/B/C/D 对比走 eval 命令；本 suite 只记录本次 Demo 事实。",
+            "RAG / SEO 使用本地 mock 语料与关键词重叠 stand-in，不是真实网站或真实排名。",
+            "单次 evidence_coverage 不是 suite 分数。",
         ],
         "runs": runs,
     }
@@ -176,7 +194,7 @@ def export_suite(args: argparse.Namespace) -> int:
     suite_path.write_text(json.dumps(suite, ensure_ascii=False, indent=2), encoding="utf-8")
 
     md_lines = [
-        "# Week 3 Phase 5 CRM Demo",
+        "# Week 3 Phase 6 CRM / RAG / SEO Demo",
         "",
         f"- Policy: `{suite['policy_version']}`",
         f"- Intent: `{suite['intent_recognizer']}`",
@@ -185,7 +203,7 @@ def export_suite(args: argparse.Namespace) -> int:
         f"- Verifier: `{suite['verifier']}`",
         f"- Recovery: `{suite['recovery']}`",
         f"- Persistence: `{suite['persistence']}`",
-        "- Tools: customer.get_profile, order.list, opportunity.list",
+        "- Tools: customer.get_profile, order.list, opportunity.list, rag.search, seo.analyze_page, seo.keyword_research",
         "- 本报告只记录本次运行事实，不含新的评测百分比。",
         "",
     ]
@@ -246,7 +264,7 @@ def export_suite(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 5")
+    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 6")
     sub = parser.add_subparsers(dest="command", required=True)
 
     demo = sub.add_parser("demo", help="Run one CRM customer-analysis turn")
@@ -274,6 +292,10 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--tenant-id", default="tenant-eval")
     evaluate.add_argument("--task", action="append", default=None)
     evaluate.set_defaults(func=run_eval_command)
+
+    ragseo = sub.add_parser("eval-ragseo", help="Run the fixed RAG / SEO task suite")
+    ragseo.add_argument("--sqlite", default=str(DEFAULT_SQLITE))
+    ragseo.set_defaults(func=run_ragseo_eval_command)
     return parser
 
 
@@ -297,6 +319,18 @@ def run_eval_command(args: argparse.Namespace) -> int:
         print(f"wrote {written[run.variant.value]}")
     print(f"wrote {written['matrix']}")
     return 0
+
+
+def run_ragseo_eval_command(args: argparse.Namespace) -> int:
+    runtime = _runtime(Path(args.sqlite))
+    payload = run_ragseo_eval(runtime=runtime)
+    path = write_ragseo_eval(payload)
+    print(
+        f"dataset={payload['dataset_version']} tasks={payload['total_tasks']} "
+        f"passed={payload['passed_tasks']} failed={','.join(payload['failed_tasks']) or 'none'}"
+    )
+    print(f"wrote {path}")
+    return 0 if not payload["failed_tasks"] else 2
 
 
 def main(argv: list[str] | None = None) -> int:

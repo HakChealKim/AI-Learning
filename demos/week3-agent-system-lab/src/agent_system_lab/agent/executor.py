@@ -5,14 +5,13 @@ from typing import Any
 
 from crm_eval.schemas import EventType
 
-from agent_system_lab.mcp.adapter import MockCrmAdapter
 from agent_system_lab.mcp.registry import ToolRegistry, UnknownToolError
 from agent_system_lab.models import ToolErrorCode, ToolErrorPayload, ToolResult
 from agent_system_lab.observability.trace import TraceRecorder
 
 
 class ToolExecutor:
-    def __init__(self, registry: ToolRegistry, adapter: MockCrmAdapter) -> None:
+    def __init__(self, registry: ToolRegistry, adapter: Any) -> None:
         self.registry = registry
         self.adapter = adapter
 

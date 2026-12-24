@@ -117,6 +117,9 @@ def _missing_required_tools(
         "profile": "customer.get_profile",
         "orders": "order.list",
         "opportunities": "opportunity.list",
+        "documents": "rag.search",
+        "page": "seo.analyze_page",
+        "keywords": "seo.keyword_research",
     }
     inactive = any(
         item.tool == "customer.get_profile"

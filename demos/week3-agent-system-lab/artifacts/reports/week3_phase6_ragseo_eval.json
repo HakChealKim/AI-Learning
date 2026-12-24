@@ -1,0 +1,109 @@
+{
+  "dataset_version": "2026-12-24.ragseo.v1",
+  "policy_version": "week3-phase6-ragseo-v1",
+  "path": "rule / stand-in",
+  "notes": [
+    "本文件只记录本次 RAG / SEO 小题运行事实。",
+    "检索为本地关键词重叠，不是向量库或真实搜索引擎。",
+    "不包含预填命中率或 SEO 排名。"
+  ],
+  "total_tasks": 6,
+  "passed_tasks": 6,
+  "failed_tasks": [],
+  "scores": [
+    {
+      "task_id": "R001",
+      "query": "请检索文档：退货政策",
+      "passed": true,
+      "reasons": [],
+      "intent": "RAG_SEARCH",
+      "selected_tools": [
+        "rag.search"
+      ],
+      "record_ids": [
+        "DOC-001"
+      ],
+      "error_code": null,
+      "empty_result": false,
+      "query_failed": false,
+      "termination_reason": "completed"
+    },
+    {
+      "task_id": "R002",
+      "query": "请检索文档：量子纠缠烹饪",
+      "passed": true,
+      "reasons": [],
+      "intent": "RAG_SEARCH",
+      "selected_tools": [
+        "rag.search"
+      ],
+      "record_ids": [],
+      "error_code": null,
+      "empty_result": true,
+      "query_failed": false,
+      "termination_reason": "completed"
+    },
+    {
+      "task_id": "R003",
+      "query": "请做一次 RAG 文档搜索",
+      "passed": true,
+      "reasons": [],
+      "intent": "RAG_SEARCH",
+      "selected_tools": [],
+      "record_ids": [],
+      "error_code": "INVALID_ARGUMENT",
+      "empty_result": false,
+      "query_failed": true,
+      "termination_reason": "missing_query_text"
+    },
+    {
+      "task_id": "S001",
+      "query": "请分析网站内容 PAGE-001",
+      "passed": true,
+      "reasons": [],
+      "intent": "SEO_ANALYSIS",
+      "selected_tools": [
+        "seo.analyze_page"
+      ],
+      "record_ids": [
+        "PAGE-001"
+      ],
+      "error_code": null,
+      "empty_result": false,
+      "query_failed": false,
+      "termination_reason": "completed"
+    },
+    {
+      "task_id": "S002",
+      "query": "请分析网站内容 PAGE-999",
+      "passed": true,
+      "reasons": [],
+      "intent": "SEO_ANALYSIS",
+      "selected_tools": [
+        "seo.analyze_page"
+      ],
+      "record_ids": [],
+      "error_code": "NOT_FOUND",
+      "empty_result": false,
+      "query_failed": true,
+      "termination_reason": "tool_failed"
+    },
+    {
+      "task_id": "S003",
+      "query": "请做 SEO 关键词研究：退货政策",
+      "passed": true,
+      "reasons": [],
+      "intent": "SEO_ANALYSIS",
+      "selected_tools": [
+        "seo.keyword_research"
+      ],
+      "record_ids": [
+        "KW-001"
+      ],
+      "error_code": null,
+      "empty_result": false,
+      "query_failed": false,
+      "termination_reason": "completed"
+    }
+  ]
+}

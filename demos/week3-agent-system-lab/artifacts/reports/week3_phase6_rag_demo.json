@@ -1,0 +1,680 @@
+{
+  "session_id": "SES-C9BCD8E5A1",
+  "trace_id": "TRACE-AE6BFB9C",
+  "intent": {
+    "intent": "RAG_SEARCH",
+    "entities": {
+      "query_text": "退货政策",
+      "top_k": 3
+    },
+    "required_data": [
+      "documents"
+    ],
+    "requires_tools": true,
+    "complexity": "medium",
+    "inherited_from_session": false,
+    "corrected": false
+  },
+  "report": {
+    "conclusion": "检索命中 1 篇文档。",
+    "evidence": [
+      {
+        "claim": "检索「退货政策」命中 1 篇文档：退货政策。",
+        "source_tool": "rag.search",
+        "record_ids": [
+          "DOC-001"
+        ]
+      }
+    ],
+    "uncertainties": [
+      "检索为本地关键词重叠 stand-in，不是向量库，也不是真实搜索引擎。"
+    ],
+    "next_actions": [
+      "如需核对原文，用 DOC-* 回查本地文档库。"
+    ],
+    "confidence": 1.0,
+    "empty_result": false,
+    "query_failed": false
+  },
+  "tool_results": [
+    {
+      "success": true,
+      "tool": "rag.search",
+      "data": {
+        "query_text": "退货政策",
+        "items": [
+          {
+            "doc_id": "DOC-001",
+            "title": "退货政策",
+            "snippet": "客户可在签收后 14 天内申请退货。退货商品需保持完好，并附原订单号。",
+            "score": 6
+          }
+        ],
+        "total": 1
+      },
+      "source": "rag-mock-v1",
+      "timestamp": "2026-12-24T13:39:27.384670+00:00",
+      "record_count": 1,
+      "error": null,
+      "evidence_id": "EVD-85c260bb",
+      "empty_result": false,
+      "attempts": 1
+    }
+  ],
+  "error": null,
+  "policy_version": "week3-phase6-ragseo-v1",
+  "termination_reason": "completed",
+  "plan": {
+    "plan_id": "PLN-ED1BD2EE7C",
+    "session_id": "SES-C9BCD8E5A1",
+    "tenant_id": "tenant-demo",
+    "intent": "RAG_SEARCH",
+    "entities": {
+      "query_text": "退货政策",
+      "top_k": 3
+    },
+    "status": "COMPLETED",
+    "nodes": [
+      {
+        "plan_id": "PLN-ED1BD2EE7C",
+        "parent_plan_id": null,
+        "intent": "RAG_SEARCH",
+        "description": "Plan RAG_SEARCH",
+        "status": "COMPLETED",
+        "dependencies": [],
+        "execution_result": {
+          "termination_reason": "completed"
+        },
+        "failure_reason": null,
+        "created_at": "2026-12-24T13:39:27.382118+00:00",
+        "updated_at": "2026-12-24T13:39:27.386594+00:00",
+        "tool_name": null,
+        "arguments": {},
+        "parallel_group": null,
+        "node_kind": "root"
+      },
+      {
+        "plan_id": "PLN-D148DB06CA",
+        "parent_plan_id": "PLN-ED1BD2EE7C",
+        "intent": "RAG_SEARCH",
+        "description": "rag.search",
+        "status": "COMPLETED",
+        "dependencies": [],
+        "execution_result": {
+          "success": true,
+          "tool": "rag.search",
+          "data": {
+            "query_text": "退货政策",
+            "items": [
+              {
+                "doc_id": "DOC-001",
+                "title": "退货政策",
+                "snippet": "客户可在签收后 14 天内申请退货。退货商品需保持完好，并附原订单号。",
+                "score": 6
+              }
+            ],
+            "total": 1
+          },
+          "source": "rag-mock-v1",
+          "timestamp": "2026-12-24T13:39:27.384670+00:00",
+          "record_count": 1,
+          "error": null,
+          "evidence_id": "EVD-85c260bb",
+          "empty_result": false,
+          "attempts": 1
+        },
+        "failure_reason": null,
+        "created_at": "2026-12-24T13:39:27.382138+00:00",
+        "updated_at": "2026-12-24T13:39:27.385380+00:00",
+        "tool_name": "rag.search",
+        "arguments": {
+          "query_text": "退货政策",
+          "top_k": 3
+        },
+        "parallel_group": null,
+        "node_kind": "task"
+      }
+    ],
+    "version": 4,
+    "created_at": "2026-12-24T13:39:27.382149+00:00",
+    "updated_at": "2026-12-24T13:39:27.387110+00:00"
+  },
+  "observations": [
+    {
+      "tool": "rag.search",
+      "success": true,
+      "empty_result": false,
+      "record_count": 1,
+      "record_ids": [
+        "DOC-001"
+      ],
+      "summary": "检索命中 1 篇文档。record_ids=DOC-001",
+      "fields": {
+        "items": [
+          {
+            "doc_id": "DOC-001",
+            "title": "退货政策",
+            "snippet": "客户可在签收后 14 天内申请退货。退货商品需保持完好，并附原订单号。",
+            "score": 6
+          }
+        ],
+        "total": 1,
+        "query_text": "退货政策"
+      },
+      "raw_result_id": "EVD-85c260bb",
+      "error_code": null,
+      "error_message": null,
+      "duplicate_of": null
+    }
+  ],
+  "context": {
+    "system": "只读 mock CRM。结论必须带 source_tool 与 record_ids。禁止编造沟通、跟进或风险数据；缺工具时写入 uncertainties。",
+    "task": {
+      "intent": "RAG_SEARCH",
+      "entities": {
+        "query_text": "退货政策",
+        "top_k": 3
+      },
+      "plan_id": "PLN-ED1BD2EE7C",
+      "observations": [
+        {
+          "tool": "rag.search",
+          "success": true,
+          "empty_result": false,
+          "record_count": 1,
+          "record_ids": [
+            "DOC-001"
+          ],
+          "summary": "检索命中 1 篇文档。record_ids=DOC-001",
+          "fields": {
+            "items": [
+              {
+                "doc_id": "DOC-001",
+                "title": "退货政策",
+                "snippet": "客户可在签收后 14 天内申请退货。退货商品需保持完好，并附原订单号。",
+                "score": 6
+              }
+            ],
+            "total": 1,
+            "query_text": "退货政策"
+          },
+          "raw_result_id": "EVD-85c260bb",
+          "error_code": null,
+          "error_message": null,
+          "duplicate_of": null
+        }
+      ],
+      "record_ids": [
+        "DOC-001"
+      ],
+      "raw_result_ids": [
+        "EVD-85c260bb"
+      ]
+    },
+    "recent": [
+      {
+        "turn_index": 1,
+        "role": "user",
+        "content": "请检索文档：退货政策"
+      }
+    ],
+    "long_term": [
+      {
+        "kind": "customer_focus",
+        "content": {
+          "customer_id": "CUST-001"
+        },
+        "source_trace_id": "TRACE-4E7CB6F2"
+      },
+      {
+        "kind": "inactive_stop",
+        "content": {
+          "customer_id": "CUST-003",
+          "status": "inactive"
+        },
+        "source_trace_id": "TRACE-2CF93353"
+      },
+      {
+        "kind": "last_report",
+        "content": {
+          "conclusion": "Silent Peak Ltd 当前状态 inactive。 客户为 inactive，按规则在读档后停止扩展查询。",
+          "record_ids": [
+            "CUST-003"
+          ],
+          "intent": "CUSTOMER_COMPREHENSIVE"
+        },
+        "source_trace_id": "TRACE-2CF93353"
+      },
+      {
+        "kind": "customer_focus",
+        "content": {
+          "customer_id": "CUST-003"
+        },
+        "source_trace_id": "TRACE-2CF93353"
+      },
+      {
+        "kind": "last_report",
+        "content": {
+          "conclusion": "Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。",
+          "record_ids": [
+            "CUST-001",
+            "ORD-1001",
+            "ORD-1002",
+            "OPP-1001"
+          ],
+          "intent": "CUSTOMER_COMPREHENSIVE"
+        },
+        "source_trace_id": "TRACE-F2CE7071"
+      }
+    ],
+    "estimated_tokens": 494,
+    "compressed": false,
+    "over_budget": false,
+    "dropped_recent": 0,
+    "raw_result_ids": [
+      "EVD-85c260bb"
+    ],
+    "record_ids": [
+      "DOC-001"
+    ]
+  },
+  "memory_reference": "MEM-tenant-demo-demo-user",
+  "verification": {
+    "verification_id": "VER-014FDABC14",
+    "trace_id": "TRACE-AE6BFB9C",
+    "tenant_id": "tenant-demo",
+    "passed": true,
+    "evidence_coverage": 1.0,
+    "supported_claims": 1,
+    "total_claims": 1,
+    "unsupported_claims": [],
+    "claim_checks": [
+      {
+        "claim": "检索「退货政策」命中 1 篇文档：退货政策。",
+        "source_tool": "rag.search",
+        "record_ids": [
+          "DOC-001"
+        ],
+        "supported": true,
+        "reason": "ok"
+      }
+    ],
+    "conflicts": [],
+    "empty_vs_failure": null,
+    "notes": [],
+    "skipped": false,
+    "report": {
+      "conclusion": "检索命中 1 篇文档。",
+      "evidence": [
+        {
+          "claim": "检索「退货政策」命中 1 篇文档：退货政策。",
+          "source_tool": "rag.search",
+          "record_ids": [
+            "DOC-001"
+          ]
+        }
+      ],
+      "uncertainties": [
+        "检索为本地关键词重叠 stand-in，不是向量库，也不是真实搜索引擎。"
+      ],
+      "next_actions": [
+        "如需核对原文，用 DOC-* 回查本地文档库。"
+      ],
+      "confidence": 1.0,
+      "empty_result": false,
+      "query_failed": false
+    },
+    "created_at": "2026-12-24T13:39:27.388518+00:00"
+  },
+  "recovery": null,
+  "trace_events": [
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 1,
+      "turn_index": 1,
+      "event_type": "SESSION_LOAD",
+      "tool_name": null,
+      "args_summary": null,
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.382051+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 2,
+      "turn_index": 1,
+      "event_type": "INTENT",
+      "tool_name": null,
+      "args_summary": {
+        "intent": "RAG_SEARCH",
+        "entities": {
+          "query_text": "退货政策",
+          "top_k": 3
+        },
+        "required_data": [
+          "documents"
+        ],
+        "requires_tools": true,
+        "complexity": "medium",
+        "inherited_from_session": false,
+        "corrected": false
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.382087+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 3,
+      "turn_index": 1,
+      "event_type": "PLAN",
+      "tool_name": null,
+      "args_summary": {
+        "plan_id": "PLN-ED1BD2EE7C",
+        "action": "created"
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.382158+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 4,
+      "turn_index": 1,
+      "event_type": "PLAN",
+      "tool_name": null,
+      "args_summary": {
+        "plan_id": "PLN-ED1BD2EE7C",
+        "node_count": 2,
+        "parallel_groups": []
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.383189+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 5,
+      "turn_index": 1,
+      "event_type": "TOOL_SELECTED",
+      "tool_name": "rag.search",
+      "args_summary": {
+        "query_text": "退货政策",
+        "top_k": 3
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.384466+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 6,
+      "turn_index": 1,
+      "event_type": "TOOL_CALL",
+      "tool_name": "rag.search",
+      "args_summary": {
+        "query_text": "退货政策",
+        "top_k": 3
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.384498+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 7,
+      "turn_index": 1,
+      "event_type": "TOOL_RESULT",
+      "tool_name": "rag.search",
+      "args_summary": {
+        "query_text": "退货政策",
+        "top_k": 3
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.384687+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 8,
+      "turn_index": 1,
+      "event_type": "OBSERVE",
+      "tool_name": "rag.search",
+      "args_summary": {
+        "raw_result_id": "EVD-85c260bb",
+        "record_ids": [
+          "DOC-001"
+        ],
+        "empty_result": false
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": "EVD-85c260bb",
+      "timestamp": "2026-12-24T13:39:27.385338+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 9,
+      "turn_index": 1,
+      "event_type": "CONTEXT",
+      "tool_name": null,
+      "args_summary": {
+        "estimated_tokens": 494,
+        "compressed": false,
+        "over_budget": false,
+        "raw_result_ids": [
+          "EVD-85c260bb"
+        ],
+        "record_ids": [
+          "DOC-001"
+        ]
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.388217+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 10,
+      "turn_index": 1,
+      "event_type": "VERIFY",
+      "tool_name": null,
+      "args_summary": {
+        "verification_id": "VER-014FDABC14",
+        "passed": true,
+        "evidence_coverage": 1.0,
+        "unsupported_claims": []
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.389184+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 11,
+      "turn_index": 1,
+      "event_type": "FINAL_ANSWER",
+      "tool_name": null,
+      "args_summary": {
+        "conclusion": "检索命中 1 篇文档。"
+      },
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.389203+00:00"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "session_id": "SES-C9BCD8E5A1",
+      "tenant_id": "tenant-demo",
+      "task_id": "E017",
+      "step": 12,
+      "turn_index": 1,
+      "event_type": "TASK_END",
+      "tool_name": null,
+      "args_summary": null,
+      "status": "success",
+      "error_type": null,
+      "error_message": null,
+      "latency_ms": 0,
+      "attempt": 1,
+      "evidence_id": null,
+      "timestamp": "2026-12-24T13:39:27.389221+00:00"
+    }
+  ],
+  "trace_rows": [
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "task_id": "E017",
+      "turn_index": 1,
+      "policy_version": "week3-phase6-ragseo-v1",
+      "state": "intent=RAG_SEARCH; plan=PLN-D148DB06CA",
+      "action": "tool_call",
+      "tool_name": "rag.search",
+      "arguments": {
+        "query_text": "退货政策",
+        "top_k": 3
+      },
+      "observation": {
+        "tool": "rag.search",
+        "success": true,
+        "empty_result": false,
+        "record_count": 1,
+        "record_ids": [
+          "DOC-001"
+        ],
+        "summary": "检索命中 1 篇文档。record_ids=DOC-001",
+        "fields": {
+          "items": [
+            {
+              "doc_id": "DOC-001",
+              "title": "退货政策",
+              "snippet": "客户可在签收后 14 天内申请退货。退货商品需保持完好，并附原订单号。",
+              "score": 6
+            }
+          ],
+          "total": 1,
+          "query_text": "退货政策"
+        },
+        "raw_result_id": "EVD-85c260bb",
+        "error_code": null,
+        "error_message": null,
+        "duplicate_of": null
+      },
+      "reward": 0.0,
+      "termination_reason": null,
+      "reward_source": "disabled_phase1"
+    },
+    {
+      "trace_id": "TRACE-AE6BFB9C",
+      "task_id": "E017",
+      "turn_index": 1,
+      "policy_version": "week3-phase6-ragseo-v1",
+      "state": "intent=RAG_SEARCH",
+      "action": "final_answer",
+      "tool_name": null,
+      "arguments": null,
+      "observation": {
+        "conclusion": "检索命中 1 篇文档。",
+        "evidence": [
+          {
+            "claim": "检索「退货政策」命中 1 篇文档：退货政策。",
+            "source_tool": "rag.search",
+            "record_ids": [
+              "DOC-001"
+            ]
+          }
+        ],
+        "uncertainties": [
+          "检索为本地关键词重叠 stand-in，不是向量库，也不是真实搜索引擎。"
+        ],
+        "next_actions": [
+          "如需核对原文，用 DOC-* 回查本地文档库。"
+        ],
+        "confidence": 1.0,
+        "empty_result": false,
+        "query_failed": false
+      },
+      "reward": 0.0,
+      "termination_reason": "completed",
+      "reward_source": "disabled_phase1"
+    }
+  ],
+  "trace_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-AE6BFB9C.jsonl",
+  "trace_events_jsonl": "/agent/repos/crm-ahe-lab/demos/week3-agent-system-lab/artifacts/traces/TRACE-AE6BFB9C.events.jsonl"
+}

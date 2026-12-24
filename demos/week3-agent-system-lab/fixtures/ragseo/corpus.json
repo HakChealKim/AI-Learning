@@ -1,0 +1,45 @@
+{
+  "dataset_version": "2026-12-24.ragseo.v1",
+  "documents": [
+    {
+      "doc_id": "DOC-001",
+      "title": "退货政策",
+      "body": "客户可在签收后 14 天内申请退货。退货商品需保持完好，并附原订单号。"
+    },
+    {
+      "doc_id": "DOC-002",
+      "title": "配送说明",
+      "body": "标准配送为 3 到 5 个工作日。偏远地区可能延长，不承诺具体到达时刻。"
+    },
+    {
+      "doc_id": "DOC-003",
+      "title": "发票开具",
+      "body": "订单完成后可申请电子发票。发票抬头需与下单主体一致。"
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "PAGE-001",
+      "url": "https://mock.example/returns",
+      "title": "退货政策",
+      "meta_description": "了解退货条件与申请流程",
+      "headings": ["退货政策", "申请条件"],
+      "body": "客户可在签收后 14 天内申请退货。退货商品需保持完好。",
+      "word_count": 28
+    }
+  ],
+  "keywords": [
+    {
+      "keyword_id": "KW-001",
+      "keyword": "退货政策",
+      "related": ["退货流程", "退货条件"],
+      "covered_by_page_ids": ["PAGE-001"]
+    },
+    {
+      "keyword_id": "KW-002",
+      "keyword": "配送时效",
+      "related": ["物流时效"],
+      "covered_by_page_ids": []
+    }
+  ]
+}
