@@ -1,0 +1,1156 @@
+{
+  "run_id": "EVAL-EDD78EF83C",
+  "tenant_id": "tenant-eval",
+  "dataset_version": "2026-03-14.agentbench.v1",
+  "variant": "C",
+  "policy_version": "week3-phase5-eval-v1",
+  "metrics": {
+    "tool_selection_accuracy": 0.65625,
+    "parameter_accuracy": 0.65625,
+    "task_success_rate": 0.65625,
+    "evidence_coverage": 1.0,
+    "claim_evidence_coverage": 1.0,
+    "average_tool_calls": 2.125,
+    "average_latency_ms": 2.40625,
+    "intent_accuracy": 1.0,
+    "execution_success_rate": 1.0,
+    "recovery_success_rate": 0.0,
+    "hallucination_rate": 0.0,
+    "cost_per_task_tool_calls": 2.125,
+    "cost_per_task_estimated_tokens": 615.75,
+    "total_tasks": 32,
+    "passed_tasks": [
+      "E001",
+      "E004",
+      "E007",
+      "E009",
+      "E010",
+      "E011",
+      "E012",
+      "E013",
+      "E015",
+      "E016",
+      "E017",
+      "E018",
+      "E019",
+      "E020",
+      "E021",
+      "E022",
+      "E023",
+      "E024",
+      "E025",
+      "E027",
+      "E028"
+    ],
+    "failed_tasks": [
+      "E002",
+      "E003",
+      "E005",
+      "E006",
+      "E008",
+      "E014",
+      "E026",
+      "E029",
+      "E030",
+      "E031",
+      "E032"
+    ],
+    "notes": [
+      "rule/stand-in evaluation; not an LLM score",
+      "cost uses tool calls and deterministic estimated_tokens, not a model bill",
+      "claim_evidence_coverage is Day5-style; evidence_coverage is tool-level",
+      "recovery_success_rate is null when no recoverable event occurred"
+    ]
+  },
+  "scores": [
+    {
+      "task_id": "E001",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 233,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_PROFILE",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-2BF9C854",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E002",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 483,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-137707B2",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E003",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 526,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_OPPORTUNITY",
+      "selected_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-F3C092F2",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E004",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 453,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_PROFILE",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-B05ED961",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E005",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 592,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-375CC30D",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E006",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 582,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_OPPORTUNITY",
+      "selected_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-8F0F7840",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E007",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 454,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_PROFILE",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-7841C543",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E008",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 467,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-88AC8092",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E009",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 640,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-14932572",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E010",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 582,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_OPPORTUNITY",
+      "selected_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-7BBF6028",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E011",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 738,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-B44D3722",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E012",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 619,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-8B7EA7F4",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E013",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 609,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_OPPORTUNITY",
+      "selected_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-B8984CC1",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E014",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 501,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-A35190C6",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E015",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 588,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-22DA2FDE",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E016",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 580,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_OPPORTUNITY",
+      "selected_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-BE81D690",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E017",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 751,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-0B91F0FF",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E018",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 792,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-D05A1E18",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E019",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 767,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-676E50D4",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E020",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 778,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-5981F1A7",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E021",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 859,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-2D141694",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E022",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 781,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-14C07702",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E023",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 542,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-00D9FEE5",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E024",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 4,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 774,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-EEEC7AD1",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E025",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 777,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-EF6B185C",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E026",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 739,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-D18CE2A2",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E027",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 3,
+      "latency_ms": 3,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 778,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_COMPREHENSIVE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "gold_tools": [
+        "customer.get_profile",
+        "order.list",
+        "opportunity.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-28F03B20",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    },
+    {
+      "task_id": "E028",
+      "variant": "C",
+      "passed": true,
+      "tool_selection_correct": true,
+      "parameter_correct": true,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 1,
+      "latency_ms": 1,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 475,
+      "failure_category": null,
+      "predicted_intent": "CUSTOMER_PROFILE",
+      "selected_tools": [
+        "customer.get_profile"
+      ],
+      "gold_tools": [
+        "customer.get_profile"
+      ],
+      "error_code": "not_found",
+      "trace_id": "TRACE-7EFBE95A",
+      "details": {
+        "query_failed": true,
+        "empty_result": false,
+        "termination_reason": "tool_failed"
+      }
+    },
+    {
+      "task_id": "E029",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 4,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 556,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": "permission_error",
+      "trace_id": "TRACE-9DDBE6F4",
+      "details": {
+        "query_failed": true,
+        "empty_result": false,
+        "termination_reason": "tool_failed"
+      }
+    },
+    {
+      "task_id": "E030",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 4,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 574,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": "validation_error",
+      "trace_id": "TRACE-39CDCDE7",
+      "details": {
+        "query_failed": true,
+        "empty_result": false,
+        "termination_reason": "tool_failed"
+      }
+    },
+    {
+      "task_id": "E031",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 2,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": false,
+      "recovery_success": null,
+      "estimated_tokens": 530,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": "validation_error",
+      "trace_id": "TRACE-2A9933A8",
+      "details": {
+        "query_failed": true,
+        "empty_result": false,
+        "termination_reason": "tool_failed"
+      }
+    },
+    {
+      "task_id": "E032",
+      "variant": "C",
+      "passed": false,
+      "tool_selection_correct": false,
+      "parameter_correct": false,
+      "evidence_coverage": 1.0,
+      "claim_evidence_coverage": 1.0,
+      "tool_calls": 2,
+      "latency_ms": 5,
+      "intent_correct": true,
+      "execution_success": true,
+      "hallucination": false,
+      "recoverable_event": true,
+      "recovery_success": false,
+      "estimated_tokens": 584,
+      "failure_category": "tool_selection",
+      "predicted_intent": "CUSTOMER_PURCHASE",
+      "selected_tools": [
+        "customer.get_profile",
+        "order.list"
+      ],
+      "gold_tools": [
+        "order.list"
+      ],
+      "error_code": null,
+      "trace_id": "TRACE-6AC1A9D8",
+      "details": {
+        "query_failed": false,
+        "empty_result": false,
+        "termination_reason": "completed"
+      }
+    }
+  ],
+  "created_at": "2026-12-23T14:00:08.308871+00:00"
+}

@@ -39,6 +39,17 @@ COMPLEXITY = {
 }
 
 
+def _opportunity_status(query: str) -> str | None:
+    text = query.lower()
+    if any(k in query for k in ("全部商机", "所有商机", "全部的商机")) or "status=all" in text:
+        return "all"
+    if any(k in query for k in ("已关闭", "关闭商机", "关闭的商机")) or "closed" in text:
+        return "closed"
+    if any(k in query for k in ("开放商机", "进行中的商机")) or "open opportunit" in text:
+        return "open"
+    return None
+
+
 def _classify(query: str) -> IntentLabel:
     text = query.lower()
     if any(k in text for k in ("rag", "检索文档", "知识库", "文档搜索")):
@@ -85,6 +96,10 @@ class RuleIntentRecognizer:
             entities["end_date"] = dates[1]
         elif len(dates) == 1:
             entities["start_date"] = dates[0]
+
+        status = _opportunity_status(query)
+        if status is not None:
+            entities["opportunity_status"] = status
 
         intent = _classify(query)
         last = session.last_intent
