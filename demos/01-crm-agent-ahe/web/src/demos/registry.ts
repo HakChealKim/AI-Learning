@@ -34,7 +34,7 @@ export const DEMOS: DemoEntry[] = [
     id: '03-agent-system-lab',
     week: '03',
     title: 'Agent System Lab',
-    blurb: 'Phase 1 CRM demo artifacts: session, intent, three tools, trace.',
+    blurb: 'Phase 6 recorded runs: CRM, mock RAG search, and mock SEO page analysis.',
     Component: Demo03Week3AgentLab,
   },
 ]

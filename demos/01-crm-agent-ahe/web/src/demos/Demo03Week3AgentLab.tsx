@@ -94,9 +94,10 @@ export default function Demo03Week3AgentLab() {
           Agent System Lab
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--muted)]">
-          Week 03 Phase 1 static view of a real CLI run: session, rule intent,
-          three mock CRM tools, and Agent Trace. Sample data only. This page
-          does not publish new evaluation percentages.
+          Week 03 Phase 6 static view of a real CLI run: session, rule intent,
+          mock CRM tools, local RAG search, mock SEO page analysis, and Agent
+          Trace. Sample data only. This page does not publish evaluation
+          percentages, live rankings, or search volume.
         </p>
       </header>
 
@@ -106,6 +107,7 @@ export default function Demo03Week3AgentLab() {
           ['Intent', suite.intent_recognizer],
           ['Persistence', suite.persistence],
           ['Cases', String(suite.runs.length)],
+          ['Tools', String(suite.tools.length)],
         ].map(([label, value]) => (
           <div
             key={label}
