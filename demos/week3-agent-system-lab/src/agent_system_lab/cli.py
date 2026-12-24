@@ -13,6 +13,7 @@ from agent_system_lab.runtime import AgentRuntime
 from agent_system_lab.session.manager import SessionManager
 from agent_system_lab.session.persistence import SqliteSessionPersistence
 from agent_system_lab.storage.raw_results import SqliteRawResultStore
+from agent_system_lab.storage.verification import SqliteVerificationStore
 
 WEB_DATA_DIR = (
     Path(__file__).resolve().parents[3]
@@ -33,6 +34,7 @@ def _runtime(sqlite_path: Path) -> AgentRuntime:
         plans=SqlitePlanPersistence(sqlite_path),
         raw_results=SqliteRawResultStore(sqlite_path),
         memory=SqliteMemoryStore(sqlite_path),
+        verifications=SqliteVerificationStore(sqlite_path),
     )
 
 
@@ -87,6 +89,15 @@ def run_demo(args: argparse.Namespace) -> int:
             print("record_ids:")
             for item in response.report.evidence:
                 print(f"  - {item.source_tool}: {item.record_ids}")
+        if response.verification is not None:
+            print(
+                "verification="
+                f"passed:{response.verification.passed},"
+                f"coverage:{response.verification.evidence_coverage},"
+                f"skipped:{response.verification.skipped}"
+            )
+        if response.recovery is not None:
+            print(f"recovery={response.recovery.kind}: {response.recovery.reason}")
         if response.error:
             print(f"error={response.error.code.value}: {response.error.message}")
         print(f"wrote {out}")
@@ -134,10 +145,12 @@ def export_suite(args: argparse.Namespace) -> int:
         runs.append({**case, "result": _dump_response(response)})
 
     suite = {
-        "policy_version": "week3-phase3-context-v1",
+        "policy_version": "week3-phase4-reliability-v1",
         "intent_recognizer": "rule-based",
         "planner": "rule-task-planner",
         "context_manager": "rule-context-v1",
+        "verifier": "rule-self-verifier",
+        "recovery": "rule-failure-recovery",
         "persistence": "sqlite-stand-in",
         "tools": [
             "customer.get_profile",
@@ -148,9 +161,10 @@ def export_suite(args: argparse.Namespace) -> int:
             "综合分析由 Task Planner 和 Planning Tree 执行。",
             "工具原文写入 tool_raw_results；Context 只保留 Observation 与 record_ids。",
             "未跑 demo02 全量 32 题，因此本文件不含 Task Success 等评测百分比。",
-            "Day5 verifier 未作为 replan 闸接入。",
+            "报告生成后经过 Self Verifier；未通过不得当作成功结论。",
+            "Failure Recovery 按错误码终止、披露空结果或最多 replan 一次。",
             "报告可含 record_ids；缺沟通/跟进/风险工具时写入 uncertainties。",
-            "未实现四组评测和 RAG SEO。",
+            "未实现四组评测和 RAG SEO。单次 evidence_coverage 不是 suite 分数。",
         ],
         "runs": runs,
     }
@@ -159,12 +173,14 @@ def export_suite(args: argparse.Namespace) -> int:
     suite_path.write_text(json.dumps(suite, ensure_ascii=False, indent=2), encoding="utf-8")
 
     md_lines = [
-        "# Week 3 Phase 3 CRM Demo",
+        "# Week 3 Phase 4 CRM Demo",
         "",
         f"- Policy: `{suite['policy_version']}`",
         f"- Intent: `{suite['intent_recognizer']}`",
         f"- Planner: `{suite['planner']}`",
         f"- Context: `{suite['context_manager']}`",
+        f"- Verifier: `{suite['verifier']}`",
+        f"- Recovery: `{suite['recovery']}`",
         f"- Persistence: `{suite['persistence']}`",
         "- Tools: customer.get_profile, order.list, opportunity.list",
         "- 本报告只记录本次运行事实，不含新的评测百分比。",
@@ -181,6 +197,18 @@ def export_suite(args: argparse.Namespace) -> int:
         if result.get("error"):
             md_lines.append(
                 f"- error: `{result['error']['code']}` {result['error']['message']}"
+            )
+        verification = result.get("verification")
+        if verification:
+            md_lines.append(
+                f"- verification: passed=`{verification['passed']}` "
+                f"coverage=`{verification['evidence_coverage']}` "
+                f"skipped=`{verification['skipped']}`"
+            )
+        recovery = result.get("recovery")
+        if recovery:
+            md_lines.append(
+                f"- recovery: `{recovery['kind']}` {recovery['reason']}"
             )
         report = result.get("report")
         if report:
@@ -215,7 +243,7 @@ def export_suite(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 3")
+    parser = argparse.ArgumentParser(description="Week 3 Agent System Lab Phase 4")
     sub = parser.add_subparsers(dest="command", required=True)
 
     demo = sub.add_parser("demo", help="Run one CRM customer-analysis turn")

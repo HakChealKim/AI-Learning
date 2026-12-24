@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import uuid
+from collections.abc import Callable
 from pathlib import Path
 
 from agent_system_lab import POLICY_VERSION
@@ -10,7 +12,15 @@ from agent_system_lab.agent.plan_runner import PlanRunner
 from agent_system_lab.agent.plan_store import InMemoryPlanPersistence, PlanPersistence
 from agent_system_lab.agent.planner import RuleTaskPlanner
 from agent_system_lab.agent.planning_tree import PlanningTree
+from agent_system_lab.agent.recovery import FailureRecovery, RuleFailureRecovery
 from agent_system_lab.agent.tool_selector import RuleToolSelector
+from agent_system_lab.agent.verifier import (
+    RuleSelfVerifier,
+    SelfVerifier,
+    apply_conflict_disclosure,
+    raw_results_from_store,
+    skipped_verification,
+)
 from agent_system_lab.intent.recognizer import RuleIntentRecognizer
 from agent_system_lab.mcp.adapter import MockCrmAdapter
 from agent_system_lab.mcp.registry import default_registry
@@ -27,18 +37,28 @@ from agent_system_lab.models import (
     IntentResult,
     MemoryItem,
     Observation,
+    PlanNode,
+    RecoveryAction,
     TaskContext,
+    TaskStatus,
     TokenBudget,
     ToolErrorCode,
     ToolErrorPayload,
     ToolResult,
     UserTurnRequest,
     UserTurnResponse,
+    VerificationResult,
 )
 from agent_system_lab.observability.trace import TraceRecorder
 from agent_system_lab.paths import TRACES_DIR
 from agent_system_lab.session.manager import SessionManager
 from agent_system_lab.storage.raw_results import InMemoryRawResultStore, RawResultStore
+from agent_system_lab.storage.verification import (
+    InMemoryVerificationStore,
+    VerificationStore,
+)
+
+ReportMutator = Callable[[AnalysisReport, list[ToolResult]], AnalysisReport]
 
 
 class AgentRuntime:
@@ -52,11 +72,17 @@ class AgentRuntime:
         raw_results: RawResultStore | None = None,
         memory: MemoryStore | None = None,
         budget: TokenBudget | None = None,
+        verifications: VerificationStore | None = None,
+        verifier: SelfVerifier | None = None,
+        recovery: FailureRecovery | None = None,
+        report_mutator: ReportMutator | None = None,
+        max_replans: int = 1,
     ) -> None:
         self.sessions = sessions
         self.plans = plans or InMemoryPlanPersistence()
         self.raw_results = raw_results or InMemoryRawResultStore()
         self.memory = memory or InMemoryMemoryStore()
+        self.verifications = verifications or InMemoryVerificationStore()
         self.budget = budget or TokenBudget()
         self.intent = RuleIntentRecognizer()
         self.registry = default_registry()
@@ -64,6 +90,10 @@ class AgentRuntime:
         self.planner = RuleTaskPlanner(self.selector)
         self.processor = RuleObservationProcessor()
         self.context_manager = RuleContextManager(self.memory)
+        self.verifier = verifier or RuleSelfVerifier()
+        self.recovery = recovery or RuleFailureRecovery()
+        self.report_mutator = report_mutator
+        self.max_replans = max_replans
         self.persist_trace = persist_trace
         self.traces_dir = traces_dir or TRACES_DIR
 
@@ -170,6 +200,10 @@ class AgentRuntime:
         error = None
         reason = "completed"
         finished_plan = plan
+        verification: VerificationResult | None = None
+        recovery_action: RecoveryAction | None = None
+        tree: PlanningTree | None = None
+        runner: PlanRunner | None = None
 
         if intent.intent in {IntentLabel.RAG_SEARCH, IntentLabel.SEO_ANALYSIS}:
             error = ToolErrorPayload(
@@ -219,28 +253,149 @@ class AgentRuntime:
             )
             observations = list(runner.observations)
 
-        context = self.context_manager.build(
-            session,
-            TaskContext(
-                intent=intent.intent.value,
-                entities=dict(intent.entities),
-                plan_id=None if finished_plan is None else finished_plan.plan_id,
-                observations=observations,
-            ),
-            self.budget,
-        )
-        trace.emit(
-            event_type="CONTEXT",
-            status="truncated" if context.over_budget else "success",
+        context = self._assemble_context(
+            session=session,
+            intent=intent,
+            finished_plan=finished_plan,
+            observations=observations,
+            trace=trace,
             turn_index=turn_index,
-            args_summary={
-                "estimated_tokens": context.estimated_tokens,
-                "compressed": context.compressed,
-                "over_budget": context.over_budget,
-                "raw_result_ids": context.raw_result_ids,
-                "record_ids": context.record_ids,
-            },
         )
+
+        if report is None:
+            verification = skipped_verification(
+                trace_id=trace_id, tenant_id=session.tenant_id
+            )
+            self.verifications.put(verification)
+            trace.emit(
+                event_type="VERIFY",
+                status="skipped",
+                turn_index=turn_index,
+                args_summary={
+                    "verification_id": verification.verification_id,
+                    "skipped": True,
+                },
+            )
+        else:
+            replan_count = 0
+            while True:
+                if self.report_mutator is not None:
+                    report = self.report_mutator(report, tool_results)
+                if not report.query_failed:
+                    report = apply_conflict_disclosure(report, tool_results)
+                raw_results = raw_results_from_store(
+                    self.raw_results,
+                    tool_results,
+                    tenant_id=session.tenant_id,
+                )
+                verification = self.verifier.verify(
+                    report,
+                    raw_results,
+                    trace_id=trace_id,
+                    tenant_id=session.tenant_id,
+                    error_code=None if error is None else error.code.value,
+                )
+                self.verifications.put(verification)
+                trace.emit(
+                    event_type="VERIFY",
+                    status="success" if verification.passed else "failed",
+                    turn_index=turn_index,
+                    args_summary={
+                        "verification_id": verification.verification_id,
+                        "passed": verification.passed,
+                        "evidence_coverage": verification.evidence_coverage,
+                        "unsupported_claims": verification.unsupported_claims,
+                    },
+                )
+                if verification.passed and error is None:
+                    if report.empty_result:
+                        recovery_action = RecoveryAction(
+                            kind="disclose_empty",
+                            reason="empty result is not a query failure",
+                            retryable=False,
+                        )
+                    elif verification.conflicts:
+                        recovery_action = RecoveryAction(
+                            kind="disclose_conflict",
+                            reason="conflict disclosed and confidence lowered",
+                            retryable=False,
+                        )
+                    else:
+                        recovery_action = None
+                    if recovery_action is not None:
+                        trace.emit(
+                            event_type="RECOVER",
+                            status="success",
+                            turn_index=turn_index,
+                            args_summary={
+                                "kind": recovery_action.kind,
+                                "reason": recovery_action.reason,
+                                "replan_count": replan_count,
+                            },
+                        )
+                    break
+
+                if error is not None:
+                    recover_code = error.code
+                elif not verification.passed:
+                    recover_code = ToolErrorCode.VERIFICATION_FAILED
+                else:
+                    recover_code = None
+                recovery_action = self.recovery.decide(
+                    error_code=recover_code,
+                    verification=verification,
+                    tool_results=tool_results,
+                    intent=intent,
+                    replan_count=replan_count,
+                    max_replans=self.max_replans,
+                )
+                trace.emit(
+                    event_type="RECOVER",
+                    status="success",
+                    turn_index=turn_index,
+                    args_summary={
+                        "kind": recovery_action.kind,
+                        "reason": recovery_action.reason,
+                        "replan_count": replan_count,
+                    },
+                    error_type=None if error is None else error.code.value,
+                    error_message=recovery_action.reason,
+                )
+                if (
+                    recovery_action.kind == "replan"
+                    and replan_count < self.max_replans
+                    and tree is not None
+                    and runner is not None
+                ):
+                    replan_count += 1
+                    self._replan_missing_tools(tree, intent, tool_results)
+                    report, tool_results, error, reason, finished_plan = runner.run(
+                        intent=intent,
+                        tenant_id=session.tenant_id,
+                        trace=trace,
+                        turn_index=turn_index,
+                    )
+                    observations = list(runner.observations)
+                    context = self._assemble_context(
+                        session=session,
+                        intent=intent,
+                        finished_plan=finished_plan,
+                        observations=observations,
+                        trace=trace,
+                        turn_index=turn_index,
+                    )
+                    if report is None:
+                        break
+                    continue
+
+                if not verification.passed:
+                    error = ToolErrorPayload(
+                        code=ToolErrorCode.VERIFICATION_FAILED,
+                        message="report failed self-verification; unverified conclusion is not returned as success",
+                        retryable=False,
+                    )
+                    reason = "verification_failed"
+                break
 
         status = "failed" if error else "success"
         if reason == "paused":
@@ -333,6 +488,8 @@ class AgentRuntime:
             observations=observations,
             context=context,
             memory_reference=memory_reference,
+            verification=verification,
+            recovery=recovery_action,
         )
         response_extra = {
             "events": [event.model_dump(mode="json") for event in trace.events],
@@ -411,3 +568,100 @@ class AgentRuntime:
                 )
             )
         del observations
+
+    def _assemble_context(
+        self,
+        *,
+        session,
+        intent: IntentResult,
+        finished_plan,
+        observations: list[Observation],
+        trace: TraceRecorder,
+        turn_index: int,
+    ) -> ContextBundle:
+        context = self.context_manager.build(
+            session,
+            TaskContext(
+                intent=intent.intent.value,
+                entities=dict(intent.entities),
+                plan_id=None if finished_plan is None else finished_plan.plan_id,
+                observations=observations,
+            ),
+            self.budget,
+        )
+        trace.emit(
+            event_type="CONTEXT",
+            status="truncated" if context.over_budget else "success",
+            turn_index=turn_index,
+            args_summary={
+                "estimated_tokens": context.estimated_tokens,
+                "compressed": context.compressed,
+                "over_budget": context.over_budget,
+                "raw_result_ids": context.raw_result_ids,
+                "record_ids": context.record_ids,
+            },
+        )
+        return context
+
+    def _replan_missing_tools(
+        self,
+        tree: PlanningTree,
+        intent: IntentResult,
+        tool_results: list[ToolResult],
+    ) -> None:
+        inactive = any(
+            item.tool == "customer.get_profile"
+            and item.success
+            and isinstance(item.data, dict)
+            and item.data.get("status") == "inactive"
+            for item in tool_results
+        )
+        if inactive:
+            return
+        called = {item.tool for item in tool_results if item.success}
+        planned = dict(self.selector.planned_calls(intent))
+        profile_node = next(
+            (
+                node
+                for node in tree.plan.nodes
+                if node.tool_name == "customer.get_profile"
+                and node.status == TaskStatus.COMPLETED
+            ),
+            None,
+        )
+        children: list[PlanNode] = []
+        for tool_name, arguments in planned.items():
+            if tool_name in called:
+                continue
+            existing = [
+                node
+                for node in tree.plan.nodes
+                if node.tool_name == tool_name
+            ]
+            failed = next(
+                (node for node in existing if node.status == TaskStatus.FAILED),
+                None,
+            )
+            if failed is not None:
+                tree.replan(failed.plan_id, "verification failed; retry missing tool")
+                continue
+            if any(node.status == TaskStatus.PENDING for node in existing):
+                continue
+            dependencies = []
+            if profile_node is not None and tool_name != "customer.get_profile":
+                dependencies.append(profile_node.plan_id)
+            children.append(
+                PlanNode(
+                    plan_id=f"PLN-{uuid.uuid4().hex[:10].upper()}",
+                    parent_plan_id=tree.plan.plan_id,
+                    intent=intent.intent.value,
+                    description=f"replan: {tool_name}",
+                    status=TaskStatus.PENDING,
+                    dependencies=dependencies,
+                    tool_name=tool_name,
+                    arguments=dict(arguments),
+                    node_kind="task",
+                )
+            )
+        if children:
+            tree.branch(tree.plan.plan_id, children)
