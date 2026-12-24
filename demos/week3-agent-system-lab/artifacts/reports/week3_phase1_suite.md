@@ -1,20 +1,20 @@
-# Week 3 Phase 4 CRM Demo
+# Week 3 Phase 6 CRM / RAG / SEO Demo
 
-- Policy: `week3-phase4-reliability-v1`
+- Policy: `week3-phase6-ragseo-v1`
 - Intent: `rule-based`
 - Planner: `rule-task-planner`
 - Context: `rule-context-v1`
 - Verifier: `rule-self-verifier`
 - Recovery: `rule-failure-recovery`
 - Persistence: `sqlite-stand-in`
-- Tools: customer.get_profile, order.list, opportunity.list
+- Tools: customer.get_profile, order.list, opportunity.list, rag.search, seo.analyze_page, seo.keyword_research
 - 本报告只记录本次运行事实，不含新的评测百分比。
 
 ## CUST001-COMPREHENSIVE｜CUST-001 综合分析
 
 - query: 请综合分析客户 CUST-001 的档案、订单和商机
 - intent: `CUSTOMER_COMPREHENSIVE`
-- trace_id: `TRACE-F2CE7071`
+- trace_id: `TRACE-6F47313E`
 - termination: `completed`
 - verification: passed=`True` coverage=`1.0` skipped=`False`
 - conclusion: Example Company 当前状态 active。 查到 2 笔订单。 查到 1 条商机。
@@ -32,7 +32,7 @@
 
 - query: 请综合分析客户 CUST-003 的档案、订单和商机
 - intent: `CUSTOMER_COMPREHENSIVE`
-- trace_id: `TRACE-2CF93353`
+- trace_id: `TRACE-E35F080D`
 - termination: `completed`
 - verification: passed=`True` coverage=`1.0` skipped=`False`
 - conclusion: Silent Peak Ltd 当前状态 inactive。 客户为 inactive，按规则在读档后停止扩展查询。
@@ -47,7 +47,7 @@
 
 - query: 查询客户 CUST-001 的订单 2026-12-01 到 2026-09-01
 - intent: `CUSTOMER_PURCHASE`
-- trace_id: `TRACE-4E7CB6F2`
+- trace_id: `TRACE-AB438F18`
 - termination: `tool_failed`
 - error: `INVALID_ARGUMENT` Value error, start_date must not be later than end_date
 - verification: passed=`True` coverage=`1.0` skipped=`False`
@@ -57,11 +57,28 @@
 - uncertainties:
   - 工具调用失败，结论不可用。
 
-## RAG-NOT-IMPLEMENTED｜RAG_SEARCH 本阶段未实现
+## RAG-SEARCH｜本地文档检索
 
-- query: 请做一次 RAG 文档搜索
+- query: 请检索文档：退货政策
 - intent: `RAG_SEARCH`
-- trace_id: `TRACE-580B1017`
-- termination: `not_implemented`
-- error: `NOT_IMPLEMENTED` RAG_SEARCH is reserved for a later phase
-- verification: passed=`True` coverage=`0.0` skipped=`True`
+- trace_id: `TRACE-276211FE`
+- termination: `completed`
+- verification: passed=`True` coverage=`1.0` skipped=`False`
+- conclusion: 检索命中 1 篇文档。
+- evidence:
+  - rag.search ['DOC-001']: 检索「退货政策」命中 1 篇文档：退货政策。
+- uncertainties:
+  - 检索为本地关键词重叠 stand-in，不是向量库，也不是真实搜索引擎。
+
+## SEO-PAGE｜本地页面分析
+
+- query: 请分析网站内容 PAGE-001
+- intent: `SEO_ANALYSIS`
+- trace_id: `TRACE-40497237`
+- termination: `completed`
+- verification: passed=`True` coverage=`1.0` skipped=`False`
+- conclusion: 已读取页面 PAGE-001。
+- evidence:
+  - seo.analyze_page ['PAGE-001']: 页面 PAGE-001 标题为 退货政策，字数 28。
+- uncertainties:
+  - 本地 mock 页面与关键词表没有真实排名、流量、外链或搜索量，不得编造。
