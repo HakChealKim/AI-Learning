@@ -46,15 +46,35 @@ def _known_ids(result: ToolResult | None, tool: str) -> set[str]:
             for item in data.get("items") or []
             if isinstance(item, dict) and item.get("opportunity_id")
         }
+    if tool == "rag.search":
+        return {
+            str(item.get("doc_id"))
+            for item in data.get("items") or []
+            if isinstance(item, dict) and item.get("doc_id")
+        }
+    if tool == "seo.analyze_page":
+        page_id = data.get("page_id")
+        return {str(page_id)} if page_id else set()
+    if tool == "seo.keyword_research":
+        return {
+            str(item.get("keyword_id"))
+            for item in data.get("items") or []
+            if isinstance(item, dict) and item.get("keyword_id")
+        }
     return set()
 
 
 def _claim_needs_record_ids(item: EvidenceItem, result: ToolResult | None) -> bool:
-    if item.source_tool == "customer.get_profile":
+    if item.source_tool in {"customer.get_profile", "seo.analyze_page"}:
         return True
     if result is None or not result.success:
         return True
-    if item.source_tool in {"order.list", "opportunity.list"}:
+    if item.source_tool in {
+        "order.list",
+        "opportunity.list",
+        "rag.search",
+        "seo.keyword_research",
+    }:
         return result.record_count > 0
     return True
 
@@ -87,6 +107,18 @@ def _observation_supports_claim(
             items = result.data.get("items") or []
         if items:
             return False, "empty_claim_but_opps_present"
+    if not item.record_ids and item.source_tool == "rag.search":
+        items = []
+        if isinstance(result.data, dict):
+            items = result.data.get("items") or []
+        if items:
+            return False, "empty_claim_but_docs_present"
+    if not item.record_ids and item.source_tool == "seo.keyword_research":
+        items = []
+        if isinstance(result.data, dict):
+            items = result.data.get("items") or []
+        if items:
+            return False, "empty_claim_but_keywords_present"
     if item.source_tool == "order.list" and isinstance(result.data, dict):
         count = int(result.data.get("total", result.record_count))
         if "没有订单" in item.claim or "0 笔" in item.claim:

@@ -36,6 +36,11 @@ class RuleTaskPlanner:
             if tool_name != "customer.get_profile" and "customer.get_profile" in tool_ids:
                 dependencies.append(tool_ids["customer.get_profile"])
             if (
+                tool_name == "seo.keyword_research"
+                and "seo.analyze_page" in tool_ids
+            ):
+                dependencies.append(tool_ids["seo.analyze_page"])
+            if (
                 tool_name in {"order.list", "opportunity.list"}
                 and intent.intent
                 in {

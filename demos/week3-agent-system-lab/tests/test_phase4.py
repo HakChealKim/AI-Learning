@@ -363,17 +363,17 @@ def test_rag_skips_crm_verification(memory_runtime: AgentRuntime) -> None:
         UserTurnRequest(
             user_id="u1",
             tenant_id="t1",
-            query="请做一次 RAG 文档搜索",
+            query="请检索文档：退货政策",
         )
     )
-    assert response.error is not None
-    assert response.error.code == ToolErrorCode.NOT_IMPLEMENTED
+    assert response.error is None
     assert response.verification is not None
-    assert response.verification.skipped is True
+    assert response.verification.skipped is False
+    assert response.verification.passed is True
     events = getattr(response, "_trace_events")
     verify = [event for event in events if event["event_type"] == "VERIFY"]
     assert verify
-    assert verify[0]["status"] == "skipped"
+    assert verify[0]["status"] == "success"
 
 
 class _AlwaysFailVerifier(RuleSelfVerifier):

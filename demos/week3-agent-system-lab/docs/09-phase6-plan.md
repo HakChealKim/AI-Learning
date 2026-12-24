@@ -2,7 +2,7 @@
 
 > 规格：Phase 6 = RAG SEO。  
 > 本文只排 Phase 6。  
-> **当前仍停在确认前：本文不是开工许可。** 未确认第 7 节决策前不写应用代码。
+> **P6-D1–D10 已按建议确认。** 下文记录确认后的实现范围；完成定义以第 8 节勾选为准。
 
 对照：
 
@@ -274,11 +274,11 @@ Phase 6 合并后不少于 10 条。不得为迁就 RAG 删除 CRM 证据断言�
 
 同时满足才算 Phase 6 完成：
 
-- [ ] 用户已确认第 7 节决策
-- [ ] `RAG_SEARCH` / `SEO_ANALYSIS` 不再返回 `NOT_IMPLEMENTED`
-- [ ] 新工具只读、无外网；结论含 `source_tool` + `record_ids`
-- [ ] 空检索与 `NOT_FOUND` 可区分
-- [ ] CRM 32 题金标与 demo02 / day4–day6 源码未被修改
-- [ ] pytest 含 ≥ 10 条 Phase 6 测试，且 Phase 1–5 测试仍通过
-- [ ] README 写明已实现 mock RAG SEO，未接真实网站或真实排名
-- [ ] 没有任何预填或抄来的 SEO / 检索百分比
+- [x] 用户已确认第 7 节决策
+- [x] `RAG_SEARCH` / `SEO_ANALYSIS` 不再返回 `NOT_IMPLEMENTED`
+- [x] 新工具只读、无外网；结论含 `source_tool` + `record_ids`
+- [x] 空检索与 `NOT_FOUND` 可区分
+- [x] CRM 32 题金标与 demo02 / day4–day6 源码未被修改
+- [x] pytest 含 ≥ 10 条 Phase 6 测试，且 Phase 1–5 测试仍通过
+- [x] README 写明已实现 mock RAG SEO，未接真实网站或真实排名
+- [x] 没有任何预填或抄来的 SEO / 检索百分比

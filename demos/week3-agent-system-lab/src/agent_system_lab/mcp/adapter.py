@@ -1,4 +1,4 @@
-"""Read-only adapter over demo02 mock MCP tools. Does not copy gold datasets."""
+"""Read-only adapters over mock CRM, RAG, and SEO tools. Does not copy gold datasets."""
 
 from __future__ import annotations
 
@@ -11,6 +11,8 @@ from crm_eval.tools import invoke_tool
 from crm_eval.tools.runtime import FaultInjector, ToolRuntime
 
 from agent_system_lab.models import ToolErrorCode, ToolErrorPayload, ToolResult, utc_now_iso
+from agent_system_lab.rag.tools import search_documents
+from agent_system_lab.seo.tools import analyze_page, keyword_research
 
 ERROR_MAP = {
     ErrorType.VALIDATION_ERROR: ToolErrorCode.INVALID_ARGUMENT,
@@ -20,6 +22,10 @@ ERROR_MAP = {
     ErrorType.NOT_FOUND: ToolErrorCode.NOT_FOUND,
     ErrorType.UNKNOWN: ToolErrorCode.TOOL_UNAVAILABLE,
 }
+
+CRM_TOOLS = {"customer.get_profile", "order.list", "opportunity.list"}
+RAG_TOOLS = {"rag.search"}
+SEO_TOOLS = {"seo.analyze_page", "seo.keyword_research"}
 
 
 def _record_count(tool_name: str, data: Any) -> int:
@@ -100,3 +106,55 @@ class MockCrmAdapter:
                 ),
                 attempts=attempts,
             )
+
+
+class CompositeAdapter:
+    """Route CRM tools to demo02 mock MCP; RAG/SEO tools stay local and offline."""
+
+    def __init__(self, *, fault_pack: str | None = None) -> None:
+        self.crm = MockCrmAdapter(fault_pack=fault_pack)
+        self.last_runtime_events: list[Any] = []
+
+    def invoke(
+        self,
+        *,
+        tool_name: str,
+        arguments: dict[str, Any],
+        timeout_ms: int,
+        max_retries: int,
+        retryable_errors: list[ToolErrorCode],
+    ) -> ToolResult:
+        if tool_name in CRM_TOOLS:
+            result = self.crm.invoke(
+                tool_name=tool_name,
+                arguments=arguments,
+                timeout_ms=timeout_ms,
+                max_retries=max_retries,
+                retryable_errors=retryable_errors,
+            )
+            self.last_runtime_events = list(self.crm.last_runtime_events)
+            return result
+        self.last_runtime_events = []
+        if tool_name == "rag.search":
+            return search_documents(
+                str(arguments.get("query_text") or ""),
+                int(arguments.get("top_k") or 3),
+            )
+        if tool_name == "seo.analyze_page":
+            return analyze_page(str(arguments.get("page_id") or ""))
+        if tool_name == "seo.keyword_research":
+            keyword = arguments.get("keyword")
+            keyword_id = arguments.get("keyword_id")
+            return keyword_research(
+                None if keyword is None else str(keyword),
+                None if keyword_id is None else str(keyword_id),
+            )
+        return ToolResult(
+            success=False,
+            tool=tool_name,
+            error=ToolErrorPayload(
+                code=ToolErrorCode.INVALID_ARGUMENT,
+                message=f"Unknown tool {tool_name}",
+                retryable=False,
+            ),
+        )
