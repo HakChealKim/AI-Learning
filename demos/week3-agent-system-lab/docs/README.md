@@ -1,6 +1,6 @@
 # Week 3｜AI Agent System Engineering Lab
 
-架构文档在确认后保留。Phase 1 代码已按确认的 D1–D7 落地；Phase 2 在同一实验目录实现 Task Planner 和 Planning Tree；Phase 3 已按确认的 P3-D1–D7 实现 Observation / Context / Memory；Phase 4 已按确认的 P4-D1–D8 实现 Self Verifier 与 Failure Recovery；Phase 5 已按确认的 P5-D1–D10 实现 32 题评测与 A/B/C/D 对比。见上级 [README.md](../README.md)。
+架构文档在确认后保留。Phase 1 代码已按确认的 D1–D7 落地；Phase 2 在同一实验目录实现 Task Planner 和 Planning Tree；Phase 3 已按确认的 P3-D1–D7 实现 Observation / Context / Memory；Phase 4 已按确认的 P4-D1–D8 实现 Self Verifier 与 Failure Recovery；Phase 5 已按确认的 P5-D1–D10 实现 32 题评测与 A/B/C/D 对比。Phase 6 实施计划已写出，确认前不编码。见上级 [README.md](../README.md)。
 
 | 文件 | 内容 |
 |------|------|
@@ -12,5 +12,6 @@
 | [06-phase3-plan.md](06-phase3-plan.md) | 第三阶段实施计划 |
 | [07-phase4-plan.md](07-phase4-plan.md) | 第四阶段实施计划 |
 | [08-phase5-plan.md](08-phase5-plan.md) | 第五阶段实施计划 |
+| [09-phase6-plan.md](09-phase6-plan.md) | 第六阶段实施计划（待确认） |
 
-已确认决策：SQLite stand-in、规则 Intent、CLI 先行、目录 `demos/week3-agent-system-lab`、只复用三工具、只读依赖 demo02、Phase 1 不接 Day5 verifier 闸。Phase 3 已确认 P3-D1–D7：继续 SQLite、确定性 token 估算、Recent 6 / Long-term 5、按租户+用户共享结构化记忆、报告仍走原始 ToolResult、Trace 存压缩 Observation、无工具路径也组装 Context。Phase 4 已确认 P4-D1–D8：继续 SQLite 并建 `verification_reports`、Week 3 内重写 Day5 规则、同一回合最多 replan 1 次、冲突用 Week 3 检测与夹具、timeout 重试留在 Executor、参数/权限错误终止、空结果只披露、`RATE_LIMIT` 终止且不新增故障包。Phase 5 已确认 P5-D1–D10：继续 SQLite 并建 `eval_runs` / `eval_task_scores`、只读复用 32 题、适配器转自然语言并抽取 closed/all、A 组复用 demo02 ReactivePolicy、B/C/D 用开关、金标对不上记失败、Recovery Rate 为 suite 指标、Cost 不是模型账单、全部标明 rule/stand-in、全量评测走 CLI。
+已确认决策：SQLite stand-in、规则 Intent、CLI 先行、目录 `demos/week3-agent-system-lab`、只复用三工具、只读依赖 demo02、Phase 1 不接 Day5 verifier 闸。Phase 3 已确认 P3-D1–D7：继续 SQLite、确定性 token 估算、Recent 6 / Long-term 5、按租户+用户共享结构化记忆、报告仍走原始 ToolResult、Trace 存压缩 Observation、无工具路径也组装 Context。Phase 4 已确认 P4-D1–D8：继续 SQLite 并建 `verification_reports`、Week 3 内重写 Day5 规则、同一回合最多 replan 1 次、冲突用 Week 3 检测与夹具、timeout 重试留在 Executor、参数/权限错误终止、空结果只披露、`RATE_LIMIT` 终止且不新增故障包。Phase 5 已确认 P5-D1–D10：继续 SQLite 并建 `eval_runs` / `eval_task_scores`、只读复用 32 题、适配器转自然语言并抽取 closed/all、A 组复用 demo02 ReactivePolicy、B/C/D 用开关、金标对不上记失败、Recovery Rate 为 suite 指标、Cost 不是模型账单、全部标明 rule/stand-in、全量评测走 CLI。Phase 6 待确认项见 `09-phase6-plan.md` 第 7 节。
