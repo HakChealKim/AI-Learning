@@ -1,0 +1,371 @@
+{
+  "trace": {
+    "query_plan": {
+      "original_query": "请综合分析客户 CUST-001 的档案、订单、联系人和商机",
+      "intent": "CUSTOMER_COMPREHENSIVE",
+      "entities": {
+        "customer_id": "CUST-001",
+        "query_text": "请综合分析客户  的档案、订单、联系人和商机"
+      },
+      "capabilities": [
+        "customer_comprehensive",
+        "customer_detail",
+        "order_stats",
+        "opportunity_query",
+        "contact_query",
+        "sales_followup",
+        "order_query"
+      ],
+      "rewritten_query": "请综合分析客户 CUST-001 的档案、订单、联系人和商机 客户综合分析 analysis.customer 客户详情 订单统计 商机 联系人 跟进 客户 customer 顾客 联系人 contact 订单 order 商机 opportunity 客户综合分析 analysis.customer CUST-001 customer_comprehensive customer_detail order_stats opportunity_query contact_query sales_followup order_query",
+      "queries": [
+        {
+          "kind": "original",
+          "text": "请综合分析客户 CUST-001 的档案、订单、联系人和商机"
+        },
+        {
+          "kind": "rewritten",
+          "text": "请综合分析客户 CUST-001 的档案、订单、联系人和商机 客户综合分析 analysis.customer 客户详情 订单统计 商机 联系人 跟进 客户 customer 顾客 联系人 contact 订单 order 商机 opportunity 客户综合分析 analysis.customer CUST-001 customer_comprehensive customer_detail order_stats opportunity_query contact_query sales_followup order_query"
+        },
+        {
+          "kind": "capability",
+          "text": "customer_comprehensive customer_detail order_stats opportunity_query contact_query sales_followup order_query"
+        },
+        {
+          "kind": "entity",
+          "text": "CUST-001 客户综合分析 analysis.customer 客户详情 订单统计 商机 联系人 跟进"
+        }
+      ],
+      "inherited_from_context": false,
+      "generator": "rule-based-v1"
+    },
+    "embedding_provider": "hashing-standin-v1",
+    "embedding_is_standin": true,
+    "reranker": "rule-score-v1",
+    "bm25": [
+      {
+        "tool_name": "analysis.customer",
+        "score": 66.672559,
+        "rank": 1,
+        "source": "bm25",
+        "extras": {}
+      },
+      {
+        "tool_name": "contact.list",
+        "score": 23.247052,
+        "rank": 2,
+        "source": "bm25",
+        "extras": {}
+      },
+      {
+        "tool_name": "order.stats",
+        "score": 21.812958,
+        "rank": 3,
+        "source": "bm25",
+        "extras": {}
+      },
+      {
+        "tool_name": "contact.get",
+        "score": 20.531749,
+        "rank": 4,
+        "source": "bm25",
+        "extras": {}
+      },
+      {
+        "tool_name": "opportunity.list",
+        "score": 19.992544,
+        "rank": 5,
+        "source": "bm25",
+        "extras": {}
+      }
+    ],
+    "embedding": [
+      {
+        "tool_name": "analysis.customer",
+        "score": 0.582223,
+        "rank": 1,
+        "source": "embedding:hashing-standin-v1",
+        "extras": {
+          "embedding_provider": "hashing-standin-v1",
+          "embedding_is_standin": true
+        }
+      },
+      {
+        "tool_name": "order.list",
+        "score": 0.352553,
+        "rank": 2,
+        "source": "embedding:hashing-standin-v1",
+        "extras": {
+          "embedding_provider": "hashing-standin-v1",
+          "embedding_is_standin": true
+        }
+      },
+      {
+        "tool_name": "contact.list",
+        "score": 0.290254,
+        "rank": 3,
+        "source": "embedding:hashing-standin-v1",
+        "extras": {
+          "embedding_provider": "hashing-standin-v1",
+          "embedding_is_standin": true
+        }
+      },
+      {
+        "tool_name": "opportunity.list",
+        "score": 0.268806,
+        "rank": 4,
+        "source": "embedding:hashing-standin-v1",
+        "extras": {
+          "embedding_provider": "hashing-standin-v1",
+          "embedding_is_standin": true
+        }
+      },
+      {
+        "tool_name": "analysis.risk",
+        "score": 0.255131,
+        "rank": 5,
+        "source": "embedding:hashing-standin-v1",
+        "extras": {
+          "embedding_provider": "hashing-standin-v1",
+          "embedding_is_standin": true
+        }
+      }
+    ],
+    "rrf": [
+      {
+        "tool_name": "analysis.customer",
+        "score": 0.032787,
+        "rank": 1,
+        "source": "rrf",
+        "extras": {
+          "component_ranks": {
+            "bm25": 1,
+            "embedding": 1
+          }
+        }
+      },
+      {
+        "tool_name": "contact.list",
+        "score": 0.032002,
+        "rank": 2,
+        "source": "rrf",
+        "extras": {
+          "component_ranks": {
+            "bm25": 2,
+            "embedding": 3
+          }
+        }
+      },
+      {
+        "tool_name": "order.list",
+        "score": 0.031054,
+        "rank": 3,
+        "source": "rrf",
+        "extras": {
+          "component_ranks": {
+            "bm25": 7,
+            "embedding": 2
+          }
+        }
+      },
+      {
+        "tool_name": "opportunity.list",
+        "score": 0.03101,
+        "rank": 4,
+        "source": "rrf",
+        "extras": {
+          "component_ranks": {
+            "bm25": 5,
+            "embedding": 4
+          }
+        }
+      },
+      {
+        "tool_name": "order.stats",
+        "score": 0.030366,
+        "rank": 5,
+        "source": "rrf",
+        "extras": {
+          "component_ranks": {
+            "bm25": 3,
+            "embedding": 9
+          }
+        }
+      }
+    ],
+    "candidates_before_protection": [
+      "analysis.customer",
+      "contact.list",
+      "order.list",
+      "opportunity.list",
+      "order.stats"
+    ],
+    "injections": [
+      {
+        "tool_name": "customer.get_detail",
+        "reason": "mandatory injection for intent CUSTOMER_COMPREHENSIVE",
+        "kind": "mandatory"
+      },
+      {
+        "tool_name": "followup.list",
+        "reason": "capability mapping: sales_followup -> followup.list",
+        "kind": "capability"
+      }
+    ],
+    "permission_drops": [],
+    "candidates_after_protection": [
+      "analysis.customer",
+      "contact.list",
+      "order.list",
+      "opportunity.list",
+      "order.stats",
+      "customer.get_detail",
+      "followup.list"
+    ],
+    "rerank": [
+      {
+        "tool_name": "analysis.customer",
+        "score": 6.203279,
+        "rank": 1,
+        "source": "rule-score-v1",
+        "extras": {
+          "reasons": [
+            "intent_match",
+            "capability_overlap",
+            "alias_hit",
+            "params_ready"
+          ],
+          "missing_params": []
+        }
+      },
+      {
+        "tool_name": "contact.list",
+        "score": 6.2032,
+        "rank": 2,
+        "source": "rule-score-v1",
+        "extras": {
+          "reasons": [
+            "intent_match",
+            "capability_overlap",
+            "alias_hit",
+            "params_ready"
+          ],
+          "missing_params": []
+        }
+      },
+      {
+        "tool_name": "opportunity.list",
+        "score": 6.203101,
+        "rank": 3,
+        "source": "rule-score-v1",
+        "extras": {
+          "reasons": [
+            "intent_match",
+            "capability_overlap",
+            "alias_hit",
+            "params_ready"
+          ],
+          "missing_params": []
+        }
+      },
+      {
+        "tool_name": "order.stats",
+        "score": 6.203037,
+        "rank": 4,
+        "source": "rule-score-v1",
+        "extras": {
+          "reasons": [
+            "intent_match",
+            "capability_overlap",
+            "alias_hit",
+            "params_ready"
+          ],
+          "missing_params": []
+        }
+      },
+      {
+        "tool_name": "customer.get_detail",
+        "score": 6.2,
+        "rank": 5,
+        "source": "rule-score-v1",
+        "extras": {
+          "reasons": [
+            "intent_match",
+            "capability_overlap",
+            "alias_hit",
+            "params_ready"
+          ],
+          "missing_params": []
+        }
+      },
+      {
+        "tool_name": "order.list",
+        "score": 5.203105,
+        "rank": 6,
+        "source": "rule-score-v1",
+        "extras": {
+          "reasons": [
+            "intent_match",
+            "capability_overlap",
+            "params_ready"
+          ],
+          "missing_params": []
+        }
+      },
+      {
+        "tool_name": "followup.list",
+        "score": 5.2,
+        "rank": 7,
+        "source": "rule-score-v1",
+        "extras": {
+          "reasons": [
+            "intent_match",
+            "capability_overlap",
+            "params_ready"
+          ],
+          "missing_params": []
+        }
+      }
+    ],
+    "selected": [
+      "customer.get_detail",
+      "contact.list",
+      "order.stats",
+      "followup.list",
+      "opportunity.list",
+      "analysis.customer"
+    ],
+    "combination": [
+      "customer.get_detail",
+      "contact.list",
+      "order.stats",
+      "followup.list",
+      "opportunity.list",
+      "analysis.customer"
+    ],
+    "required_param_gaps": {},
+    "variant": "D",
+    "latency_ms": 2.2144,
+    "estimated_tokens": 338
+  },
+  "candidate_tools": [
+    "analysis.customer",
+    "contact.list",
+    "order.list",
+    "opportunity.list",
+    "order.stats",
+    "customer.get_detail",
+    "followup.list"
+  ],
+  "selected_tools": [
+    "customer.get_detail",
+    "contact.list",
+    "order.stats",
+    "followup.list",
+    "opportunity.list",
+    "analysis.customer"
+  ],
+  "candidate_count": 7,
+  "required_coverage_ready": false,
+  "embedding_is_standin": true,
+  "executed": []
+}

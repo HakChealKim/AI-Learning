@@ -1,0 +1,1354 @@
+{
+  "dataset_version": "2026-12-30.crm-retrieval.v1",
+  "ran_at": "2026-12-30T01:48:43.317605+00:00",
+  "note": "A recall failure is a question whose candidate set missed at least one required tool.",
+  "variants": {
+    "A": [
+      {
+        "qid": "Q001",
+        "category": "客户查询",
+        "query": "查一下有哪些客户叫 Example",
+        "required_tools": [
+          "customer.search"
+        ],
+        "candidate_tools": [
+          "contact.list",
+          "analysis.risk",
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.search"
+        ],
+        "intent": "CUSTOMER_QUERY"
+      },
+      {
+        "qid": "Q002",
+        "category": "客户查询",
+        "query": "帮我检索客户 Northwind",
+        "required_tools": [
+          "customer.search"
+        ],
+        "candidate_tools": [
+          "order.stats",
+          "contact.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.search"
+        ],
+        "intent": "CUSTOMER_QUERY"
+      },
+      {
+        "qid": "Q006",
+        "category": "客户查询",
+        "query": "请做一次客户查询：Northwind Trading",
+        "required_tools": [
+          "customer.search"
+        ],
+        "candidate_tools": [
+          "analysis.risk",
+          "contact.list",
+          "order.list"
+        ],
+        "missing_required": [
+          "customer.search"
+        ],
+        "intent": "CUSTOMER_QUERY"
+      },
+      {
+        "qid": "Q007",
+        "category": "客户查询",
+        "query": "找客户 CUST 相关的公司，关键词 Example",
+        "required_tools": [
+          "customer.search"
+        ],
+        "candidate_tools": [
+          "opportunity.list",
+          "order.list",
+          "order.get",
+          "followup.list"
+        ],
+        "missing_required": [
+          "customer.search"
+        ],
+        "intent": "CUSTOMER_QUERY"
+      },
+      {
+        "qid": "Q011",
+        "category": "客户详情",
+        "query": "请给出 CUST-001 的客户详情",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.risk",
+          "contact.list",
+          "order.list",
+          "analysis.customer",
+          "customer.search"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q012",
+        "category": "客户详情",
+        "query": "查看 CUST-002 的客户档案",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.list",
+          "opportunity.analyze",
+          "contact.get",
+          "followup.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q013",
+        "category": "客户详情",
+        "query": "CUST-003 的详细资料是什么",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.get",
+          "customer.get_profile",
+          "followup.list",
+          "order.get"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q014",
+        "category": "客户详情",
+        "query": "打开 Example Company 的客户资料",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.list",
+          "customer.search",
+          "followup.list",
+          "order.list",
+          "customer.get_profile"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q016",
+        "category": "客户详情",
+        "query": "CUST-001 detail profile",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "analysis.risk",
+          "contact.get",
+          "contact.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q017",
+        "category": "客户详情",
+        "query": "我想看 Silent Peak 的档案",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "order.list",
+          "analysis.customer",
+          "customer.get_profile",
+          "contact.get",
+          "order.get"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q018",
+        "category": "客户详情",
+        "query": "客户详情：CUST-002",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "order.list",
+          "analysis.risk",
+          "contact.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q024",
+        "category": "联系人查询",
+        "query": "CUST-001 contacts",
+        "required_tools": [
+          "contact.list"
+        ],
+        "candidate_tools": [
+          "contact.get",
+          "analysis.customer",
+          "analysis.risk"
+        ],
+        "missing_required": [
+          "contact.list"
+        ],
+        "intent": "CONTACT_QUERY"
+      },
+      {
+        "qid": "Q032",
+        "category": "订单查询",
+        "query": "CUST-002 的采购记录",
+        "required_tools": [
+          "order.list"
+        ],
+        "candidate_tools": [
+          "opportunity.analyze",
+          "contact.get",
+          "customer.search",
+          "followup.list"
+        ],
+        "missing_required": [
+          "order.list"
+        ],
+        "intent": "ORDER_QUERY"
+      },
+      {
+        "qid": "Q038",
+        "category": "订单查询",
+        "query": "CUST-002 订单列表",
+        "required_tools": [
+          "order.list"
+        ],
+        "candidate_tools": [
+          "order.get",
+          "order.stats",
+          "analysis.customer",
+          "customer.get_detail",
+          "contact.get"
+        ],
+        "missing_required": [
+          "order.list"
+        ],
+        "intent": "ORDER_QUERY"
+      },
+      {
+        "qid": "Q042",
+        "category": "订单统计",
+        "query": "CUST-002 采购总额是多少",
+        "required_tools": [
+          "order.stats"
+        ],
+        "candidate_tools": [
+          "analysis.risk",
+          "contact.get",
+          "customer.get_detail"
+        ],
+        "missing_required": [
+          "order.stats"
+        ],
+        "intent": "ORDER_STATS"
+      },
+      {
+        "qid": "Q045",
+        "category": "订单统计",
+        "query": "CUST-001 金额汇总",
+        "required_tools": [
+          "order.stats"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "analysis.risk",
+          "contact.get",
+          "contact.list"
+        ],
+        "missing_required": [
+          "order.stats"
+        ],
+        "intent": "ORDER_STATS"
+      },
+      {
+        "qid": "Q059",
+        "category": "销售跟进",
+        "query": "CUST-001 跟进了哪些事项",
+        "required_tools": [
+          "followup.list"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "order.stats",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "followup.list"
+        ],
+        "intent": "SALES_FOLLOWUP"
+      },
+      {
+        "qid": "Q061",
+        "category": "商机分析",
+        "query": "分析 CUST-001 的商机",
+        "required_tools": [
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "candidate_tools": [
+          "opportunity.analyze",
+          "analysis.customer",
+          "analysis.risk",
+          "contact.get",
+          "order.stats"
+        ],
+        "missing_required": [
+          "opportunity.list"
+        ],
+        "intent": "OPPORTUNITY_ANALYSIS"
+      },
+      {
+        "qid": "Q064",
+        "category": "商机分析",
+        "query": "Example pipeline",
+        "required_tools": [
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "analysis.risk",
+          "contact.get"
+        ],
+        "missing_required": [
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "intent": "OPPORTUNITY_ANALYSIS"
+      },
+      {
+        "qid": "Q065",
+        "category": "商机分析",
+        "query": "列出 CUST-001 的开放商机",
+        "required_tools": [
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "candidate_tools": [
+          "opportunity.list",
+          "analysis.risk",
+          "analysis.customer",
+          "order.list"
+        ],
+        "missing_required": [
+          "opportunity.analyze"
+        ],
+        "intent": "OPPORTUNITY_ANALYSIS"
+      },
+      {
+        "qid": "Q067",
+        "category": "商机分析",
+        "query": "看看 Northwind 的管道金额",
+        "required_tools": [
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "candidate_tools": [
+          "opportunity.analyze",
+          "order.stats",
+          "order.get",
+          "followup.list"
+        ],
+        "missing_required": [
+          "opportunity.list"
+        ],
+        "intent": "OPPORTUNITY_ANALYSIS"
+      },
+      {
+        "qid": "Q071",
+        "category": "客户综合分析",
+        "query": "请综合分析客户 CUST-001",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.list",
+          "analysis.customer",
+          "order.stats",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q072",
+        "category": "客户综合分析",
+        "query": "对 CUST-002 做一次全面摸底",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "opportunity.list",
+          "contact.get",
+          "contact.list",
+          "analysis.customer"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q073",
+        "category": "客户综合分析",
+        "query": "CUST-003 客户 360 分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "opportunity.analyze",
+          "analysis.customer",
+          "contact.list",
+          "order.stats"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q074",
+        "category": "客户综合分析",
+        "query": "Example Company comprehensive summary",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.list",
+          "contact.get",
+          "order.list",
+          "customer.search"
+        ],
+        "missing_required": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q076",
+        "category": "客户综合分析",
+        "query": "CUST-001 客户综合分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.list",
+          "analysis.customer",
+          "followup.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q077",
+        "category": "客户综合分析",
+        "query": "全面看看 Silent Peak 的情况",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.get",
+          "customer.get_detail",
+          "followup.list",
+          "order.get"
+        ],
+        "missing_required": [
+          "analysis.customer"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q078",
+        "category": "客户综合分析",
+        "query": "请给出 CUST-002 的综合客户分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "opportunity.analyze",
+          "contact.list",
+          "customer.get_detail",
+          "followup.list"
+        ],
+        "missing_required": [
+          "analysis.customer"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q079",
+        "category": "客户综合分析",
+        "query": "CUST-001 风险与综合情况",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.get",
+          "followup.list",
+          "order.stats",
+          "order.get"
+        ],
+        "missing_required": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q080",
+        "category": "客户综合分析",
+        "query": "comprehensive analysis CUST-003",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.list",
+          "analysis.customer",
+          "contact.get",
+          "order.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q081",
+        "category": "多工具组合任务",
+        "query": "查看 CUST-001 的详情以及订单",
+        "required_tools": [
+          "customer.get_detail",
+          "order.list"
+        ],
+        "candidate_tools": [
+          "order.get",
+          "order.stats",
+          "analysis.risk",
+          "customer.get_detail"
+        ],
+        "missing_required": [
+          "order.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q082",
+        "category": "多工具组合任务",
+        "query": "CUST-002 的联系人和商机",
+        "required_tools": [
+          "contact.list",
+          "opportunity.list"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.list",
+          "contact.get",
+          "opportunity.analyze",
+          "analysis.risk"
+        ],
+        "missing_required": [
+          "opportunity.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q083",
+        "category": "多工具组合任务",
+        "query": "同时给出 CUST-001 订单统计和跟进记录",
+        "required_tools": [
+          "order.stats",
+          "followup.list"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "order.stats",
+          "analysis.risk",
+          "order.get"
+        ],
+        "missing_required": [
+          "followup.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q084",
+        "category": "多工具组合任务",
+        "query": "CUST-003 档案和联系人",
+        "required_tools": [
+          "customer.get_detail",
+          "contact.list"
+        ],
+        "candidate_tools": [
+          "order.list",
+          "contact.list",
+          "contact.get",
+          "analysis.customer",
+          "customer.get_profile"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q085",
+        "category": "多工具组合任务",
+        "query": "Northwind 订单以及商机分析",
+        "required_tools": [
+          "order.list",
+          "opportunity.analyze"
+        ],
+        "candidate_tools": [
+          "analysis.risk",
+          "order.get",
+          "analysis.customer",
+          "order.stats",
+          "order.list"
+        ],
+        "missing_required": [
+          "opportunity.analyze"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q086",
+        "category": "多工具组合任务",
+        "query": "CUST-001 跟进记录和商机列表",
+        "required_tools": [
+          "followup.list",
+          "opportunity.list"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "analysis.risk",
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "followup.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q088",
+        "category": "多工具组合任务",
+        "query": "Example 的联系人、订单和商机",
+        "required_tools": [
+          "contact.list",
+          "order.list",
+          "opportunity.list"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.list",
+          "order.get",
+          "order.list",
+          "analysis.risk"
+        ],
+        "missing_required": [
+          "opportunity.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q090",
+        "category": "多工具组合任务",
+        "query": "列出 CUST-001 订单并且分析商机漏斗",
+        "required_tools": [
+          "order.list",
+          "opportunity.analyze"
+        ],
+        "candidate_tools": [
+          "opportunity.analyze",
+          "analysis.risk",
+          "analysis.customer",
+          "opportunity.list",
+          "order.stats"
+        ],
+        "missing_required": [
+          "order.list"
+        ],
+        "intent": "MULTI_TOOL"
+      }
+    ],
+    "B": [
+      {
+        "qid": "Q012",
+        "category": "客户详情",
+        "query": "查看 CUST-002 的客户档案",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "contact.list",
+          "order.get",
+          "followup.list",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q013",
+        "category": "客户详情",
+        "query": "CUST-003 的详细资料是什么",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "order.get",
+          "contact.get",
+          "followup.list",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q017",
+        "category": "客户详情",
+        "query": "我想看 Silent Peak 的档案",
+        "required_tools": [
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "order.get",
+          "analysis.customer",
+          "order.list",
+          "opportunity.analyze",
+          "contact.get"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_DETAIL"
+      },
+      {
+        "qid": "Q071",
+        "category": "客户综合分析",
+        "query": "请综合分析客户 CUST-001",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "opportunity.list",
+          "contact.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q072",
+        "category": "客户综合分析",
+        "query": "对 CUST-002 做一次全面摸底",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "opportunity.list",
+          "contact.get",
+          "order.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q073",
+        "category": "客户综合分析",
+        "query": "CUST-003 客户 360 分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "opportunity.analyze",
+          "contact.list",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q074",
+        "category": "客户综合分析",
+        "query": "Example Company comprehensive summary",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.list",
+          "contact.get",
+          "order.list",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q075",
+        "category": "客户综合分析",
+        "query": "汇总分析 Northwind 的档案订单和商机",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "order.list",
+          "opportunity.analyze",
+          "order.stats",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q076",
+        "category": "客户综合分析",
+        "query": "CUST-001 客户综合分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "opportunity.list",
+          "contact.list",
+          "order.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q077",
+        "category": "客户综合分析",
+        "query": "全面看看 Silent Peak 的情况",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.get",
+          "opportunity.analyze",
+          "order.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q078",
+        "category": "客户综合分析",
+        "query": "请给出 CUST-002 的综合客户分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "opportunity.analyze",
+          "contact.list",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q079",
+        "category": "客户综合分析",
+        "query": "CUST-001 风险与综合情况",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "analysis.risk",
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q080",
+        "category": "客户综合分析",
+        "query": "comprehensive analysis CUST-003",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.list",
+          "contact.get",
+          "order.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q081",
+        "category": "多工具组合任务",
+        "query": "查看 CUST-001 的详情以及订单",
+        "required_tools": [
+          "customer.get_detail",
+          "order.list"
+        ],
+        "candidate_tools": [
+          "order.get",
+          "analysis.risk",
+          "order.stats",
+          "order.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q082",
+        "category": "多工具组合任务",
+        "query": "CUST-002 的联系人和商机",
+        "required_tools": [
+          "contact.list",
+          "opportunity.list"
+        ],
+        "candidate_tools": [
+          "contact.get",
+          "analysis.customer",
+          "contact.list",
+          "opportunity.analyze",
+          "analysis.risk"
+        ],
+        "missing_required": [
+          "opportunity.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q083",
+        "category": "多工具组合任务",
+        "query": "同时给出 CUST-001 订单统计和跟进记录",
+        "required_tools": [
+          "order.stats",
+          "followup.list"
+        ],
+        "candidate_tools": [
+          "order.stats",
+          "analysis.customer",
+          "order.get",
+          "analysis.risk"
+        ],
+        "missing_required": [
+          "followup.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q084",
+        "category": "多工具组合任务",
+        "query": "CUST-003 档案和联系人",
+        "required_tools": [
+          "customer.get_detail",
+          "contact.list"
+        ],
+        "candidate_tools": [
+          "contact.get",
+          "order.list",
+          "analysis.customer",
+          "customer.get_profile"
+        ],
+        "missing_required": [
+          "customer.get_detail",
+          "contact.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q085",
+        "category": "多工具组合任务",
+        "query": "Northwind 订单以及商机分析",
+        "required_tools": [
+          "order.list",
+          "opportunity.analyze"
+        ],
+        "candidate_tools": [
+          "analysis.risk",
+          "analysis.customer",
+          "order.get",
+          "order.list",
+          "order.stats"
+        ],
+        "missing_required": [
+          "opportunity.analyze"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q088",
+        "category": "多工具组合任务",
+        "query": "Example 的联系人、订单和商机",
+        "required_tools": [
+          "contact.list",
+          "order.list",
+          "opportunity.list"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.get",
+          "analysis.risk",
+          "order.list",
+          "order.get"
+        ],
+        "missing_required": [
+          "contact.list",
+          "opportunity.list"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q090",
+        "category": "多工具组合任务",
+        "query": "列出 CUST-001 订单并且分析商机漏斗",
+        "required_tools": [
+          "order.list",
+          "opportunity.analyze"
+        ],
+        "candidate_tools": [
+          "analysis.risk",
+          "opportunity.analyze",
+          "opportunity.list",
+          "analysis.customer",
+          "order.stats"
+        ],
+        "missing_required": [
+          "order.list"
+        ],
+        "intent": "MULTI_TOOL"
+      }
+    ],
+    "C": [
+      {
+        "qid": "Q071",
+        "category": "客户综合分析",
+        "query": "请综合分析客户 CUST-001",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.list",
+          "opportunity.list",
+          "order.stats",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q072",
+        "category": "客户综合分析",
+        "query": "对 CUST-002 做一次全面摸底",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "opportunity.list",
+          "contact.get",
+          "contact.list",
+          "order.stats"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q073",
+        "category": "客户综合分析",
+        "query": "CUST-003 客户 360 分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "opportunity.analyze",
+          "contact.list",
+          "order.stats",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q074",
+        "category": "客户综合分析",
+        "query": "Example Company comprehensive summary",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.list",
+          "contact.get",
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q075",
+        "category": "客户综合分析",
+        "query": "汇总分析 Northwind 的档案订单和商机",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "order.stats",
+          "opportunity.analyze",
+          "order.list",
+          "opportunity.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q076",
+        "category": "客户综合分析",
+        "query": "CUST-001 客户综合分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.list",
+          "opportunity.list",
+          "opportunity.analyze",
+          "order.stats"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q077",
+        "category": "客户综合分析",
+        "query": "全面看看 Silent Peak 的情况",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.get",
+          "contact.list",
+          "followup.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q078",
+        "category": "客户综合分析",
+        "query": "请给出 CUST-002 的综合客户分析",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "opportunity.analyze",
+          "contact.list",
+          "opportunity.list",
+          "order.stats"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q079",
+        "category": "客户综合分析",
+        "query": "CUST-001 风险与综合情况",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "analysis.risk",
+          "opportunity.list",
+          "order.stats",
+          "contact.list"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q080",
+        "category": "客户综合分析",
+        "query": "comprehensive analysis CUST-003",
+        "required_tools": [
+          "analysis.customer",
+          "customer.get_detail"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.list",
+          "contact.get",
+          "opportunity.list",
+          "opportunity.analyze"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "CUSTOMER_COMPREHENSIVE"
+      },
+      {
+        "qid": "Q084",
+        "category": "多工具组合任务",
+        "query": "CUST-003 档案和联系人",
+        "required_tools": [
+          "customer.get_detail",
+          "contact.list"
+        ],
+        "candidate_tools": [
+          "contact.get",
+          "contact.list",
+          "analysis.customer",
+          "customer.get_profile"
+        ],
+        "missing_required": [
+          "customer.get_detail"
+        ],
+        "intent": "MULTI_TOOL"
+      },
+      {
+        "qid": "Q088",
+        "category": "多工具组合任务",
+        "query": "Example 的联系人、订单和商机",
+        "required_tools": [
+          "contact.list",
+          "order.list",
+          "opportunity.list"
+        ],
+        "candidate_tools": [
+          "analysis.customer",
+          "contact.get",
+          "contact.list",
+          "order.list",
+          "order.get"
+        ],
+        "missing_required": [
+          "opportunity.list"
+        ],
+        "intent": "MULTI_TOOL"
+      }
+    ],
+    "D": []
+  }
+}
