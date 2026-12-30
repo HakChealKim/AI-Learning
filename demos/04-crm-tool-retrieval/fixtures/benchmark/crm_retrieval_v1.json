@@ -1,0 +1,2016 @@
+{
+  "dataset_version": "2026-12-30.crm-retrieval.v1",
+  "note": "Week 4 retrieval benchmark. Does not replace demo02 2026-03-14.agentbench.v1.",
+  "questions": [
+    {
+      "qid": "Q001",
+      "category": "客户查询",
+      "query": "查一下有哪些客户叫 Example",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q002",
+      "category": "客户查询",
+      "query": "帮我检索客户 Northwind",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q003",
+      "category": "客户查询",
+      "query": "客户列表里找 Silent Peak",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q004",
+      "category": "客户查询",
+      "query": "search customer Example Company",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q005",
+      "category": "客户查询",
+      "query": "有哪些客户在制造业？按名称查客户",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q006",
+      "category": "客户查询",
+      "query": "请做一次客户查询：Northwind Trading",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q007",
+      "category": "客户查询",
+      "query": "找客户 CUST 相关的公司，关键词 Example",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q008",
+      "category": "客户查询",
+      "query": "列出匹配 Silent Peak 的客户",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q009",
+      "category": "客户查询",
+      "query": "顾客检索：Northwind",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q010",
+      "category": "客户查询",
+      "query": "按名称查客户 Example Company",
+      "required_tools": [
+        "customer.search"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats",
+        "followup.create"
+      ],
+      "history": []
+    },
+    {
+      "qid": "Q011",
+      "category": "客户详情",
+      "query": "请给出 CUST-001 的客户详情",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q012",
+      "category": "客户详情",
+      "query": "查看 CUST-002 的客户档案",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q013",
+      "category": "客户详情",
+      "query": "CUST-003 的详细资料是什么",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q014",
+      "category": "客户详情",
+      "query": "打开 Example Company 的客户资料",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q015",
+      "category": "客户详情",
+      "query": "Northwind 的客户画像和详情",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q016",
+      "category": "客户详情",
+      "query": "CUST-001 detail profile",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q017",
+      "category": "客户详情",
+      "query": "我想看 Silent Peak 的档案",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q018",
+      "category": "客户详情",
+      "query": "客户详情：CUST-002",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q019",
+      "category": "客户详情",
+      "query": "把 CUST-001 的档案调出来",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q020",
+      "category": "客户详情",
+      "query": "CUST-003 怎么样，先看详情",
+      "required_tools": [
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q021",
+      "category": "联系人查询",
+      "query": "查一下 CUST-001 的联系人",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q022",
+      "category": "联系人查询",
+      "query": "CUST-002 的对接人是谁",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q023",
+      "category": "联系人查询",
+      "query": "列出 Silent Peak 的通讯录",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q024",
+      "category": "联系人查询",
+      "query": "CUST-001 contacts",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q025",
+      "category": "联系人查询",
+      "query": "Example Company 联系方式",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q026",
+      "category": "联系人查询",
+      "query": "请查询 CUST-003 联系人列表",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q027",
+      "category": "联系人查询",
+      "query": "Northwind 有哪些联系人",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q028",
+      "category": "联系人查询",
+      "query": "读取联系人 CON-1001 的详情",
+      "required_tools": [
+        "contact.get"
+      ],
+      "optional_tools": [
+        "contact.list",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q029",
+      "category": "联系人查询",
+      "query": "CUST-002 对接人与联系方式",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q030",
+      "category": "联系人查询",
+      "query": "给我 CUST-001 的联系人清单",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "contact.get",
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.stats"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q031",
+      "category": "订单查询",
+      "query": "查询 CUST-001 的订单",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q032",
+      "category": "订单查询",
+      "query": "CUST-002 的采购记录",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q033",
+      "category": "订单查询",
+      "query": "列出 CUST-003 的成交记录",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q034",
+      "category": "订单查询",
+      "query": "Example Company 有哪些订单",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q035",
+      "category": "订单查询",
+      "query": "order list for CUST-002",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q036",
+      "category": "订单查询",
+      "query": "看看 CUST-001 在 2026-09-01 到 2026-12-01 的订单",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q037",
+      "category": "订单查询",
+      "query": "读取订单 ORD-1001",
+      "required_tools": [
+        "order.get"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q038",
+      "category": "订单查询",
+      "query": "CUST-002 订单列表",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q039",
+      "category": "订单查询",
+      "query": "Silent Peak 订单查询",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q040",
+      "category": "订单查询",
+      "query": "把 CUST-001 的订单调出来",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.get",
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q041",
+      "category": "订单统计",
+      "query": "统计 CUST-001 的订单金额",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q042",
+      "category": "订单统计",
+      "query": "CUST-002 采购总额是多少",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q043",
+      "category": "订单统计",
+      "query": "CUST-003 销售额汇总",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q044",
+      "category": "订单统计",
+      "query": "Example 的订单统计",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q045",
+      "category": "订单统计",
+      "query": "CUST-001 金额汇总",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q046",
+      "category": "订单统计",
+      "query": "order stats CUST-002",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q047",
+      "category": "订单统计",
+      "query": "算一下 Northwind 的平均订单金额",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q048",
+      "category": "订单统计",
+      "query": "CUST-001 一共成交了多少钱",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q049",
+      "category": "订单统计",
+      "query": "请做 CUST-003 订单汇总",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q050",
+      "category": "订单统计",
+      "query": "汇总 CUST-002 订单笔数和总额",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.list"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q051",
+      "category": "销售跟进",
+      "query": "查看 CUST-001 的销售跟进",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q052",
+      "category": "销售跟进",
+      "query": "CUST-002 最近拜访记录",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q053",
+      "category": "销售跟进",
+      "query": "CUST-003 沟通记录",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q054",
+      "category": "销售跟进",
+      "query": "Example 的跟进记录",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q055",
+      "category": "销售跟进",
+      "query": "followup list CUST-002",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q056",
+      "category": "销售跟进",
+      "query": "下次跟进 CUST-001 前先看历史跟进",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q057",
+      "category": "销售跟进",
+      "query": "Northwind 销售跟进情况",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q058",
+      "category": "销售跟进",
+      "query": "列出 Silent Peak 的拜访",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q059",
+      "category": "销售跟进",
+      "query": "CUST-001 跟进了哪些事项",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q060",
+      "category": "销售跟进",
+      "query": "读取 CUST-002 沟通记录",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "order.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q061",
+      "category": "商机分析",
+      "query": "分析 CUST-001 的商机",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q062",
+      "category": "商机分析",
+      "query": "CUST-002 商机漏斗",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q063",
+      "category": "商机分析",
+      "query": "CUST-003 还有哪些机会",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q064",
+      "category": "商机分析",
+      "query": "Example pipeline",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q065",
+      "category": "商机分析",
+      "query": "列出 CUST-001 的开放商机",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q066",
+      "category": "商机分析",
+      "query": "CUST-002 opportunity 分析",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q067",
+      "category": "商机分析",
+      "query": "看看 Northwind 的管道金额",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q068",
+      "category": "商机分析",
+      "query": "CUST-001 已关闭商机有哪些",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q069",
+      "category": "商机分析",
+      "query": "Silent Peak 商机列表",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q070",
+      "category": "商机分析",
+      "query": "请做 CUST-002 商机分析",
+      "required_tools": [
+        "opportunity.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create",
+        "contact.get"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q071",
+      "category": "客户综合分析",
+      "query": "请综合分析客户 CUST-001",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q072",
+      "category": "客户综合分析",
+      "query": "对 CUST-002 做一次全面摸底",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q073",
+      "category": "客户综合分析",
+      "query": "CUST-003 客户 360 分析",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q074",
+      "category": "客户综合分析",
+      "query": "Example Company comprehensive summary",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q075",
+      "category": "客户综合分析",
+      "query": "汇总分析 Northwind 的档案订单和商机",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q076",
+      "category": "客户综合分析",
+      "query": "CUST-001 客户综合分析",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q077",
+      "category": "客户综合分析",
+      "query": "全面看看 Silent Peak 的情况",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q078",
+      "category": "客户综合分析",
+      "query": "请给出 CUST-002 的综合客户分析",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q079",
+      "category": "客户综合分析",
+      "query": "CUST-001 风险与综合情况",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q080",
+      "category": "客户综合分析",
+      "query": "comprehensive analysis CUST-003",
+      "required_tools": [
+        "analysis.customer",
+        "customer.get_detail"
+      ],
+      "optional_tools": [
+        "order.stats",
+        "opportunity.list",
+        "contact.list",
+        "followup.list",
+        "analysis.risk"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q081",
+      "category": "多工具组合任务",
+      "query": "查看 CUST-001 的详情以及订单",
+      "required_tools": [
+        "customer.get_detail",
+        "order.list"
+      ],
+      "optional_tools": [
+        "order.stats"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q082",
+      "category": "多工具组合任务",
+      "query": "CUST-002 的联系人和商机",
+      "required_tools": [
+        "contact.list",
+        "opportunity.list"
+      ],
+      "optional_tools": [
+        "opportunity.analyze"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q083",
+      "category": "多工具组合任务",
+      "query": "同时给出 CUST-001 订单统计和跟进记录",
+      "required_tools": [
+        "order.stats",
+        "followup.list"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q084",
+      "category": "多工具组合任务",
+      "query": "CUST-003 档案和联系人",
+      "required_tools": [
+        "customer.get_detail",
+        "contact.list"
+      ],
+      "optional_tools": [
+        "customer.get_profile"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q085",
+      "category": "多工具组合任务",
+      "query": "Northwind 订单以及商机分析",
+      "required_tools": [
+        "order.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "opportunity.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q086",
+      "category": "多工具组合任务",
+      "query": "CUST-001 跟进记录和商机列表",
+      "required_tools": [
+        "followup.list",
+        "opportunity.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q087",
+      "category": "多工具组合任务",
+      "query": "查 CUST-002 详情并且做订单统计",
+      "required_tools": [
+        "customer.get_detail",
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q088",
+      "category": "多工具组合任务",
+      "query": "Example 的联系人、订单和商机",
+      "required_tools": [
+        "contact.list",
+        "order.list",
+        "opportunity.list"
+      ],
+      "optional_tools": [
+        "analysis.customer"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q089",
+      "category": "多工具组合任务",
+      "query": "CUST-003 风险分析和订单统计",
+      "required_tools": [
+        "analysis.risk",
+        "order.stats"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q090",
+      "category": "多工具组合任务",
+      "query": "列出 CUST-001 订单并且分析商机漏斗",
+      "required_tools": [
+        "order.list",
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "opportunity.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q091",
+      "category": "多轮上下文任务",
+      "query": "那订单呢？",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "查看 CUST-001 的客户详情"
+        }
+      ],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q092",
+      "category": "多轮上下文任务",
+      "query": "联系人呢",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "CUST-002 的客户档案"
+        }
+      ],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q093",
+      "category": "多轮上下文任务",
+      "query": "继续看商机",
+      "required_tools": [
+        "opportunity.list"
+      ],
+      "optional_tools": [
+        "opportunity.analyze"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "请给出 CUST-001 的客户详情"
+        }
+      ],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q094",
+      "category": "多轮上下文任务",
+      "query": "同上，改看跟进记录",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "查询 CUST-002 的订单"
+        }
+      ],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q095",
+      "category": "多轮上下文任务",
+      "query": "再汇总一下金额",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "order.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "列出 CUST-001 的订单"
+        }
+      ],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q096",
+      "category": "多轮上下文任务",
+      "query": "那它的商机漏斗呢",
+      "required_tools": [
+        "opportunity.analyze"
+      ],
+      "optional_tools": [
+        "opportunity.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Northwind 的客户详情"
+        }
+      ],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q097",
+      "category": "多轮上下文任务",
+      "query": "接着查联系方式",
+      "required_tools": [
+        "contact.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "Silent Peak 怎么样，先看详情"
+        }
+      ],
+      "customer_id": "CUST-003"
+    },
+    {
+      "qid": "Q098",
+      "category": "多轮上下文任务",
+      "query": "还有订单统计",
+      "required_tools": [
+        "order.stats"
+      ],
+      "optional_tools": [
+        "contact.list"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "CUST-002 的对接人是谁"
+        }
+      ],
+      "customer_id": "CUST-002"
+    },
+    {
+      "qid": "Q099",
+      "category": "多轮上下文任务",
+      "query": "再看拜访记录",
+      "required_tools": [
+        "followup.list"
+      ],
+      "optional_tools": [
+        "analysis.customer"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "CUST-001 客户综合分析"
+        }
+      ],
+      "customer_id": "CUST-001"
+    },
+    {
+      "qid": "Q100",
+      "category": "多轮上下文任务",
+      "query": "订单呢？",
+      "required_tools": [
+        "order.list"
+      ],
+      "optional_tools": [
+        "customer.get_detail"
+      ],
+      "irrelevant_tools": [
+        "admin.reindex",
+        "report.export",
+        "followup.create"
+      ],
+      "history": [
+        {
+          "role": "user",
+          "content": "打开 Example Company 的客户资料"
+        }
+      ],
+      "customer_id": "CUST-001"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+top_k: 5
+bm25_k1: 1.5
+bm25_b: 0.75
+rrf_k: 60
+embedding_dim: 128
+embedding_provider: hashing-standin-v1
+reranker: rule-score-v1
+default_permissions:
+  - crm.customer.read
+  - crm.contact.read
+  - crm.order.read
+  - crm.followup.read
+  - crm.opportunity.read
+  - crm.analysis.read
